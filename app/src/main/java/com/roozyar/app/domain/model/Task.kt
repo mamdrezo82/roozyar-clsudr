@@ -57,4 +57,5 @@ data class Task(
     val reminderMinutesBefore: Int? = null,
     val estimateMinutes: Int? = null,
     val repeat: TaskRepeat = TaskRepeat.NONE,
+    val completedAt: Instant? = null,
 )

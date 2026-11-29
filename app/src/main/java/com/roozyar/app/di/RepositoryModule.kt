@@ -2,21 +2,25 @@ package com.roozyar.app.di
 
 import com.roozyar.app.data.backup.BackupRepositoryImpl
 import com.roozyar.app.data.repository.AchievementRepositoryImpl
+import com.roozyar.app.data.repository.ActionLogRepositoryImpl
 import com.roozyar.app.data.repository.EventRepositoryImpl
 import com.roozyar.app.data.repository.FocusRepositoryImpl
 import com.roozyar.app.data.repository.GoalRepositoryImpl
 import com.roozyar.app.data.repository.HabitRepositoryImpl
 import com.roozyar.app.data.repository.JournalRepositoryImpl
 import com.roozyar.app.data.repository.ProfileRepositoryImpl
+import com.roozyar.app.data.repository.TaskHistoryRepositoryImpl
 import com.roozyar.app.data.repository.TaskRepositoryImpl
 import com.roozyar.app.domain.repository.BackupRepository
 import com.roozyar.app.domain.repository.AchievementRepository
+import com.roozyar.app.domain.repository.ActionLogRepository
 import com.roozyar.app.domain.repository.EventRepository
 import com.roozyar.app.domain.repository.FocusRepository
 import com.roozyar.app.domain.repository.GoalRepository
 import com.roozyar.app.domain.repository.HabitRepository
 import com.roozyar.app.domain.repository.JournalRepository
 import com.roozyar.app.domain.repository.ProfileRepository
+import com.roozyar.app.domain.repository.TaskHistoryRepository
 import com.roozyar.app.domain.repository.TaskRepository
 import dagger.Binds
 import dagger.Module
@@ -62,4 +66,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAchievementRepository(impl: AchievementRepositoryImpl): AchievementRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTaskHistoryRepository(impl: TaskHistoryRepositoryImpl): TaskHistoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindActionLogRepository(impl: ActionLogRepositoryImpl): ActionLogRepository
 }

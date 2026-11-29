@@ -24,6 +24,7 @@ fun TaskEntity.toDomain(): Task = Task(
     reminderMinutesBefore = reminderMinutesBefore,
     estimateMinutes = estimateMinutes,
     repeat = TaskRepeat.fromName(repeat),
+    completedAt = completedAtEpochMillis?.let(Instant::ofEpochMilli),
 )
 
 fun Task.toEntity(): TaskEntity = TaskEntity(
@@ -42,4 +43,5 @@ fun Task.toEntity(): TaskEntity = TaskEntity(
     reminderMinutesBefore = reminderMinutesBefore,
     estimateMinutes = estimateMinutes,
     repeat = repeat.name,
+    completedAtEpochMillis = completedAt?.toEpochMilli(),
 )

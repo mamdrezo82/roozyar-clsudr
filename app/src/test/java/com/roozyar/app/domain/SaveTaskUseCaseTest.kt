@@ -66,7 +66,7 @@ class SaveTaskUseCaseTest {
     @Test
     fun newTaskGetsCreationAndUpdateTimes() = runTest {
         val repo = FakeTaskRepository()
-        val id = SaveTaskUseCase(repo, clock, FakeReminderScheduler())(task(id = 0))
+        val id = SaveTaskUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(task(id = 0))
         val saved = repo.getTask(id)!!
         assertEquals(now, saved.createdAt)
         assertEquals(now, saved.updatedAt)
@@ -75,9 +75,9 @@ class SaveTaskUseCaseTest {
     @Test
     fun editingKeepsCreationTimeButBumpsUpdateTime() = runTest {
         val repo = FakeTaskRepository()
-        val id = SaveTaskUseCase(repo, Clock.fixed(Instant.parse("2026-11-01T00:00:00Z"), ZoneOffset.UTC), FakeReminderScheduler())(task(id = 0))
+        val id = SaveTaskUseCase(repo, Clock.fixed(Instant.parse("2026-11-01T00:00:00Z"), ZoneOffset.UTC), FakeReminderScheduler(), FakeTaskHistory())(task(id = 0))
         val original = repo.getTask(id)!!
-        SaveTaskUseCase(repo, clock, FakeReminderScheduler())(original.copy(title = "تغییر"))
+        SaveTaskUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(original.copy(title = "تغییر"))
         val edited = repo.getTask(id)!!
         assertEquals(original.createdAt, edited.createdAt)
         assertEquals(now, edited.updatedAt)
@@ -87,8 +87,8 @@ class SaveTaskUseCaseTest {
     @Test
     fun statusChangeIsStamped() = runTest {
         val repo = FakeTaskRepository()
-        val id = SaveTaskUseCase(repo, clock, FakeReminderScheduler())(task(id = 0))
-        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler())(id, TaskStatus.DONE)
+        val id = SaveTaskUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(task(id = 0))
+        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(id, TaskStatus.DONE)
         assertEquals(TaskStatus.DONE, repo.getTask(id)!!.status)
     }
 
@@ -96,7 +96,7 @@ class SaveTaskUseCaseTest {
     fun savingSchedulesTheReminderWithTheNewId() = runTest {
         val repo = FakeTaskRepository()
         val scheduler = FakeReminderScheduler()
-        val id = SaveTaskUseCase(repo, clock, scheduler)(task(id = 0))
+        val id = SaveTaskUseCase(repo, clock, scheduler, FakeTaskHistory())(task(id = 0))
         assertEquals(listOf(id), scheduler.scheduledTasks.map { it.id })
     }
 
@@ -104,12 +104,20 @@ class SaveTaskUseCaseTest {
     fun completingCancelsAndReopeningReschedules() = runTest {
         val repo = FakeTaskRepository()
         val scheduler = FakeReminderScheduler()
-        val id = SaveTaskUseCase(repo, clock, scheduler)(task(id = 0))
-        val setStatus = SetTaskStatusUseCase(repo, clock, scheduler)
+        val id = SaveTaskUseCase(repo, clock, scheduler, FakeTaskHistory())(task(id = 0))
+        val setStatus = SetTaskStatusUseCase(repo, clock, scheduler, FakeTaskHistory())
         setStatus(id, TaskStatus.DONE)
         assertEquals(listOf(id), scheduler.cancelledTasks)
         val before = scheduler.scheduledTasks.size
         setStatus(id, TaskStatus.OPEN)
         assertEquals(before + 1, scheduler.scheduledTasks.size)
     }
+}
+
+class FakeTaskHistory : com.roozyar.app.domain.repository.TaskHistoryRepository {
+    val events = mutableListOf<com.roozyar.app.domain.model.TaskEvent>()
+
+    override suspend fun record(event: com.roozyar.app.domain.model.TaskEvent) { events += event }
+    override fun observeEvents(): Flow<List<com.roozyar.app.domain.model.TaskEvent>> = MutableStateFlow(events.toList())
+    override suspend fun eventsFor(taskId: Long) = events.filter { it.taskId == taskId }
 }

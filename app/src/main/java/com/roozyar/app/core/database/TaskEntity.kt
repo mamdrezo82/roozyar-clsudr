@@ -32,4 +32,6 @@ data class TaskEntity(
     val estimateMinutes: Int? = null,
     /** TaskRepeat name; NONE = does not repeat. */
     @ColumnInfo(defaultValue = "'NONE'") val repeat: String = "NONE",
+    /** When the task was last marked done; null while open or for tasks finished before this field existed. */
+    val completedAtEpochMillis: Long? = null,
 )

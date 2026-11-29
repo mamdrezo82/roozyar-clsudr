@@ -1,5 +1,6 @@
 package com.roozyar.app.data.backup
 
+import com.roozyar.app.core.database.ActionLogEntity
 import com.roozyar.app.core.database.EventEntity
 import com.roozyar.app.core.database.FocusSessionEntity
 import com.roozyar.app.core.database.GoalEntity
@@ -8,6 +9,7 @@ import com.roozyar.app.core.database.HabitLogEntity
 import com.roozyar.app.core.database.JournalEntryEntity
 import com.roozyar.app.core.database.MilestoneEntity
 import com.roozyar.app.core.database.TaskEntity
+import com.roozyar.app.core.database.TaskEventEntity
 import com.roozyar.app.core.database.UnlockedAchievementEntity
 import com.roozyar.app.core.database.UserProfileEntity
 import com.roozyar.app.domain.repository.BackupFormatException
@@ -29,7 +31,7 @@ object BackupJson {
                 .putN("dueAt", t.dueAtEpochMillis).put("dueHasTime", t.dueHasTime).put("priority", t.priority)
                 .put("status", t.status).putN("categoryId", t.categoryId).putN("goalId", t.goalId)
                 .put("createdAt", t.createdAtEpochMillis).put("updatedAt", t.updatedAtEpochMillis)
-                .put("category", t.category).putN("reminderMinutes", t.reminderMinutesBefore).putN("estimate", t.estimateMinutes).put("repeat", t.repeat)
+                .put("category", t.category).putN("reminderMinutes", t.reminderMinutesBefore).putN("estimate", t.estimateMinutes).put("repeat", t.repeat).putN("completedAt", t.completedAtEpochMillis)
         })
         put("habits", array(s.habits) { h ->
             JSONObject().put("id", h.id).put("title", h.title).put("icon", h.icon).put("weekdaysMask", h.weekdaysMask)
@@ -66,6 +68,15 @@ object BackupJson {
         put("achievements", array(s.achievements) { a ->
             JSONObject().put("code", a.code).put("unlockedAt", a.unlockedAtEpochMillis)
         })
+        put("taskEvents", array(s.taskEvents) { e ->
+            JSONObject().put("id", e.id).put("taskId", e.taskId).put("type", e.type).put("at", e.atEpochMillis)
+                .putN("fromDue", e.fromDueEpochMillis).putN("toDue", e.toDueEpochMillis)
+        })
+        put("actionLog", array(s.actionLog) { a ->
+            JSONObject().put("id", a.id).put("at", a.atEpochMillis).put("source", a.source).put("toolId", a.toolId)
+                .put("argsJson", a.argsJson).put("summary", a.summary).put("success", a.success)
+                .putN("undoJson", a.undoJson).put("undone", a.undone)
+        })
     }.toString(2)
 
     /** @throws BackupFormatException for malformed files, wrong app/version, or broken references. */
@@ -85,7 +96,7 @@ object BackupJson {
                         status = o.getString("status"), categoryId = o.nLong("categoryId"), goalId = o.nLong("goalId"),
                         createdAtEpochMillis = o.getLong("createdAt"), updatedAtEpochMillis = o.getLong("updatedAt"),
                         category = o.optString("category", "NONE"), reminderMinutesBefore = o.nInt("reminderMinutes"),
-                        estimateMinutes = o.nInt("estimate"), repeat = o.optString("repeat", "NONE"),
+                        estimateMinutes = o.nInt("estimate"), repeat = o.optString("repeat", "NONE"), completedAtEpochMillis = o.nLong("completedAt"),
                     )
                 },
                 habits = list(root, "habits") { o ->
@@ -141,6 +152,16 @@ object BackupJson {
                 achievements = list(root, "achievements") { o ->
                     UnlockedAchievementEntity(o.getString("code"), o.getLong("unlockedAt"))
                 },
+                taskEvents = list(root, "taskEvents") { o ->
+                    TaskEventEntity(o.getLong("id"), o.getLong("taskId"), o.getString("type"), o.getLong("at"), o.nLong("fromDue"), o.nLong("toDue"))
+                },
+                actionLog = list(root, "actionLog") { o ->
+                    ActionLogEntity(
+                        id = o.getLong("id"), atEpochMillis = o.getLong("at"), source = o.getString("source"), toolId = o.getString("toolId"),
+                        argsJson = o.getString("argsJson"), summary = o.getString("summary"), success = o.getBoolean("success"),
+                        undoJson = o.nString("undoJson"), undone = o.getBoolean("undone"),
+                    )
+                },
             )
             checkReferences(snapshot)
             return snapshot
@@ -153,6 +174,8 @@ object BackupJson {
         val habitIds = s.habits.map { it.id }.toSet()
         val goalIds = s.goals.map { it.id }.toSet()
         if (s.habitLogs.any { it.habitId !in habitIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (سابقه عادت بدون عادت).")
+        val taskIds = s.tasks.map { it.id }.toSet()
+        if (s.taskEvents.any { it.taskId !in taskIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (تاریخچه وظیفه بدون وظیفه).")
         if (s.milestones.any { it.goalId !in goalIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (مایلستون بدون هدف).")
     }
 

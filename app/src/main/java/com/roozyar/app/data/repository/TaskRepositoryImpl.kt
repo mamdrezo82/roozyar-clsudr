@@ -25,7 +25,7 @@ class TaskRepositoryImpl @Inject constructor(private val dao: TaskDao) : TaskRep
         }
 
     override suspend fun setTaskStatus(id: Long, status: TaskStatus, updatedAt: Instant) =
-        dao.updateStatus(id, status.name, updatedAt.toEpochMilli())
+        dao.updateStatus(id, status.name, updatedAt.toEpochMilli(), if (status == TaskStatus.DONE) updatedAt.toEpochMilli() else null)
 
     override suspend fun deleteTask(id: Long) = dao.deleteById(id)
 }

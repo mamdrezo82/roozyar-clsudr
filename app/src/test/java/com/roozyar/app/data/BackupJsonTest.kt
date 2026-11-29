@@ -38,6 +38,14 @@ class BackupJsonTest {
             com.roozyar.app.core.database.FocusSessionEntity(2, 900, 45, 600, false, null, 5),
         ),
         achievements = listOf(com.roozyar.app.core.database.UnlockedAchievementEntity("FIRST_TASK", 777)),
+        taskEvents = listOf(
+            com.roozyar.app.core.database.TaskEventEntity(1, 1, "CREATED", 10),
+            com.roozyar.app.core.database.TaskEventEntity(2, 1, "RESCHEDULED", 20, 100, null),
+        ),
+        actionLog = listOf(
+            com.roozyar.app.core.database.ActionLogEntity(1, 30, "AI", "tasks.create", """{"title":"x"}""", "ثبت وظیفه", true, """{"deleteTask":1}""", false),
+            com.roozyar.app.core.database.ActionLogEntity(2, 40, "USER", "tasks.delete", "{}", "حذف", false, null, false),
+        ),
     )
 
     @Test
@@ -92,6 +100,17 @@ class BackupJsonTest {
             fail()
         } catch (e: BackupFormatException) {
             assertTrue(e.message!!.isNotBlank())
+        }
+    }
+
+    @Test
+    fun rejectsTaskEventsWithoutTheirTask() {
+        val json = JSONObject(BackupJson.toJson(snapshot, 1)).also { it.getJSONArray("tasks").remove(0) }.toString()
+        try {
+            BackupJson.parse(json)
+            fail()
+        } catch (e: BackupFormatException) {
+            assertTrue(e.message!!.contains("ناسازگار"))
         }
     }
 

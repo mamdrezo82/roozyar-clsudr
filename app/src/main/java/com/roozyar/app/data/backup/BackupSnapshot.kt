@@ -1,5 +1,6 @@
 package com.roozyar.app.data.backup
 
+import com.roozyar.app.core.database.ActionLogEntity
 import com.roozyar.app.core.database.EventEntity
 import com.roozyar.app.core.database.FocusSessionEntity
 import com.roozyar.app.core.database.GoalEntity
@@ -8,6 +9,7 @@ import com.roozyar.app.core.database.HabitLogEntity
 import com.roozyar.app.core.database.JournalEntryEntity
 import com.roozyar.app.core.database.MilestoneEntity
 import com.roozyar.app.core.database.TaskEntity
+import com.roozyar.app.core.database.TaskEventEntity
 import com.roozyar.app.core.database.UnlockedAchievementEntity
 import com.roozyar.app.core.database.UserProfileEntity
 
@@ -23,4 +25,6 @@ data class BackupSnapshot(
     val profiles: List<UserProfileEntity> = emptyList(),
     val focusSessions: List<FocusSessionEntity> = emptyList(),
     val achievements: List<UnlockedAchievementEntity> = emptyList(),
+    val taskEvents: List<TaskEventEntity> = emptyList(),
+    val actionLog: List<ActionLogEntity> = emptyList(),
 )

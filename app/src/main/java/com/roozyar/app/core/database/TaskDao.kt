@@ -23,8 +23,8 @@ interface TaskDao {
     @Update
     suspend fun update(task: TaskEntity)
 
-    @Query("UPDATE tasks SET status = :status, updatedAtEpochMillis = :updatedAt WHERE id = :taskId")
-    suspend fun updateStatus(taskId: Long, status: String, updatedAt: Long)
+    @Query("UPDATE tasks SET status = :status, updatedAtEpochMillis = :updatedAt, completedAtEpochMillis = :completedAt WHERE id = :taskId")
+    suspend fun updateStatus(taskId: Long, status: String, updatedAt: Long, completedAt: Long?)
 
     @Query("DELETE FROM tasks WHERE id = :taskId")
     suspend fun deleteById(taskId: Long)

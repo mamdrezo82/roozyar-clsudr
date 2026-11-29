@@ -65,7 +65,7 @@ class RecurrenceTest {
         val repo = FakeTaskRepository()
         val clock = Clock.fixed(Instant.parse("2026-11-11T10:00:00Z"), zone)
         val id = repo.saveTask(repeating(TaskRepeat.DAILY, "2026-11-11T00:00:00Z").copy(id = 0))
-        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler())(id, TaskStatus.DONE)
+        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(id, TaskStatus.DONE)
         val all = repo.tasks.value
         assertEquals(2, all.size)
         assertEquals(TaskStatus.DONE, all.first { it.id == id }.status)
@@ -80,7 +80,7 @@ class RecurrenceTest {
         val repo = FakeTaskRepository()
         val clock = Clock.fixed(Instant.parse("2026-11-11T10:00:00Z"), zone)
         val id = repo.saveTask(task(id = 0, dueAt = Instant.parse("2026-11-11T00:00:00Z")))
-        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler())(id, TaskStatus.DONE)
+        SetTaskStatusUseCase(repo, clock, FakeReminderScheduler(), FakeTaskHistory())(id, TaskStatus.DONE)
         assertEquals(1, repo.tasks.value.size)
     }
 }
