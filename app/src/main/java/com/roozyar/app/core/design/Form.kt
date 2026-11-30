@@ -1,5 +1,8 @@
 package com.roozyar.app.core.design
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,8 +48,8 @@ import com.roozyar.app.core.common.toPersianDigits
 
 enum class FieldTag(val label: String?) {
     None(null),
-    Required("ضروری"),
-    Optional("اختیاری"),
+    Required(stringResource(R.string.form_01)),
+    Optional(stringResource(R.string.form_02)),
 }
 
 /**

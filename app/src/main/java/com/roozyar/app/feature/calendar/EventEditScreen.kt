@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.calendar
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,16 +59,16 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
 
     if (state.isLoading) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar(if (state.isNew) "رویداد جدید" else "ویرایش رویداد", onBack = onDone)
+            RoozYarTopBar(if (state.isNew) stringResource(R.string.event_edit_screen_01) else stringResource(R.string.event_edit_screen_02), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         return
     }
 
     FormScreen(
-        title = if (state.isNew) "رویداد جدید" else "ویرایش رویداد",
+        title = if (state.isNew) stringResource(R.string.event_edit_screen_01) else stringResource(R.string.event_edit_screen_02),
         onBack = onDone,
-        primaryLabel = if (state.isNew) "افزودن رویداد" else "ذخیره تغییرات",
+        primaryLabel = if (state.isNew) stringResource(R.string.event_edit_screen_03) else stringResource(R.string.task_edit_04),
         onPrimary = viewModel::save,
         primaryEnabled = !state.isSaving,
         topActions = {
@@ -74,31 +77,31 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
             }
         },
     ) {
-        FormSection("اطلاعات رویداد", Icons.Outlined.Edit) {
+        FormSection(stringResource(R.string.event_edit_screen_04), Icons.Outlined.Edit) {
             FormField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,
-                label = "عنوان",
+                label = stringResource(R.string.task_edit_06),
                 tag = FieldTag.Required,
-                placeholder = "مثلاً: جلسه با سرپرست",
+                placeholder = stringResource(R.string.event_edit_screen_05),
                 leadingIcon = Icons.Outlined.Edit,
-                error = if (state.titleError) "عنوان را وارد کنید." else null,
+                error = if (state.titleError) stringResource(R.string.task_edit_08) else null,
                 maxChars = 100,
             )
             FormField(
                 value = state.location,
                 onValueChange = viewModel::onLocationChange,
-                label = "مکان",
+                label = stringResource(R.string.event_edit_screen_06),
                 tag = FieldTag.Optional,
-                placeholder = "دفتر، آنلاین، ...",
+                placeholder = stringResource(R.string.event_edit_screen_07),
                 leadingIcon = Icons.Outlined.Place,
                 maxChars = 80,
             )
         }
 
-        FormSection("زمان", Icons.Outlined.Schedule) {
+        FormSection(stringResource(R.string.event_edit_screen_08), Icons.Outlined.Schedule) {
             PickerField(
-                label = "تاریخ",
+                label = stringResource(R.string.event_edit_screen_09),
                 valueText = "${state.date.day.toPersianDigits()} ${JalaliFormatter.monthName(state.date.month)} ${state.date.year.toPersianDigits()}",
                 placeholder = "",
                 icon = Icons.Outlined.CalendarMonth,
@@ -106,9 +109,9 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
                 onClick = { showDate = true },
             )
             PickerField(
-                label = "ساعت شروع",
+                label = stringResource(R.string.event_edit_screen_10),
                 valueText = state.startTime?.label(),
-                placeholder = "افزودن ساعت (بدون ساعت یعنی تمام روز)",
+                placeholder = stringResource(R.string.event_edit_screen_11),
                 icon = Icons.Outlined.Schedule,
                 tag = FieldTag.Optional,
                 onClick = { showStart = true },
@@ -116,19 +119,19 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
             )
             if (state.startTime != null) {
                 PickerField(
-                    label = "ساعت پایان",
+                    label = stringResource(R.string.event_edit_screen_12),
                     valueText = state.endTime?.label(),
-                    placeholder = "افزودن ساعت پایان",
+                    placeholder = stringResource(R.string.event_edit_screen_13),
                     icon = Icons.Outlined.Schedule,
                     tag = FieldTag.Optional,
                     onClick = { showEnd = true },
                     onClear = { viewModel.onEndTimeChange(null) },
-                    error = if (state.timeError) "ساعت پایان باید بعد از شروع باشد." else null,
+                    error = if (state.timeError) stringResource(R.string.event_edit_screen_14) else null,
                 )
             }
         }
 
-        FormSection("دسته", Icons.Outlined.Category) {
+        FormSection(stringResource(R.string.task_edit_13), Icons.Outlined.Category) {
             ChoiceChips(
                 options = EventCategory.entries,
                 selected = state.category,
@@ -164,9 +167,9 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
     }
     if (confirmDelete) {
         ConfirmDialog(
-            title = "حذف رویداد",
-            message = "این رویداد برای همیشه حذف می‌شود.",
-            confirmLabel = "حذف",
+            title = stringResource(R.string.event_edit_screen_15),
+            message = stringResource(R.string.event_edit_screen_16),
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = { confirmDelete = false; viewModel.delete() },
             onDismiss = { confirmDelete = false },

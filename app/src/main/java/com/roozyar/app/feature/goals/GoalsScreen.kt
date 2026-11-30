@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,14 +57,14 @@ fun GoalsScreen(
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar("اهداف و مراحل")
+            RoozYarTopBar(stringResource(R.string.goals_screen_01))
             when {
                 state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(state.error!!, color = scheme.error)
                 }
                 state.activeCount + state.completedCount == 0 ->
-                    EmptyState("هنوز هدفی ندارید", "با دکمه «هدف جدید» اولین هدف را تعریف و آن را به مرحله‌های کوچک تقسیم کنید.")
+                    EmptyState(stringResource(R.string.goals_screen_02), stringResource(R.string.goals_screen_03))
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -88,7 +91,7 @@ fun GoalsScreen(
                     if (state.active.isEmpty() && state.completed.isEmpty()) {
                         item(key = "none") {
                             Text(
-                                "در این دسته هدفی نیست.",
+                                stringResource(R.string.goals_screen_04),
                                 modifier = Modifier.padding(vertical = 24.dp),
                                 color = scheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium,
@@ -128,9 +131,9 @@ private fun SummaryCard(state: GoalsUiState) {
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("پیشرفت کلی اهداف فعال", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.goals_screen_05), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 Text(
-                    "٪" + (state.overallProgress * 100).toInt().toPersianDigits(),
+                    stringResource(R.string.goals_screen_06) + (state.overallProgress * 100).toInt().toPersianDigits(),
                     style = MaterialTheme.typography.titleMedium,
                     color = scheme.primary,
                 )
@@ -182,7 +185,7 @@ internal fun GoalCard(goal: Goal, today: LocalDate, onClick: () -> Unit) {
                 trackColor = scheme.surfaceContainerHighest,
             )
             Text(
-                if (goal.milestones.isEmpty()) "بدون مایلستون"
+                if (goal.milestones.isEmpty()) stringResource(R.string.goals_screen_07)
                 else "${goal.doneMilestones.toPersianDigits()} از ${goal.milestones.size.toPersianDigits()} مایلستون",
                 style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant,

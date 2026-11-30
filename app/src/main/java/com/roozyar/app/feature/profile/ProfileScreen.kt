@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.profile
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -47,7 +50,7 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
     val scheme = MaterialTheme.colorScheme
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("پروفایل و تنظیمات")
+        RoozYarTopBar(stringResource(R.string.profile_screen_01))
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -72,40 +75,40 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                         colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
                     ) {
                         Icon(Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Text("  ویرایش مشخصات", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.profile_screen_02), style = MaterialTheme.typography.labelLarge)
                     }
                 }
 
                 LevelSummaryCard(onClick = onOpenAchievements)
 
-                Text("آمار شما", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.profile_screen_03), style = MaterialTheme.typography.titleMedium)
                 val s = state.stats
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("وظیفه انجام‌شده", s.tasksDone, scheme.primary, Modifier.weight(1f))
-                    StatTile("وظیفه باز", s.tasksOpen, scheme.secondary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_04), s.tasksDone, scheme.primary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_05), s.tasksOpen, scheme.secondary, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("عادت فعال", s.habitCount, scheme.primary, Modifier.weight(1f))
-                    StatTile("بهترین استریک جاری", s.bestStreak, scheme.secondary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_06), s.habitCount, scheme.primary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_07), s.bestStreak, scheme.secondary, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("هدف فعال", s.activeGoals, scheme.tertiary, Modifier.weight(1f))
-                    StatTile("هدف تکمیل‌شده", s.completedGoals, scheme.primary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_08), s.activeGoals, scheme.tertiary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_09), s.completedGoals, scheme.primary, Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("یادداشت ژورنال", s.journalEntries, scheme.tertiary, Modifier.weight(1f))
+                    StatTile(stringResource(R.string.profile_screen_10), s.journalEntries, scheme.tertiary, Modifier.weight(1f))
                     Box(Modifier.weight(1f))
                 }
 
-                Text("ظاهر", style = MaterialTheme.typography.titleMedium)
-                InfoCard("تم تاریک", "رابط برنامه فعلاً فقط در حالت تاریک و راست‌به‌چپ ارائه می‌شود.")
+                Text(stringResource(R.string.profile_screen_11), style = MaterialTheme.typography.titleMedium)
+                InfoCard(stringResource(R.string.profile_screen_12), stringResource(R.string.profile_screen_13))
 
-                Text("داده‌ها و حریم خصوصی", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.profile_screen_14), style = MaterialTheme.typography.titleMedium)
                 BackupSection()
 
-                Text("درباره", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.profile_screen_15), style = MaterialTheme.typography.titleMedium)
                 val context = LocalContext.current
-                InfoCard("روزیار", "نسخه ${appVersion(context).toPersianDigits()}")
+                InfoCard(stringResource(R.string.app_name), "نسخه ${appVersion(context).toPersianDigits()}")
             }
         }
     }

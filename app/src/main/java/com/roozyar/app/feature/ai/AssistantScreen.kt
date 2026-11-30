@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.ai
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,14 +53,14 @@ fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltView
     }
 
     Column(Modifier.fillMaxSize().imePadding()) {
-        RoozYarTopBar("دستیار روزیار", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.assistant_screen_01), onBack = onBack)
         Surface(
             modifier = Modifier.padding(horizontal = 16.dp),
             shape = RoundedCornerShape(12.dp),
             color = scheme.secondary.copy(alpha = 0.12f),
         ) {
             Text(
-                "موتور: قواعد ساده (بدون مدل زبانی). فقط فرمان‌های مشخص را می‌فهمد؛ هر تغییری فقط با تأیید شما انجام می‌شود. دستیار با مدل زبانی محلی بعداً اضافه می‌شود.",
+                stringResource(R.string.assistant_screen_02),
                 modifier = Modifier.padding(12.dp),
                 style = MaterialTheme.typography.labelMedium,
                 color = scheme.secondary,
@@ -72,7 +75,7 @@ fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltView
             if (state.messages.isEmpty()) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("چه کاری برایت انجام بدهم؟ مثلاً:", style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                        Text(stringResource(R.string.assistant_screen_03), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             AssistantViewModel.examples.forEach { ex ->
                                 AssistChip(onClick = { viewModel.send(ex) }, label = { Text(ex) })
@@ -100,7 +103,7 @@ fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltView
                     ),
                 )
                 IconButton(onClick = { viewModel.send() }, enabled = state.input.isNotBlank() && !state.busy) {
-                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "ارسال", tint = scheme.primary)
+                    Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(R.string.assistant_screen_04), tint = scheme.primary)
                 }
             }
         }
@@ -138,7 +141,7 @@ private fun Bubble(m: ChatMessage, viewModel: AssistantViewModel) {
                                     OutlinedButton(onClick = { viewModel.cancel(m.id) }, shape = RoundedCornerShape(50)) { Text("لغو") }
                                 }
                             } else {
-                                Text("پاسخ داده شد", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+                                Text(stringResource(R.string.assistant_screen_05), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
                     }

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.achievements
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +45,7 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
     val zone = ZoneId.systemDefault()
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("دستاوردها و امتیاز", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.achievements_screen_01), onBack = onBack)
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -53,13 +56,13 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                 LevelCard(state.level)
                 RoozYarCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("امتیاز چگونه به دست می‌آید؟", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.achievements_screen_02), style = MaterialTheme.typography.titleSmall)
                         Text(
                             "وظیفه انجام‌شده ${Xp.PER_TASK.toPersianDigits()} (فوری ${(Xp.PER_TASK + Xp.PER_CRITICAL_TASK_BONUS).toPersianDigits()}) • " +
                                 "روز تکمیل عادت ${Xp.PER_HABIT_DAY.toPersianDigits()} • یادداشت ${Xp.PER_JOURNAL_ENTRY.toPersianDigits()} • " +
                                 "هر ${Xp.FOCUS_BLOCK_MINUTES.toPersianDigits()} دقیقه تمرکز ${Xp.PER_FOCUS_BLOCK.toPersianDigits()} • " +
                                 "مایلستون ${Xp.PER_MILESTONE.toPersianDigits()} • هدف تکمیل‌شده ${Xp.PER_GOAL.toPersianDigits()}. " +
-                                "امتیاز از روی اطلاعات ذخیره‌شده محاسبه می‌شود؛ با حذف یک مورد، امتیازش هم کم می‌شود.",
+                                stringResource(R.string.achievements_screen_03),
                             style = MaterialTheme.typography.bodySmall,
                             color = scheme.onSurfaceVariant,
                         )

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +57,7 @@ fun TasksScreen(
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar("وظایف", onBack = onBack)
+            RoozYarTopBar(stringResource(R.string.tasks_screen_01), onBack = onBack)
             when {
                 state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -70,7 +73,7 @@ fun TasksScreen(
                         SearchField(
                             value = state.query,
                             onValueChange = viewModel::onQueryChange,
-                            placeholder = "جست‌وجو در عنوان و توضیحات",
+                            placeholder = stringResource(R.string.tasks_screen_02),
                         )
                     }
                     item(key = "filters") {
@@ -118,7 +121,7 @@ fun TasksScreen(
                     if (state.groups.isEmpty()) {
                         item(key = "empty") {
                             Text(
-                                "نتیجه‌ای پیدا نشد. جست‌وجو یا فیلتر را تغییر دهید.",
+                                stringResource(R.string.tasks_screen_03),
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodyMedium,
@@ -156,9 +159,9 @@ fun TasksScreen(
 
     state.pendingDelete?.let { task ->
         ConfirmDialog(
-            title = "حذف وظیفه",
+            title = stringResource(R.string.tasks_screen_04),
             message = "«${task.title}» برای همیشه حذف می‌شود.",
-            confirmLabel = "حذف",
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = viewModel::onDeleteConfirm,
             onDismiss = viewModel::onDeleteDismiss,
@@ -197,12 +200,12 @@ private fun SummaryCard(summary: TasksSummary) {
                         strokeWidth = 6.dp,
                     )
                     Text(
-                        "٪" + (summary.completion * 100).toInt().toPersianDigits(),
+                        stringResource(R.string.goals_screen_06) + (summary.completion * 100).toInt().toPersianDigits(),
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("پیشرفت وظایف", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.tasks_screen_05), style = MaterialTheme.typography.titleMedium)
                     Text(
                         "${summary.done.toPersianDigits()} از ${(summary.open + summary.done).toPersianDigits()} وظیفه انجام شده",
                         style = MaterialTheme.typography.bodySmall,
@@ -211,9 +214,9 @@ private fun SummaryCard(summary: TasksSummary) {
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatBox("باز", summary.open, scheme.primary, Modifier.weight(1f))
-                StatBox("امروز", summary.dueToday, scheme.secondary, Modifier.weight(1f))
-                StatBox("عقب‌افتاده", summary.overdue, if (summary.overdue > 0) scheme.error else scheme.onSurfaceVariant, Modifier.weight(1f))
+                StatBox(stringResource(R.string.tasks_screen_06), summary.open, scheme.primary, Modifier.weight(1f))
+                StatBox(stringResource(R.string.tasks_screen_07), summary.dueToday, scheme.secondary, Modifier.weight(1f))
+                StatBox(stringResource(R.string.tasks_screen_08), summary.overdue, if (summary.overdue > 0) scheme.error else scheme.onSurfaceVariant, Modifier.weight(1f))
             }
         }
     }

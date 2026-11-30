@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.dashboard
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,7 +81,7 @@ fun DashboardScreen(
             }
             if (s.cards.isEmpty()) {
                 Text(
-                    "همه کارت‌ها پنهان هستند. با دکمه سفارشی‌سازی بالا آن‌ها را برگردانید.",
+                    stringResource(R.string.dashboard_screen_01),
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.onSurfaceVariant,
                 )
@@ -104,12 +107,12 @@ private fun TodayTasks(s: DashboardUiState.Success, viewModel: DashboardViewMode
     val scheme = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("وظایف امروز", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.dashboard_screen_02), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             TextButton(onClick = onOpenTasks) { Text("همه وظایف") }
         }
         if (s.summary.todayOpen.isEmpty()) {
             Text(
-                if (s.summary.totalToday == 0) "برای امروز وظیفه‌ای ثبت نشده است." else "همه وظایف امروز انجام شده‌اند.",
+                if (s.summary.totalToday == 0) stringResource(R.string.dashboard_screen_03) else stringResource(R.string.dashboard_screen_04),
                 style = MaterialTheme.typography.bodyMedium,
                 color = scheme.onSurfaceVariant,
             )
@@ -132,11 +135,11 @@ private fun TodayEvents(s: DashboardUiState.Success, onOpenCalendar: () -> Unit,
     val scheme = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("رویدادهای امروز", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.dashboard_screen_05), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             TextButton(onClick = onOpenCalendar) { Text("تقویم") }
         }
         if (s.todayEvents.isEmpty()) {
-            Text("برای امروز رویدادی ثبت نشده است.", style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.dashboard_screen_06), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         }
         s.todayEvents.forEach { e ->
             RoozYarCard(Modifier.fillMaxWidth(), onClick = { onEditEvent(e.id) }) {
@@ -159,7 +162,7 @@ private fun FocusCard(minutes: Int, onOpenFocus: () -> Unit) {
     RoozYarCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("تمرکز امروز", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.dashboard_screen_07), style = MaterialTheme.typography.titleSmall)
                 Text("${minutes.toPersianDigits()} دقیقه", style = MaterialTheme.typography.headlineSmall, color = scheme.primary)
             }
             OutlinedButton(onClick = onOpenFocus, shape = RoundedCornerShape(50)) { Text("شروع تمرکز") }
@@ -171,11 +174,11 @@ private fun FocusCard(minutes: Int, onOpenFocus: () -> Unit) {
 private fun GoalsSection(s: DashboardUiState.Success, onOpenGoals: () -> Unit, onOpenGoal: (Long) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("اهداف فعال", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.dashboard_screen_08), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             TextButton(onClick = onOpenGoals) { Text("همه اهداف") }
         }
         if (s.goals.isEmpty()) {
-            Text("هدف فعالی ندارید.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.dashboard_screen_09), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         s.goals.forEach { goal -> GoalCard(goal, s.localToday) { onOpenGoal(goal.id) } }
     }
@@ -185,7 +188,7 @@ private fun GoalsSection(s: DashboardUiState.Success, onOpenGoals: () -> Unit, o
 private fun QuickActions(onAddTask: () -> Unit, onAddEvent: () -> Unit, onAddJournal: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("دسترسی سریع", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.dashboard_screen_10), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AssistChip(onClick = onAddEvent, label = { Text("رویداد") }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
             AssistChip(onClick = onAddJournal, label = { Text("یادداشت") }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
@@ -203,10 +206,10 @@ private fun QuickActions(onAddTask: () -> Unit, onAddEvent: () -> Unit, onAddJou
 private fun ProgressCard(summary: TodaySummary) {
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("پیشرفت امروز", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.dashboard_screen_11), style = MaterialTheme.typography.titleSmall)
             if (summary.totalToday == 0) {
                 Text(
-                    "وظیفه‌ای با مهلت امروز ندارید.",
+                    stringResource(R.string.dashboard_screen_12),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -238,7 +241,7 @@ private fun HabitsCard(habits: HabitsToday, onClick: () -> Unit) {
     RoozYarCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("عادت‌های امروز", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.dashboard_screen_13), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (habits.total > 0) {
                     Text(
                         "${habits.done.toPersianDigits()} از ${habits.total.toPersianDigits()}",
@@ -248,7 +251,7 @@ private fun HabitsCard(habits: HabitsToday, onClick: () -> Unit) {
                 }
             }
             if (habits.total == 0) {
-                Text("امروز عادتی برنامه‌ریزی نشده است.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.dashboard_screen_14), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } else {
                 AnimatedLinearProgress(
                     progress = habits.progress,

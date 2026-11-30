@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.journal
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,25 +49,25 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
 
     if (state.isLoading) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar(if (state.isNew) "یادداشت جدید" else "ویرایش یادداشت", onBack = onDone)
+            RoozYarTopBar(if (state.isNew) stringResource(R.string.journal_edit_screen_01) else stringResource(R.string.journal_edit_screen_02), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         return
     }
 
     FormScreen(
-        title = if (state.isNew) "یادداشت جدید" else "ویرایش یادداشت",
+        title = if (state.isNew) stringResource(R.string.journal_edit_screen_01) else stringResource(R.string.journal_edit_screen_02),
         onBack = onDone,
-        primaryLabel = "ذخیره",
+        primaryLabel = stringResource(R.string.journal_edit_screen_03),
         onPrimary = { viewModel.save(asDraft = false) },
         primaryEnabled = !state.isSaving,
-        secondaryLabel = "پیش‌نویس",
+        secondaryLabel = stringResource(R.string.journal_screen_09),
         onSecondary = { viewModel.save(asDraft = true) },
         topActions = {
             IconButton(onClick = viewModel::onStarToggle) {
                 Icon(
                     if (state.starred) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                    contentDescription = if (state.starred) "حذف ستاره" else "ستاره‌دار کردن",
+                    contentDescription = if (state.starred) stringResource(R.string.journal_screen_07) else stringResource(R.string.journal_screen_08),
                     tint = if (state.starred) scheme.secondary else scheme.onSurfaceVariant,
                 )
             }
@@ -73,29 +76,29 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
             }
         },
     ) {
-        FormSection("نوشته", Icons.Outlined.Edit) {
+        FormSection(stringResource(R.string.journal_edit_screen_04), Icons.Outlined.Edit) {
             FormField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,
-                label = "عنوان",
+                label = stringResource(R.string.task_edit_06),
                 tag = FieldTag.Optional,
-                placeholder = "عنوان کوتاه",
+                placeholder = stringResource(R.string.journal_edit_screen_05),
                 maxChars = 100,
             )
             val words = countWords(state.body)
             FormField(
                 value = state.body,
                 onValueChange = viewModel::onBodyChange,
-                label = "متن یادداشت",
-                placeholder = "امروز چه گذشت؟ چه حسی داری؟",
+                label = stringResource(R.string.journal_edit_screen_06),
+                placeholder = stringResource(R.string.journal_edit_screen_07),
                 singleLine = false,
                 minLines = 8,
-                error = if (state.contentError) "عنوان یا متن را بنویسید." else null,
-                helper = if (words == 0) "همه چیز فقط روی گوشی شما می‌ماند." else "${words.toPersianDigits()} واژه • ${maxOf(1, (words + 199) / 200).toPersianDigits()} دقیقه مطالعه",
+                error = if (state.contentError) stringResource(R.string.journal_edit_screen_08) else null,
+                helper = if (words == 0) stringResource(R.string.journal_edit_screen_09) else "${words.toPersianDigits()} واژه • ${maxOf(1, (words + 199) / 200).toPersianDigits()} دقیقه مطالعه",
             )
         }
 
-        FormSection("حال‌وهوا", Icons.Outlined.EmojiEmotions) {
+        FormSection(stringResource(R.string.journal_edit_screen_10), Icons.Outlined.EmojiEmotions) {
             ChoiceChips(
                 options = listOf<JournalMood?>(null) + JournalMood.entries,
                 selected = state.mood,
@@ -104,14 +107,14 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
             )
         }
 
-        FormSection("برچسب‌ها", Icons.Outlined.Label) {
+        FormSection(stringResource(R.string.journal_edit_screen_11), Icons.Outlined.Label) {
             FormField(
                 value = state.tagsText,
                 onValueChange = viewModel::onTagsChange,
-                label = "برچسب‌ها",
+                label = stringResource(R.string.journal_edit_screen_11),
                 tag = FieldTag.Optional,
-                placeholder = "کار، ایده، سلامت",
-                helper = "با ویرگول از هم جدا کنید.",
+                placeholder = stringResource(R.string.journal_edit_screen_12),
+                helper = stringResource(R.string.journal_edit_screen_13),
             )
         }
 
@@ -120,9 +123,9 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
 
     if (confirmDelete) {
         ConfirmDialog(
-            title = "حذف یادداشت",
-            message = "این یادداشت برای همیشه حذف می‌شود.",
-            confirmLabel = "حذف",
+            title = stringResource(R.string.journal_edit_screen_14),
+            message = stringResource(R.string.journal_edit_screen_15),
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = { confirmDelete = false; viewModel.delete() },
             onDismiss = { confirmDelete = false },

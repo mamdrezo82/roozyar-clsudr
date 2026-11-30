@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.calendar
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,7 +57,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 
-private val weekdayHeaders = listOf("ش", "ی", "د", "س", "چ", "پ", "ج")
+private val weekdayHeaders = listOf(stringResource(R.string.calendar_screen_01), stringResource(R.string.calendar_screen_02), stringResource(R.string.calendar_screen_03), stringResource(R.string.calendar_screen_04), stringResource(R.string.calendar_screen_05), stringResource(R.string.calendar_screen_06), stringResource(R.string.calendar_screen_07))
 
 @Composable
 fun CalendarScreen(
@@ -71,7 +74,7 @@ fun CalendarScreen(
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             RoozYarTopBar(
-                title = "تقویم شمسی",
+                title = stringResource(R.string.calendar_screen_08),
                 actions = { AssistChip(onClick = viewModel::goToToday, label = { Text("امروز") }, modifier = Modifier.padding(end = 8.dp)) },
             )
             when {
@@ -240,7 +243,7 @@ private fun Agenda(
         Text("${agenda.itemCount.toPersianDigits()} مورد", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
     }
     if (agenda.itemCount == 0 && agenda.habits.isEmpty()) {
-        Text("برای این روز برنامه‌ای ثبت نشده است.", style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+        Text(stringResource(R.string.calendar_screen_09), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
     }
     agenda.events.forEach { event -> EventCard(event, state.zone) { onEditEvent(event.id) } }
     agenda.tasks.forEach { task ->
@@ -255,13 +258,13 @@ private fun Agenda(
     agenda.goals.forEach { goal ->
         RoozYarCard(Modifier.fillMaxWidth(), onClick = { onOpenGoal(goal.id) }) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("مهلت هدف", style = MaterialTheme.typography.labelSmall, color = scheme.tertiary)
+                Text(stringResource(R.string.calendar_screen_10), style = MaterialTheme.typography.labelSmall, color = scheme.tertiary)
                 Text(goal.title, style = MaterialTheme.typography.titleSmall)
             }
         }
     }
     if (agenda.habits.isNotEmpty()) {
-        Text("عادت‌ها", style = MaterialTheme.typography.titleSmall, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        Text(stringResource(R.string.hub_screen_01), style = MaterialTheme.typography.titleSmall, color = scheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         agenda.habits.forEach { habit ->
             val done = habit.id in state.habitsDone
             RoozYarCard(Modifier.fillMaxWidth(), onClick = onOpenHabits) {
@@ -270,7 +273,7 @@ private fun Agenda(
                     Text(habit.title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     Icon(
                         if (done) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                        contentDescription = if (done) "انجام شده" else "انجام نشده",
+                        contentDescription = if (done) stringResource(R.string.calendar_screen_11) else stringResource(R.string.calendar_screen_12),
                         tint = if (done) scheme.primary else scheme.onSurfaceVariant,
                     )
                 }
@@ -306,7 +309,7 @@ private fun EventCard(event: Event, zone: ZoneId, onClick: () -> Unit) {
 
 /** «۱۰:۳۰ تا ۱۲:۰۰», «۱۰:۳۰» or «تمام روز». */
 fun formatEventTime(event: Event, zone: ZoneId): String {
-    if (!event.hasTime) return "تمام روز"
+    if (!event.hasTime) return stringResource(R.string.calendar_screen_13)
     fun hm(i: java.time.Instant): String {
         val t = i.atZone(zone)
         return String.format(Locale.ROOT, "%02d:%02d", t.hour, t.minute).toPersianDigits()

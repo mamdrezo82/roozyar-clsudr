@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.habits
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +57,7 @@ fun HabitsScreen(
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar("عادت‌ها", onBack = onBack)
+            RoozYarTopBar(stringResource(R.string.hub_screen_01), onBack = onBack)
             when {
                 state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -102,12 +105,12 @@ private fun TodayCard(state: HabitsUiState) {
                     trackColor = scheme.surfaceContainerHighest,
                     strokeWidth = 6.dp,
                 )
-                Text("٪" + (state.progress * 100).toInt().toPersianDigits(), style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.goals_screen_06) + (state.progress * 100).toInt().toPersianDigits(), style = MaterialTheme.typography.labelMedium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("عادت‌های امروز", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.dashboard_screen_13), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    if (state.totalToday == 0) "امروز عادتی برنامه‌ریزی نشده است."
+                    if (state.totalToday == 0) stringResource(R.string.dashboard_screen_14)
                     else "${state.doneToday.toPersianDigits()} از ${state.totalToday.toPersianDigits()} عادت انجام شده",
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
@@ -137,7 +140,7 @@ private fun HabitCard(card: HabitCardState, onClick: () -> Unit, onToggle: () ->
                             modifier = Modifier.size(16.dp),
                         )
                         Text(
-                            if (card.streak > 0) "${card.streak.toPersianDigits()} روز پیاپی" else "بدون استریک",
+                            if (card.streak > 0) "${card.streak.toPersianDigits()} روز پیاپی" else stringResource(R.string.habits_screen_01),
                             style = MaterialTheme.typography.labelMedium,
                             color = if (card.streak > 0) scheme.secondary else scheme.onSurfaceVariant,
                         )
@@ -148,14 +151,14 @@ private fun HabitCard(card: HabitCardState, onClick: () -> Unit, onToggle: () ->
                     habit.targetCount <= 1 -> IconButton(onClick = onToggle) {
                         Icon(
                             if (card.doneToday) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                            contentDescription = if (card.doneToday) "لغو انجام" else "انجام شد",
+                            contentDescription = if (card.doneToday) stringResource(R.string.goal_detail_screen_06) else stringResource(R.string.goal_detail_screen_07),
                             tint = if (card.doneToday) scheme.primary else scheme.onSurfaceVariant,
                             modifier = Modifier.size(32.dp),
                         )
                     }
                     else -> Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { onChange(-1) }, enabled = card.todayCount > 0) {
-                            Icon(Icons.Filled.Remove, contentDescription = "کم کردن")
+                            Icon(Icons.Filled.Remove, contentDescription = stringResource(R.string.habits_screen_02))
                         }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.habits
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,16 +61,16 @@ fun HabitEditScreen(onDone: () -> Unit, viewModel: HabitEditViewModel = hiltView
 
     if (state.isLoading) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar(if (state.isNew) "عادت جدید" else "ویرایش عادت", onBack = onDone)
+            RoozYarTopBar(if (state.isNew) stringResource(R.string.habit_edit_screen_01) else stringResource(R.string.habit_edit_screen_02), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         return
     }
 
     FormScreen(
-        title = if (state.isNew) "عادت جدید" else "ویرایش عادت",
+        title = if (state.isNew) stringResource(R.string.habit_edit_screen_01) else stringResource(R.string.habit_edit_screen_02),
         onBack = onDone,
-        primaryLabel = if (state.isNew) "افزودن عادت" else "ذخیره تغییرات",
+        primaryLabel = if (state.isNew) stringResource(R.string.habit_edit_screen_03) else stringResource(R.string.task_edit_04),
         onPrimary = viewModel::save,
         primaryEnabled = !state.isSaving,
         topActions = {
@@ -76,19 +79,19 @@ fun HabitEditScreen(onDone: () -> Unit, viewModel: HabitEditViewModel = hiltView
             }
         },
     ) {
-        FormSection("اطلاعات عادت", Icons.Outlined.Edit) {
+        FormSection(stringResource(R.string.habit_edit_screen_04), Icons.Outlined.Edit) {
             FormField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,
-                label = "نام عادت",
+                label = stringResource(R.string.habit_edit_screen_05),
                 tag = FieldTag.Required,
-                placeholder = "مثلاً: نوشیدن آب",
+                placeholder = stringResource(R.string.habit_edit_screen_06),
                 leadingIcon = Icons.Outlined.Edit,
-                error = if (state.titleError) "نام عادت را وارد کنید." else null,
+                error = if (state.titleError) stringResource(R.string.habit_edit_screen_07) else null,
                 maxChars = 60,
             )
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                FieldLabel("آیکون")
+                FieldLabel(stringResource(R.string.habit_edit_screen_08))
                 habitIconKeys.chunked(4).forEach { rowKeys ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowKeys.forEach { key ->
@@ -104,45 +107,45 @@ fun HabitEditScreen(onDone: () -> Unit, viewModel: HabitEditViewModel = hiltView
             }
         }
 
-        FormSection("تکرار و هدف", Icons.Outlined.CalendarMonth) {
+        FormSection(stringResource(R.string.habit_edit_screen_09), Icons.Outlined.CalendarMonth) {
             MultiChoiceChips(
                 options = persianWeek,
                 selected = state.weekdays,
                 onToggle = viewModel::onWeekdayToggle,
                 labelOf = { weekdayLetter(it) },
-                label = "روزهای تکرار",
+                label = stringResource(R.string.habit_edit_screen_10),
                 tag = FieldTag.Required,
-                error = if (state.weekdaysError) "حداقل یک روز را انتخاب کنید." else null,
+                error = if (state.weekdaysError) stringResource(R.string.habit_edit_screen_11) else null,
             )
             StepperRow(
-                label = "هدف روزانه",
+                label = stringResource(R.string.habit_edit_screen_12),
                 value = state.targetCount,
                 onValueChange = viewModel::onTargetChange,
                 range = 1..99,
-                suffix = if (state.targetCount == 1) "بار" else "بار در روز",
+                suffix = if (state.targetCount == 1) stringResource(R.string.habit_edit_screen_13) else stringResource(R.string.habit_edit_screen_14),
             )
             if (state.targetCount > 1) {
                 FormField(
                     value = state.unit,
                     onValueChange = viewModel::onUnitChange,
-                    label = "واحد",
+                    label = stringResource(R.string.habit_edit_screen_15),
                     tag = FieldTag.Optional,
-                    placeholder = "مثلاً: لیوان",
+                    placeholder = stringResource(R.string.habit_edit_screen_16),
                     maxChars = 20,
                 )
             }
         }
 
-        FormSection("یادآوری", Icons.Outlined.Notifications) {
+        FormSection(stringResource(R.string.task_edit_20), Icons.Outlined.Notifications) {
             PickerField(
-                label = "یادآوری روزانه",
+                label = stringResource(R.string.habit_edit_screen_17),
                 valueText = state.reminderMinute?.let { m -> String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60).toPersianDigits() },
-                placeholder = "افزودن یادآوری",
+                placeholder = stringResource(R.string.habit_edit_screen_18),
                 icon = Icons.Outlined.Schedule,
                 tag = FieldTag.Optional,
                 onClick = { showTime = true },
                 onClear = { viewModel.onReminderChange(null) },
-                helper = "فقط در روزهای تکرار و تا وقتی هدف روز کامل نشده یادآوری می‌شود.",
+                helper = stringResource(R.string.habit_edit_screen_19),
             )
         }
 
@@ -158,9 +161,9 @@ fun HabitEditScreen(onDone: () -> Unit, viewModel: HabitEditViewModel = hiltView
     }
     if (confirmDelete) {
         ConfirmDialog(
-            title = "حذف عادت",
-            message = "این عادت و تمام سابقه انجام آن برای همیشه حذف می‌شود.",
-            confirmLabel = "حذف",
+            title = stringResource(R.string.habit_edit_screen_20),
+            message = stringResource(R.string.habit_edit_screen_21),
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = { confirmDelete = false; viewModel.delete() },
             onDismiss = { confirmDelete = false },

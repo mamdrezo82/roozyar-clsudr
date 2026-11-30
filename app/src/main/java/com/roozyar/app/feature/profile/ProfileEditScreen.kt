@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.profile
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +39,7 @@ fun ProfileEditScreen(onDone: () -> Unit, viewModel: ProfileEditViewModel = hilt
 
     if (state.isLoading) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar("ویرایش مشخصات", onBack = onDone)
+            RoozYarTopBar(stringResource(R.string.profile_edit_screen_01), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         return
@@ -44,60 +47,60 @@ fun ProfileEditScreen(onDone: () -> Unit, viewModel: ProfileEditViewModel = hilt
 
     val p = state.profile
     FormScreen(
-        title = "ویرایش مشخصات",
+        title = stringResource(R.string.profile_edit_screen_01),
         onBack = onDone,
-        primaryLabel = "ذخیره تغییرات",
+        primaryLabel = stringResource(R.string.task_edit_04),
         onPrimary = viewModel::save,
         primaryEnabled = !state.isSaving,
     ) {
-        FormSection("مشخصات فردی", Icons.Outlined.Person) {
+        FormSection(stringResource(R.string.profile_edit_screen_02), Icons.Outlined.Person) {
             FormField(
                 value = p.displayName,
                 onValueChange = viewModel::onName,
-                label = "نام",
+                label = stringResource(R.string.profile_edit_screen_03),
                 tag = FieldTag.Optional,
-                placeholder = "نامی که روزیار شما را با آن صدا بزند",
+                placeholder = stringResource(R.string.profile_edit_screen_04),
                 leadingIcon = Icons.Outlined.Person,
-                helper = "در خوشامدگویی صفحه خانه استفاده می‌شود.",
+                helper = stringResource(R.string.profile_edit_screen_05),
                 maxChars = 40,
             )
             FormField(
                 value = p.bio,
                 onValueChange = viewModel::onBio,
-                label = "درباره من",
+                label = stringResource(R.string.profile_edit_screen_06),
                 tag = FieldTag.Optional,
-                placeholder = "یک جمله کوتاه درباره خودتان",
+                placeholder = stringResource(R.string.profile_edit_screen_07),
                 leadingIcon = Icons.Outlined.Info,
                 singleLine = false,
                 minLines = 3,
                 maxChars = 160,
-                helper = "این متن در صفحه پروفایل نمایش داده می‌شود.",
+                helper = stringResource(R.string.profile_edit_screen_08),
             )
         }
 
-        FormSection("اطلاعات تماس", Icons.Outlined.Email) {
+        FormSection(stringResource(R.string.profile_edit_screen_09), Icons.Outlined.Email) {
             FormField(
                 value = p.email,
                 onValueChange = viewModel::onEmail,
-                label = "ایمیل",
+                label = stringResource(R.string.profile_edit_screen_10),
                 tag = FieldTag.Optional,
                 placeholder = "name@example.com",
                 leadingIcon = Icons.Outlined.Email,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             )
-            SwitchRow("نمایش ایمیل در پروفایل", p.showEmail, viewModel::onShowEmail)
+            SwitchRow(stringResource(R.string.profile_edit_screen_11), p.showEmail, viewModel::onShowEmail)
             FormField(
                 value = p.phone,
                 onValueChange = viewModel::onPhone,
-                label = "شماره تماس",
+                label = stringResource(R.string.profile_edit_screen_12),
                 tag = FieldTag.Optional,
                 placeholder = "09xxxxxxxxx",
                 leadingIcon = Icons.Outlined.Phone,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             )
-            SwitchRow("نمایش تلفن در پروفایل", p.showPhone, viewModel::onShowPhone)
+            SwitchRow(stringResource(R.string.profile_edit_screen_13), p.showPhone, viewModel::onShowPhone)
             Text(
-                "این اطلاعات فقط روی همین گوشی ذخیره می‌شوند و جایی ارسال نمی‌شوند.",
+                stringResource(R.string.profile_edit_screen_14),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
             )

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.timeline
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,7 +63,7 @@ fun TimelineScreen(onBack: () -> Unit, viewModel: TimelineViewModel = hiltViewMo
     val scheme = MaterialTheme.colorScheme
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("خط زمانی زندگی", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.timeline_screen_01), onBack = onBack)
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -79,7 +82,7 @@ fun TimelineScreen(onBack: () -> Unit, viewModel: TimelineViewModel = hiltViewMo
                 }
                 if (state.days.isEmpty()) {
                     item(key = "none") {
-                        Text("در این دسته چیزی نیست.", color = scheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.timeline_screen_02), color = scheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
                 state.days.forEach { (date, items) ->

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.hub
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,19 +42,19 @@ private data class HubItem(val title: String, val icon: ImageVector, val availab
 @Composable
 fun HubScreen(onOpenTasks: () -> Unit, onOpenHabits: () -> Unit, onOpenJournal: () -> Unit, onOpenFocus: () -> Unit, onOpenAchievements: () -> Unit, onOpenTimeline: () -> Unit, onOpenReport: () -> Unit, onOpenPlanner: () -> Unit, onOpenAssistant: () -> Unit) {
     val items = listOf(
-        HubItem("وظایف", Icons.Outlined.TaskAlt, available = true, onClick = onOpenTasks),
-        HubItem("عادت‌ها", Icons.Outlined.Repeat, available = true, onClick = onOpenHabits),
-        HubItem("ژورنال", Icons.Outlined.Book, available = true, onClick = onOpenJournal),
-        HubItem("خط زمانی", Icons.Outlined.Timeline, available = true, onClick = onOpenTimeline),
-        HubItem("برنامه‌ریز", Icons.Outlined.EditCalendar, available = true, onClick = onOpenPlanner),
-        HubItem("گزارش‌ها", Icons.Outlined.Insights, available = true, onClick = onOpenReport),
-        HubItem("دستاوردها", Icons.Outlined.EmojiEvents, available = true, onClick = onOpenAchievements),
-        HubItem("تمرکز", Icons.Outlined.Timer, available = true, onClick = onOpenFocus),
-        HubItem("ویجت‌ها", Icons.Outlined.Widgets, available = false),
-        HubItem("دستیار", Icons.Outlined.AutoAwesome, available = true, onClick = onOpenAssistant),
+        HubItem(stringResource(R.string.tasks_screen_01), Icons.Outlined.TaskAlt, available = true, onClick = onOpenTasks),
+        HubItem(stringResource(R.string.hub_screen_01), Icons.Outlined.Repeat, available = true, onClick = onOpenHabits),
+        HubItem(stringResource(R.string.journal_screen_01), Icons.Outlined.Book, available = true, onClick = onOpenJournal),
+        HubItem(stringResource(R.string.hub_screen_02), Icons.Outlined.Timeline, available = true, onClick = onOpenTimeline),
+        HubItem(stringResource(R.string.hub_screen_03), Icons.Outlined.EditCalendar, available = true, onClick = onOpenPlanner),
+        HubItem(stringResource(R.string.hub_screen_04), Icons.Outlined.Insights, available = true, onClick = onOpenReport),
+        HubItem(stringResource(R.string.hub_screen_05), Icons.Outlined.EmojiEvents, available = true, onClick = onOpenAchievements),
+        HubItem(stringResource(R.string.focus_screen_01), Icons.Outlined.Timer, available = true, onClick = onOpenFocus),
+        HubItem(stringResource(R.string.hub_screen_06), Icons.Outlined.Widgets, available = false),
+        HubItem(stringResource(R.string.hub_screen_07), Icons.Outlined.AutoAwesome, available = true, onClick = onOpenAssistant),
     )
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("برنامه‌ها")
+        RoozYarTopBar(stringResource(R.string.hub_screen_08))
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             contentPadding = PaddingValues(16.dp),
@@ -84,7 +87,7 @@ private fun HubCard(item: HubItem, accent: Color) {
                 color = if (item.available) scheme.onSurface else scheme.onSurfaceVariant,
             )
             Text(
-                if (item.available) "باز کردن" else "به‌زودی",
+                if (item.available) stringResource(R.string.hub_screen_09) else stringResource(R.string.hub_screen_10),
                 style = MaterialTheme.typography.labelSmall,
                 color = tint,
             )

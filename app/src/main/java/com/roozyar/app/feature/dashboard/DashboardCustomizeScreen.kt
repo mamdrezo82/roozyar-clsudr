@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.dashboard
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +47,7 @@ fun DashboardCustomizeScreen(onBack: () -> Unit, viewModel: DashboardCustomizeVi
     val scheme = MaterialTheme.colorScheme
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("سفارشی‌سازی صفحه خانه", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.dashboard_customize_screen_01), onBack = onBack)
         val l = layout
         if (l == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -53,27 +56,27 @@ fun DashboardCustomizeScreen(onBack: () -> Unit, viewModel: DashboardCustomizeVi
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("حالت", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.dashboard_customize_screen_02), style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     DashboardMode.entries.forEach { m ->
                         FilterChip(selected = l.mode == m, onClick = { viewModel.setMode(m) }, label = { Text(m.label) }, shape = RoundedCornerShape(50))
                     }
                 }
                 Text(
-                    modeHint(l.mode) + " انتخاب حالت، چیدمان فعلی را با چیدمان آماده آن حالت جایگزین می‌کند.",
+                    modeHint(l.mode) + stringResource(R.string.dashboard_customize_screen_03),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
-                Text("کارت‌ها", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.dashboard_customize_screen_04), style = MaterialTheme.typography.titleMedium)
                 l.order.forEachIndexed { index, card ->
                     RoozYarCard(Modifier.fillMaxWidth()) {
                         Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(card.label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                             IconButton(onClick = { viewModel.move(card, -1) }, enabled = index > 0) {
-                                Icon(Icons.Filled.KeyboardArrowUp, contentDescription = "بالا")
+                                Icon(Icons.Filled.KeyboardArrowUp, contentDescription = stringResource(R.string.dashboard_customize_screen_05))
                             }
                             IconButton(onClick = { viewModel.move(card, 1) }, enabled = index < l.order.lastIndex) {
-                                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = "پایین")
+                                Icon(Icons.Filled.KeyboardArrowDown, contentDescription = stringResource(R.string.dashboard_customize_screen_06))
                             }
                             Switch(checked = card !in l.hidden, onCheckedChange = { viewModel.toggle(card) }, modifier = Modifier.padding(horizontal = 8.dp))
                         }

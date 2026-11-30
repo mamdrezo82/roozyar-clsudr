@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.journal
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,7 +59,7 @@ fun JournalScreen(
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar("ژورنال", onBack = onBack)
+            RoozYarTopBar(stringResource(R.string.journal_screen_01), onBack = onBack)
             when {
                 state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -72,7 +75,7 @@ fun JournalScreen(
                         SearchField(
                             value = state.query,
                             onValueChange = viewModel::onQueryChange,
-                            placeholder = "جست‌وجو در عنوان، متن و برچسب‌ها",
+                            placeholder = stringResource(R.string.journal_screen_02),
                         )
                     }
                     item(key = "filters") {
@@ -90,7 +93,7 @@ fun JournalScreen(
                     if (state.entries.isEmpty()) {
                         item(key = "none") {
                             Text(
-                                "نتیجه‌ای پیدا نشد.",
+                                stringResource(R.string.journal_screen_03),
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                                 textAlign = TextAlign.Center,
                                 color = scheme.onSurfaceVariant,
@@ -120,9 +123,9 @@ fun JournalScreen(
 private fun StatsCard(stats: JournalStats) {
     RoozYarCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(vertical = 16.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Stat("روز استمرار", stats.streakDays, MaterialTheme.colorScheme.secondary)
-            Stat("یادداشت", stats.entryCount, MaterialTheme.colorScheme.primary)
-            Stat("کلمه این هفته", stats.wordsThisWeek, MaterialTheme.colorScheme.tertiary)
+            Stat(stringResource(R.string.journal_screen_04), stats.streakDays, MaterialTheme.colorScheme.secondary)
+            Stat(stringResource(R.string.journal_screen_05), stats.entryCount, MaterialTheme.colorScheme.primary)
+            Stat(stringResource(R.string.journal_screen_06), stats.wordsThisWeek, MaterialTheme.colorScheme.tertiary)
         }
     }
 }
@@ -153,7 +156,7 @@ private fun EntryCard(entry: JournalEntry, state: JournalUiState, onClick: () ->
                 IconButton(onClick = onStar) {
                     Icon(
                         if (entry.starred) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                        contentDescription = if (entry.starred) "حذف ستاره" else "ستاره‌دار کردن",
+                        contentDescription = if (entry.starred) stringResource(R.string.journal_screen_07) else stringResource(R.string.journal_screen_08),
                         tint = if (entry.starred) scheme.secondary else scheme.onSurfaceVariant,
                     )
                 }
@@ -169,7 +172,7 @@ private fun EntryCard(entry: JournalEntry, state: JournalUiState, onClick: () ->
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (entry.isDraft) Pill("پیش‌نویس", scheme.secondary)
+                if (entry.isDraft) Pill(stringResource(R.string.journal_screen_09), scheme.secondary)
                 entry.mood?.let { Pill("${it.emoji} ${it.label}", scheme.tertiary) }
                 entry.tags.take(3).forEach { Pill("#$it", scheme.primary) }
             }

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,7 +64,7 @@ fun GoalDetailScreen(
     Column(Modifier.fillMaxSize()) {
         val success = state as? GoalDetailUiState.Success
         RoozYarTopBar(
-            title = "جزئیات هدف",
+            title = stringResource(R.string.goal_detail_screen_01),
             onBack = onBack,
             actions = {
                 if (success != null) {
@@ -88,7 +91,7 @@ fun GoalDetailScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Tag(goal.category.label, scheme.tertiary)
                         if (goal.priority != TaskPriority.NORMAL) Tag(priorityLabel(goal.priority), priorityColor(goal.priority))
-                        if (goal.completed) Tag("تکمیل‌شده", scheme.primary)
+                        if (goal.completed) Tag(stringResource(R.string.goal_detail_screen_02), scheme.primary)
                     }
                     Text(goal.title, style = MaterialTheme.typography.headlineSmall)
                     if (goal.description.isNotBlank()) {
@@ -105,8 +108,8 @@ fun GoalDetailScreen(
                     RoozYarCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row {
-                                Text("پیشرفت", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                                Text("٪" + (goal.progress * 100).toInt().toPersianDigits(), style = MaterialTheme.typography.titleMedium, color = scheme.primary)
+                                Text(stringResource(R.string.goal_detail_screen_03), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                                Text(stringResource(R.string.goals_screen_06) + (goal.progress * 100).toInt().toPersianDigits(), style = MaterialTheme.typography.titleMedium, color = scheme.primary)
                             }
                             AnimatedLinearProgress(
                                 progress = goal.progress,
@@ -117,9 +120,9 @@ fun GoalDetailScreen(
                         }
                     }
 
-                    Text("مایلستون‌ها", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.goal_detail_screen_04), style = MaterialTheme.typography.titleMedium)
                     if (goal.milestones.isEmpty()) {
-                        Text("هنوز مرحله‌ای تعریف نشده. هدف بزرگ را به مرحله‌های کوچک تقسیم کنید.", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                        Text(stringResource(R.string.goal_detail_screen_05), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                     }
                     goal.milestones.forEach { m ->
                         RoozYarCard(Modifier.fillMaxWidth(), onClick = { viewModel.toggleMilestone(m) }) {
@@ -127,7 +130,7 @@ fun GoalDetailScreen(
                                 IconButton(onClick = { viewModel.toggleMilestone(m) }) {
                                     Icon(
                                         if (m.done) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                                        contentDescription = if (m.done) "لغو انجام" else "انجام شد",
+                                        contentDescription = if (m.done) stringResource(R.string.goal_detail_screen_06) else stringResource(R.string.goal_detail_screen_07),
                                         tint = if (m.done) scheme.primary else scheme.onSurfaceVariant,
                                     )
                                 }
@@ -139,7 +142,7 @@ fun GoalDetailScreen(
                                     textDecoration = if (m.done) TextDecoration.LineThrough else null,
                                 )
                                 IconButton(onClick = { viewModel.deleteMilestone(m) }) {
-                                    Icon(Icons.Filled.Close, contentDescription = "حذف مرحله", tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.goal_detail_screen_08), tint = scheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                                 }
                             }
                         }
@@ -160,7 +163,7 @@ fun GoalDetailScreen(
                     }
 
                     if (s.tasks.isNotEmpty()) {
-                        Text("وظایف مرتبط", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.goal_detail_screen_09), style = MaterialTheme.typography.titleMedium)
                         s.tasks.forEach { task ->
                             TaskItem(
                                 task = task,

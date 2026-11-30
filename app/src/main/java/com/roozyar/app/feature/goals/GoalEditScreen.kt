@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,16 +53,16 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
 
     if (state.isLoading) {
         Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar(if (state.isNew) "هدف جدید" else "ویرایش هدف", onBack = onDone)
+            RoozYarTopBar(if (state.isNew) stringResource(R.string.goal_edit_screen_01) else stringResource(R.string.goal_edit_screen_02), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         return
     }
 
     FormScreen(
-        title = if (state.isNew) "هدف جدید" else "ویرایش هدف",
+        title = if (state.isNew) stringResource(R.string.goal_edit_screen_01) else stringResource(R.string.goal_edit_screen_02),
         onBack = onDone,
-        primaryLabel = if (state.isNew) "افزودن هدف" else "ذخیره تغییرات",
+        primaryLabel = if (state.isNew) stringResource(R.string.goal_edit_screen_03) else stringResource(R.string.task_edit_04),
         onPrimary = viewModel::save,
         primaryEnabled = !state.isSaving,
         topActions = {
@@ -68,57 +71,57 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
             }
         },
     ) {
-        FormSection("اطلاعات هدف", Icons.Outlined.Flag) {
+        FormSection(stringResource(R.string.goal_edit_screen_04), Icons.Outlined.Flag) {
             FormField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,
-                label = "عنوان هدف",
+                label = stringResource(R.string.goal_edit_screen_05),
                 tag = FieldTag.Required,
-                placeholder = "مثلاً: دفاع از پایان‌نامه",
+                placeholder = stringResource(R.string.goal_edit_screen_06),
                 leadingIcon = Icons.Outlined.Edit,
-                error = if (state.titleError) "عنوان را وارد کنید." else null,
+                error = if (state.titleError) stringResource(R.string.task_edit_08) else null,
                 maxChars = 100,
             )
             FormField(
                 value = state.description,
                 onValueChange = viewModel::onDescriptionChange,
-                label = "توضیحات",
+                label = stringResource(R.string.task_edit_09),
                 tag = FieldTag.Optional,
-                placeholder = "چرا این هدف مهم است؟ معیار موفقیت چیست؟",
+                placeholder = stringResource(R.string.goal_edit_screen_07),
                 singleLine = false,
                 minLines = 3,
                 maxChars = 400,
             )
         }
 
-        FormSection("دسته و اولویت", Icons.Outlined.Category) {
+        FormSection(stringResource(R.string.goal_edit_screen_08), Icons.Outlined.Category) {
             ChoiceChips(
                 options = GoalCategory.entries,
                 selected = state.category,
                 onSelect = viewModel::onCategoryChange,
                 labelOf = { it.label },
-                label = "دسته",
+                label = stringResource(R.string.task_edit_13),
             )
             ChoiceChips(
                 options = TaskPriority.entries,
                 selected = state.priority,
                 onSelect = viewModel::onPriorityChange,
                 labelOf = { priorityLabel(it) },
-                label = "اولویت",
+                label = stringResource(R.string.task_edit_12),
             )
         }
 
-        FormSection("مهلت", Icons.Outlined.CalendarMonth) {
+        FormSection(stringResource(R.string.task_edit_15), Icons.Outlined.CalendarMonth) {
             val d = state.deadline
             PickerField(
-                label = "مهلت نهایی",
+                label = stringResource(R.string.goal_edit_screen_09),
                 valueText = d?.let { "${it.day.toPersianDigits()} ${JalaliFormatter.monthName(it.month)} ${it.year.toPersianDigits()}" },
-                placeholder = "انتخاب تاریخ",
+                placeholder = stringResource(R.string.task_edit_16),
                 icon = Icons.Outlined.CalendarMonth,
                 tag = FieldTag.Optional,
                 onClick = { showDate = true },
                 onClear = { viewModel.onDeadlineChange(null) },
-                helper = "مایلستون‌ها را بعد از ساخت هدف، در صفحه جزئیات اضافه می‌کنید.",
+                helper = stringResource(R.string.goal_edit_screen_10),
             )
         }
 
@@ -135,9 +138,9 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
     }
     if (confirmDelete) {
         ConfirmDialog(
-            title = "حذف هدف",
-            message = "این هدف و مایلستون‌هایش حذف می‌شوند. وظایف مرتبط حذف نمی‌شوند.",
-            confirmLabel = "حذف",
+            title = stringResource(R.string.goal_edit_screen_11),
+            message = stringResource(R.string.goal_edit_screen_12),
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = { confirmDelete = false; viewModel.delete() },
             onDismiss = { confirmDelete = false },

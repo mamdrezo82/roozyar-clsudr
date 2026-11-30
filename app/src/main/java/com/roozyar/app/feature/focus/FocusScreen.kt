@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.focus
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +70,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
     SideEffect { view.keepScreenOn = running }
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("تمرکز", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.focus_screen_01), onBack = onBack)
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -89,7 +92,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(formatClock(state.remainingSeconds), style = MaterialTheme.typography.displayMedium)
                                 Text(
-                                    if (active.kind == FocusKind.WORK) "در حال تمرکز" else "استراحت",
+                                    if (active.kind == FocusKind.WORK) stringResource(R.string.focus_screen_02) else stringResource(R.string.focus_screen_03),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = scheme.onSurfaceVariant,
                                 )
@@ -98,11 +101,11 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                         val link = active.taskId?.let { state.taskTitles[it] } ?: active.goalId?.let { state.goalTitles[it] }
                         if (link != null) Text(link, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                         OutlinedButton(onClick = { confirmStop = true }, shape = RoundedCornerShape(50), modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                            Text(if (active.kind == FocusKind.WORK) "توقف جلسه" else "پایان استراحت", style = MaterialTheme.typography.labelLarge)
+                            Text(if (active.kind == FocusKind.WORK) stringResource(R.string.focus_screen_04) else stringResource(R.string.focus_screen_05), style = MaterialTheme.typography.labelLarge)
                         }
                     }
                 } else {
-                    Text("مدت جلسه", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.focus_screen_06), style = MaterialTheme.typography.titleSmall)
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         focusPresetMinutes.forEach { m ->
                             FilterChip(
@@ -114,7 +117,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                         }
                     }
                     if (state.openTasks.isNotEmpty()) {
-                        Text("وظیفه مرتبط (اختیاری)", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.focus_screen_07), style = MaterialTheme.typography.titleSmall)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(selected = state.selection.taskId == null, onClick = { viewModel.onTask(null) }, label = { Text("بدون وظیفه") }, shape = RoundedCornerShape(50))
                             state.openTasks.take(12).forEach { t ->
@@ -123,7 +126,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                         }
                     }
                     if (state.goals.isNotEmpty()) {
-                        Text("هدف مرتبط (اختیاری)", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.focus_screen_08), style = MaterialTheme.typography.titleSmall)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(selected = state.selection.goalId == null, onClick = { viewModel.onGoal(null) }, label = { Text("بدون هدف") }, shape = RoundedCornerShape(50))
                             state.goals.forEach { g ->
@@ -138,7 +141,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                         colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
                     ) {
                         Icon(Icons.Outlined.Timer, contentDescription = null)
-                        Text("  شروع تمرکز", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.focus_screen_09), style = MaterialTheme.typography.labelLarge)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         breakPresetMinutes.forEach { m ->
@@ -152,7 +155,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                 StatsCard(state)
 
                 if (state.recent.isNotEmpty()) {
-                    Text("جلسه‌های اخیر", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.focus_screen_10), style = MaterialTheme.typography.titleMedium)
                     state.recent.forEach { s ->
                         SessionRow(s, state, onDelete = { deleting = s })
                     }
@@ -164,18 +167,18 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
     if (confirmStop) {
         val kind = state.active?.kind
         ConfirmDialog(
-            title = if (kind == FocusKind.BREAK) "پایان استراحت" else "توقف جلسه",
-            message = if (kind == FocusKind.BREAK) "استراحت پایان یابد؟" else "جلسه متوقف می‌شود. اگر دست‌کم یک دقیقه گذشته باشد، همان مقدار ثبت می‌شود.",
-            confirmLabel = if (kind == FocusKind.BREAK) "پایان" else "توقف",
+            title = if (kind == FocusKind.BREAK) stringResource(R.string.focus_screen_05) else stringResource(R.string.focus_screen_04),
+            message = if (kind == FocusKind.BREAK) stringResource(R.string.focus_screen_11) else stringResource(R.string.focus_screen_12),
+            confirmLabel = if (kind == FocusKind.BREAK) stringResource(R.string.focus_screen_13) else stringResource(R.string.focus_screen_14),
             onConfirm = { confirmStop = false; viewModel.stop() },
             onDismiss = { confirmStop = false },
         )
     }
     deleting?.let { s ->
         ConfirmDialog(
-            title = "حذف جلسه",
-            message = "این جلسه از گزارش حذف می‌شود.",
-            confirmLabel = "حذف",
+            title = stringResource(R.string.focus_screen_15),
+            message = stringResource(R.string.focus_screen_16),
+            confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = { deleting = null; viewModel.deleteSession(s.id) },
             onDismiss = { deleting = null },
@@ -189,11 +192,11 @@ private fun StatsCard(state: FocusUiState) {
     val stats = state.stats
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("گزارش تمرکز", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.focus_screen_18), style = MaterialTheme.typography.titleSmall)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                Stat("دقیقه امروز", stats.todayMinutes)
-                Stat("جلسه امروز", stats.todaySessions)
-                Stat("دقیقه این هفته", stats.weekMinutes)
+                Stat(stringResource(R.string.focus_screen_19), stats.todayMinutes)
+                Stat(stringResource(R.string.focus_screen_20), stats.todaySessions)
+                Stat(stringResource(R.string.focus_screen_21), stats.weekMinutes)
             }
             val max = (stats.last7Days.maxOrNull() ?: 0).coerceAtLeast(1)
             Row(Modifier.fillMaxWidth().height(64.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
@@ -206,7 +209,7 @@ private fun StatsCard(state: FocusUiState) {
                     )
                 }
             }
-            Text("۷ روز اخیر", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.focus_screen_22), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
         }
     }
 }
@@ -229,13 +232,13 @@ private fun SessionRow(s: FocusSession, state: FocusUiState, onDelete: () -> Uni
         Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(
                 Icons.Outlined.CheckCircle,
-                contentDescription = if (s.completed) "کامل" else "نیمه‌کاره",
+                contentDescription = if (s.completed) stringResource(R.string.focus_screen_23) else stringResource(R.string.focus_screen_24),
                 tint = if (s.completed) scheme.primary else scheme.onSurfaceVariant,
             )
             Column(Modifier.weight(1f)) {
                 Text("${s.actualMinutes.toPersianDigits()} دقیقه" + (link?.let { " • $it" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}" + if (!s.completed) " • زودتر متوقف شد" else "",
+                    "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}" + if (!s.completed) stringResource(R.string.focus_screen_25) else "",
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )

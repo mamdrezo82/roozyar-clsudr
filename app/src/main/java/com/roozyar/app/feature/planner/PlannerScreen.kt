@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.planner
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,7 +66,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
     var pickEnd by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("برنامه‌ریز هوشمند", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.planner_screen_01), onBack = onBack)
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -76,14 +79,14 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                     FilterChip(selected = state.dayOffset == 1, onClick = { viewModel.selectDay(1) }, label = { Text("فردا") }, shape = RoundedCornerShape(50))
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("بازه کاری:", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.planner_screen_02), style = MaterialTheme.typography.labelLarge)
                     AssistChip(onClick = { pickStart = true }, label = { Text("از ${hm(state.windowStart)}") }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
                     AssistChip(onClick = { pickEnd = true }, label = { Text("تا ${hm(state.windowEnd)}") }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
                 }
-                if (state.windowError) Text("بازه کاری باید دست‌کم یک ساعت باشد.", color = scheme.error, style = MaterialTheme.typography.bodySmall)
+                if (state.windowError) Text(stringResource(R.string.planner_screen_03), color = scheme.error, style = MaterialTheme.typography.bodySmall)
 
                 state.plan?.let { plan ->
-                    Text("برنامه پیشنهادی", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.planner_screen_04), style = MaterialTheme.typography.titleMedium)
                     Text(
                         "${JalaliFormatter.weekdayName(plan.date.dayOfWeek)} ${plan.date.toJalali().day.toPersianDigits()} ${JalaliFormatter.monthName(plan.date.toJalali().month)} • " +
                             "زمان آزاد باقی‌مانده: ${duration(plan.freeMinutes)}",
@@ -91,12 +94,12 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                         color = scheme.onSurfaceVariant,
                     )
                     if (plan.blocks.isEmpty()) {
-                        Text("کاری برای چیدن در این روز نیست.", style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                        Text(stringResource(R.string.planner_screen_05), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                     }
                     plan.blocks.forEach { b -> BlockCard(b, onClick = { b.taskId?.let(onEditTask) }) }
                     if (plan.unscheduled.isNotEmpty()) {
                         Text("جا نشد (${plan.unscheduled.size.toPersianDigits()})", style = MaterialTheme.typography.titleSmall, color = scheme.error)
-                        Text("زمان آزاد کافی نبود. بازه کاری را بزرگ‌تر کنید یا برآورد زمان را کوتاه‌تر.", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                        Text(stringResource(R.string.planner_screen_06), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         plan.unscheduled.forEach { t ->
                             RoozYarCard(Modifier.fillMaxWidth(), onClick = { onEditTask(t.id) }) {
                                 Text(t.title, modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleSmall)
@@ -122,7 +125,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                 }
 
                 if (state.suggestions.isNotEmpty()) {
-                    Text("مرحله بعدی اهداف", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.planner_screen_07), style = MaterialTheme.typography.titleMedium)
                     state.suggestions.forEach { s ->
                         RoozYarCard(Modifier.fillMaxWidth()) {
                             Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -136,7 +139,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                     }
                 }
 
-                Text("نمای هفته", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.planner_screen_08), style = MaterialTheme.typography.titleMedium)
                 state.week.forEach { d -> WeekRow(d, state.windowEnd - state.windowStart) }
             }
         }

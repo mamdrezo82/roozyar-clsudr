@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,7 +86,7 @@ fun TaskItem(
             IconButton(onClick = onToggle, modifier = Modifier.align(Alignment.CenterVertically)) {
                 Icon(
                     imageVector = if (done) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
-                    contentDescription = if (done) "بازگردانی وظیفه" else "انجام شد",
+                    contentDescription = if (done) stringResource(R.string.task_item_01) else stringResource(R.string.goal_detail_screen_07),
                     tint = if (done) scheme.primary else scheme.onSurfaceVariant,
                     modifier = Modifier.size(28.dp),
                 )
@@ -123,10 +126,10 @@ fun TaskItem(
                             Text(task.category.label, style = MaterialTheme.typography.labelSmall, color = scheme.tertiary)
                         }
                         if (task.repeat != TaskRepeat.NONE) {
-                            Icon(Icons.Outlined.Repeat, contentDescription = "تکرارشونده", tint = scheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Repeat, contentDescription = stringResource(R.string.task_item_02), tint = scheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                         }
                         if (task.reminderMinutesBefore != null && !done) {
-                            Icon(Icons.Outlined.Notifications, contentDescription = "یادآوری فعال", tint = scheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
+                            Icon(Icons.Outlined.Notifications, contentDescription = stringResource(R.string.task_item_03), tint = scheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                         }
                         if (task.priority != TaskPriority.NORMAL && !done) {
                             val c = priorityColor(task.priority)
@@ -146,7 +149,7 @@ fun TaskItem(
                 var expanded by remember { mutableStateOf(false) }
                 Box(Modifier.align(Alignment.CenterVertically)) {
                     IconButton(onClick = { expanded = true }) {
-                        Icon(Icons.Filled.MoreVert, contentDescription = "گزینه‌ها", tint = scheme.onSurfaceVariant)
+                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.task_item_04), tint = scheme.onSurfaceVariant)
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                         DropdownMenuItem(text = { Text("ویرایش") }, onClick = { expanded = false; onClick() })

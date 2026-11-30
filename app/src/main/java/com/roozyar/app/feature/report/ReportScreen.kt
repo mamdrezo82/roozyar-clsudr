@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.report
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +40,7 @@ fun ReportScreen(onBack: () -> Unit, viewModel: ReportViewModel = hiltViewModel(
     val scheme = MaterialTheme.colorScheme
 
     Column(Modifier.fillMaxSize()) {
-        RoozYarTopBar("گزارش‌ها", onBack = onBack)
+        RoozYarTopBar(stringResource(R.string.hub_screen_04), onBack = onBack)
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
@@ -62,33 +65,33 @@ private fun Content(r: PeriodReport) {
     val c = r.current
     val p = r.previous
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Metric("وظیفه انجام‌شده", c.tasksDone.toPersianDigits(), delta(c.tasksDone - p.tasksDone, ""), Modifier.weight(1f))
-        Metric("دقیقه تمرکز", c.focusMinutes.toPersianDigits(), delta(c.focusMinutes - p.focusMinutes, ""), Modifier.weight(1f))
+        Metric(stringResource(R.string.profile_screen_04), c.tasksDone.toPersianDigits(), delta(c.tasksDone - p.tasksDone, ""), Modifier.weight(1f))
+        Metric(stringResource(R.string.report_screen_01), c.focusMinutes.toPersianDigits(), delta(c.focusMinutes - p.focusMinutes, ""), Modifier.weight(1f))
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Metric("یادداشت", c.journalEntries.toPersianDigits(), delta(c.journalEntries - p.journalEntries, ""), Modifier.weight(1f))
+        Metric(stringResource(R.string.journal_screen_05), c.journalEntries.toPersianDigits(), delta(c.journalEntries - p.journalEntries, ""), Modifier.weight(1f))
         Metric(
-            "پایبندی عادت‌ها",
+            stringResource(R.string.report_screen_02),
             c.habitAdherence?.let { "٪" + it.toPersianDigits() } ?: "—",
-            if (c.habitAdherence != null && p.habitAdherence != null) delta(c.habitAdherence!! - p.habitAdherence!!, "٪") else null,
+            if (c.habitAdherence != null && p.habitAdherence != null) delta(c.habitAdherence!! - p.habitAdherence!!, stringResource(R.string.goals_screen_06)) else null,
             Modifier.weight(1f),
         )
     }
     Text("مقایسه با ${prevLabel(r.period)}", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("نکته‌ها", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.report_screen_03), style = MaterialTheme.typography.titleSmall)
             r.insights.forEach { Text("• " + it.toPersianDigits(), style = MaterialTheme.typography.bodyMedium) }
         }
     }
     if (r.habits.isNotEmpty()) {
-        Text("پایبندی هر عادت", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.report_screen_04), style = MaterialTheme.typography.titleMedium)
         r.habits.forEach { h ->
             RoozYarCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row {
                         Text(h.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                        Text("٪" + h.percent.toPersianDigits(), style = MaterialTheme.typography.labelLarge, color = scheme.primary)
+                        Text(stringResource(R.string.goals_screen_06) + h.percent.toPersianDigits(), style = MaterialTheme.typography.labelLarge, color = scheme.primary)
                     }
                     AnimatedLinearProgress(
                         progress = h.percent / 100f,
