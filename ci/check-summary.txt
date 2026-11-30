@@ -1,7 +1,8 @@
-commit: 6b0f070f289c9640e7dc852173695dbbdf11c4de
+commit: 7817672215fa2f7c3a1861fcc25292e252c68a3d
 release build (R8): OK
 ---- lint
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/build.gradle.kts:19: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:34: Warning: Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the bundle configuration [AppBundleLocaleChanges]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
@@ -75,9 +76,11 @@ release build (R8): OK
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:263: Warning: The resource R.string.jalali_formatter_12 appears to be unused [UnusedResources]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:264: Warning: The resource R.string.form_01 appears to be unused [UnusedResources]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:265: Warning: The resource R.string.form_02 appears to be unused [UnusedResources]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values-en/strings.xml:219: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:219: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
-0 errors, 76 warnings
-   specified in android:roundIcon.
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:26: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+0 errors, 79 warnings
+   ```
 
-0 errors, 76 warnings
+0 errors, 79 warnings
