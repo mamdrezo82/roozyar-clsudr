@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.compose.ui.res.stringResource
+import com.roozyar.app.R
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
@@ -53,7 +56,7 @@ fun TaskEditScreen(
 
     if (state.isLoading || state.loadError != null) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
-            RoozYarTopBar(if (state.isNew) "وظیفه جدید" else "ویرایش وظیفه", onBack = onDone)
+            RoozYarTopBar(if (state.isNew) stringResource(R.string.task_edit_01) else stringResource(R.string.task_edit_02), onBack = onDone)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (state.loadError != null) Text(state.loadError!!, color = MaterialTheme.colorScheme.error) else CircularProgressIndicator()
             }
@@ -62,58 +65,58 @@ fun TaskEditScreen(
     }
 
     FormScreen(
-        title = if (state.isNew) "وظیفه جدید" else "ویرایش وظیفه",
+        title = if (state.isNew) stringResource(R.string.task_edit_01) else stringResource(R.string.task_edit_02),
         onBack = onDone,
-        primaryLabel = if (state.isNew) "افزودن وظیفه" else "ذخیره تغییرات",
+        primaryLabel = if (state.isNew) stringResource(R.string.task_edit_03) else stringResource(R.string.task_edit_04),
         onPrimary = viewModel::save,
         primaryEnabled = !state.isSaving,
     ) {
-        FormSection("اطلاعات وظیفه", Icons.Outlined.Edit) {
+        FormSection(stringResource(R.string.task_edit_05), Icons.Outlined.Edit) {
             FormField(
                 value = state.title,
                 onValueChange = viewModel::onTitleChange,
-                label = "عنوان",
+                label = stringResource(R.string.task_edit_06),
                 tag = FieldTag.Required,
-                placeholder = "مثلاً: ارسال گزارش هفتگی",
+                placeholder = stringResource(R.string.task_edit_07),
                 leadingIcon = Icons.Outlined.Edit,
-                error = if (state.titleError) "عنوان را وارد کنید." else null,
+                error = if (state.titleError) stringResource(R.string.task_edit_08) else null,
                 maxChars = 120,
             )
             FormField(
                 value = state.description,
                 onValueChange = viewModel::onDescriptionChange,
-                label = "توضیحات",
+                label = stringResource(R.string.task_edit_09),
                 tag = FieldTag.Optional,
-                placeholder = "جزئیات یا یادداشت کوتاه",
+                placeholder = stringResource(R.string.task_edit_10),
                 singleLine = false,
                 minLines = 3,
                 maxChars = 400,
             )
         }
 
-        FormSection("اولویت و دسته", Icons.Outlined.Category) {
+        FormSection(stringResource(R.string.task_edit_11), Icons.Outlined.Category) {
             ChoiceChips(
                 options = TaskPriority.entries,
                 selected = state.priority,
                 onSelect = viewModel::onPriorityChange,
                 labelOf = { priorityLabel(it) },
-                label = "اولویت",
+                label = stringResource(R.string.task_edit_12),
             )
             ChoiceChips(
                 options = TaskCategory.entries,
                 selected = state.category,
                 onSelect = viewModel::onCategoryChange,
                 labelOf = { it.label },
-                label = "دسته",
+                label = stringResource(R.string.task_edit_13),
             )
         }
 
-        FormSection("زمان‌بندی", Icons.Outlined.Schedule) {
+        FormSection(stringResource(R.string.task_edit_14), Icons.Outlined.Schedule) {
             val date = state.dueDate
             PickerField(
-                label = "مهلت",
+                label = stringResource(R.string.task_edit_15),
                 valueText = date?.let { "${it.day.toPersianDigits()} ${JalaliFormatter.monthName(it.month)} ${it.year.toPersianDigits()}" },
-                placeholder = "انتخاب تاریخ",
+                placeholder = stringResource(R.string.task_edit_16),
                 icon = Icons.Outlined.CalendarMonth,
                 tag = FieldTag.Optional,
                 onClick = { showDatePicker = true },
@@ -122,9 +125,9 @@ fun TaskEditScreen(
             if (date != null) {
                 val time = state.dueTime
                 PickerField(
-                    label = "ساعت",
+                    label = stringResource(R.string.task_edit_17),
                     valueText = time?.let { String.format(Locale.ROOT, "%02d:%02d", it.hour, it.minute).toPersianDigits() },
-                    placeholder = "افزودن ساعت",
+                    placeholder = stringResource(R.string.task_edit_18),
                     icon = Icons.Outlined.Schedule,
                     tag = FieldTag.Optional,
                     onClick = { showTimePicker = true },
@@ -135,7 +138,7 @@ fun TaskEditScreen(
                     selected = state.repeat,
                     onSelect = viewModel::onRepeatChange,
                     labelOf = { it.label },
-                    label = "تکرار",
+                    label = stringResource(R.string.task_edit_19),
                 )
                 ChoiceChips(
                     options = listOf<Int?>(null) + ReminderTimes.taskOffsetsMinutes,
@@ -145,9 +148,9 @@ fun TaskEditScreen(
                         if (it != null) requestNotifications()
                     },
                     labelOf = { if (it == null) "بدون یادآوری" else ReminderTimes.taskOffsetLabel(it) },
-                    label = "یادآوری",
-                    helper = (if (time == null) "بدون ساعت، یادآوری نسبت به ساعت ۹ صبح همان روز است. " else "") +
-                        "یادآوری‌ها ممکن است کمی با تأخیر برسند.",
+                    label = stringResource(R.string.task_edit_20),
+                    helper = (if (time == null) stringResource(R.string.task_edit_21) else "") +
+                        stringResource(R.string.task_edit_22),
                 )
             }
             ChoiceChips(
@@ -155,14 +158,14 @@ fun TaskEditScreen(
                 selected = state.estimate,
                 onSelect = viewModel::onEstimateChange,
                 labelOf = { if (it == null) "نامشخص" else "${it.toPersianDigits()} دقیقه" },
-                label = "برآورد زمان",
+                label = stringResource(R.string.task_edit_23),
                 tag = FieldTag.Optional,
-                helper = "برنامه‌ریز از این عدد برای چیدن وظیفه در زمان‌های آزاد استفاده می‌کند.",
+                helper = stringResource(R.string.task_edit_24),
             )
         }
 
         if (state.goals.isNotEmpty()) {
-            FormSection("هدف مرتبط", Icons.Outlined.Flag) {
+            FormSection(stringResource(R.string.task_edit_25), Icons.Outlined.Flag) {
                 ChoiceChips(
                     options = listOf<Long?>(null) + state.goals.map { it.id },
                     selected = state.goalId,
