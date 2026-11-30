@@ -8,8 +8,8 @@ import java.time.DayOfWeek
 
 object JalaliFormatter {
     private val monthNames = listOf(
-        stringResource(R.string.jalali_formatter_01), stringResource(R.string.jalali_formatter_02), stringResource(R.string.jalali_formatter_03), stringResource(R.string.jalali_formatter_04), stringResource(R.string.jalali_formatter_05), stringResource(R.string.jalali_formatter_06),
-        stringResource(R.string.jalali_formatter_07), stringResource(R.string.jalali_formatter_08), stringResource(R.string.jalali_formatter_09), stringResource(R.string.jalali_formatter_10), stringResource(R.string.jalali_formatter_11), stringResource(R.string.jalali_formatter_12),
+        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
     )
 
     fun monthName(month: Int): String = monthNames[month - 1]

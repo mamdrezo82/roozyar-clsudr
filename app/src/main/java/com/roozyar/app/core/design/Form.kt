@@ -48,8 +48,8 @@ import com.roozyar.app.core.common.toPersianDigits
 
 enum class FieldTag(val label: String?) {
     None(null),
-    Required(stringResource(R.string.form_01)),
-    Optional(stringResource(R.string.form_02)),
+    Required("ضروری"),
+    Optional("اختیاری"),
 }
 
 /**

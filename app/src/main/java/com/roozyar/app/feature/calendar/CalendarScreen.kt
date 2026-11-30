@@ -57,7 +57,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 
-private val weekdayHeaders = listOf(stringResource(R.string.calendar_screen_01), stringResource(R.string.calendar_screen_02), stringResource(R.string.calendar_screen_03), stringResource(R.string.calendar_screen_04), stringResource(R.string.calendar_screen_05), stringResource(R.string.calendar_screen_06), stringResource(R.string.calendar_screen_07))
+private val weekdayHeaders = listOf("ش", "ی", "د", "س", "چ", "پ", "ج")
 
 @Composable
 fun CalendarScreen(
@@ -309,7 +309,7 @@ private fun EventCard(event: Event, zone: ZoneId, onClick: () -> Unit) {
 
 /** «۱۰:۳۰ تا ۱۲:۰۰», «۱۰:۳۰» or «تمام روز». */
 fun formatEventTime(event: Event, zone: ZoneId): String {
-    if (!event.hasTime) return stringResource(R.string.calendar_screen_13)
+    if (!event.hasTime) return "تمام روز"
     fun hm(i: java.time.Instant): String {
         val t = i.atZone(zone)
         return String.format(Locale.ROOT, "%02d:%02d", t.hour, t.minute).toPersianDigits()
