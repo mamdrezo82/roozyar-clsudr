@@ -1,0 +1,38 @@
+package com.roozyar.app.core.locale
+
+import android.content.Context
+import android.content.res.Configuration
+import java.util.Locale
+
+/** Languages the app is translated into. Add a code here together with a values-<code> folder. */
+data class AppLanguage(val code: String, val nativeName: String)
+
+object AppLocale {
+    val supported = listOf(
+        AppLanguage("fa", "فارسی"),
+        AppLanguage("en", "English"),
+    )
+
+    private const val PREFS = "roozyar_locale"
+    private const val KEY = "language"
+    const val DEFAULT = "fa"
+
+    fun saved(context: Context): String {
+        val code = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+        return if (supported.any { it.code == code }) code!! else DEFAULT
+    }
+
+    fun save(context: Context, code: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, code).apply()
+    }
+
+    /** Wraps a context so resources and layout direction follow the chosen language. */
+    fun wrap(base: Context): Context {
+        val locale = Locale.forLanguageTag(saved(base))
+        Locale.setDefault(locale)
+        val config = Configuration(base.resources.configuration)
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        return base.createConfigurationContext(config)
+    }
+}

@@ -20,7 +20,7 @@ private val RoozYarShapes = Shapes(
 /** The app is Persian-only, so the layout direction is pinned to RTL here, in one place. */
 @Composable
 fun RoozYarTheme(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+    CompositionLocalProvider(LocalLayoutDirection provides (if (androidx.compose.ui.platform.LocalConfiguration.current.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr)) {
         MaterialTheme(
             colorScheme = RoozYarDarkColors,
             typography = RoozYarTypography,

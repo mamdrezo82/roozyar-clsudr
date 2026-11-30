@@ -106,6 +106,20 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                 Text(stringResource(R.string.profile_screen_14), style = MaterialTheme.typography.titleMedium)
                 BackupSection()
 
+                Text(stringResource(R.string.language_title), style = MaterialTheme.typography.titleMedium)
+                val langContext = LocalContext.current
+                val currentLang = com.roozyar.app.core.locale.AppLocale.saved(langContext)
+                com.roozyar.app.core.locale.AppLocale.supported.forEach { lang ->
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (lang.code != currentLang) {
+                            com.roozyar.app.core.locale.AppLocale.save(langContext, lang.code)
+                            (langContext as? android.app.Activity)?.recreate()
+                        }
+                    }) {
+                        Text(lang.nativeName + if (lang.code == currentLang) "  ✓" else "")
+                    }
+                }
+
                 Text(stringResource(R.string.profile_screen_15), style = MaterialTheme.typography.titleMedium)
                 val context = LocalContext.current
                 InfoCard(stringResource(R.string.app_name), "نسخه ${appVersion(context).toPersianDigits()}")
