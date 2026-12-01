@@ -1,5 +1,9 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.Instant
 
 enum class TaskPriority(val level: Int) {
@@ -18,23 +22,25 @@ enum class TaskStatus {
     }
 }
 
-enum class TaskRepeat(val label: String) {
-    NONE("تکرار نشود"),
-    DAILY("هر روز"),
-    WEEKLY("هر هفته"),
-    MONTHLY("هر ماه");
+enum class TaskRepeat(@StringRes val labelRes: Int) {
+    NONE(R.string.enum_label_26),
+    DAILY(R.string.enum_label_27),
+    WEEKLY(R.string.enum_label_28),
+    MONTHLY(R.string.enum_label_29);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): TaskRepeat = entries.firstOrNull { it.name == name } ?: NONE
     }
 }
 
-enum class TaskCategory(val label: String) {
-    NONE("بدون دسته"),
-    WORK("کاری"),
-    STUDY("درسی"),
-    PERSONAL("شخصی"),
-    HEALTH("سلامت");
+enum class TaskCategory(@StringRes val labelRes: Int) {
+    NONE(R.string.enum_label_30),
+    WORK(R.string.enum_label_19),
+    STUDY(R.string.enum_label_31),
+    PERSONAL(R.string.enum_label_20),
+    HEALTH(R.string.enum_label_11);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): TaskCategory = entries.firstOrNull { it.name == name } ?: NONE

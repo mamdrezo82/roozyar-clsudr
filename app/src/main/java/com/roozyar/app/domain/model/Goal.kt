@@ -1,14 +1,19 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.Instant
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
-enum class GoalCategory(val label: String) {
-    ACADEMIC("تحصیلی"),
-    CAREER("شغلی"),
-    HEALTH("سلامت"),
-    PERSONAL("فردی");
+enum class GoalCategory(@StringRes val labelRes: Int) {
+    ACADEMIC(R.string.enum_label_09),
+    CAREER(R.string.enum_label_10),
+    HEALTH(R.string.enum_label_11),
+    PERSONAL(R.string.enum_label_12);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): GoalCategory = entries.firstOrNull { it.name == name } ?: PERSONAL

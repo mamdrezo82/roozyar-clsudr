@@ -1,5 +1,9 @@
 package com.roozyar.app.feature.journal
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
 import com.roozyar.app.core.date.toJalali
@@ -10,10 +14,11 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.Locale
 
-enum class JournalFilter(val label: String) {
-    ALL("همه"),
-    STARRED("ستاره‌دار"),
-    DRAFTS("پیش‌نویس"),
+enum class JournalFilter(@StringRes val labelRes: Int) {
+    ALL(R.string.enum_label_01),
+    STARRED(R.string.enum_label_02),
+    DRAFTS(R.string.journal_screen_09),;
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 data class JournalStats(val streakDays: Int, val entryCount: Int, val wordsThisWeek: Int)

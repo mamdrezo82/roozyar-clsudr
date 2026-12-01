@@ -1,14 +1,19 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.Instant
 
-enum class TimelineType(val label: String) {
-    TASK("وظیفه"),
-    GOAL("هدف"),
-    JOURNAL("ژورنال"),
-    FOCUS("تمرکز"),
-    ACHIEVEMENT("دستاورد"),
-    EVENT("رویداد"),
+enum class TimelineType(@StringRes val labelRes: Int) {
+    TASK(R.string.enum_label_22),
+    GOAL(R.string.enum_label_23),
+    JOURNAL(R.string.journal_screen_01),
+    FOCUS(R.string.focus_screen_01),
+    ACHIEVEMENT(R.string.enum_label_24),
+    EVENT(R.string.enum_label_25),;
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 data class TimelineItem(val type: TimelineType, val at: Instant, val title: String, val subtitle: String? = null)

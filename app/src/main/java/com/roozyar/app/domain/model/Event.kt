@@ -1,14 +1,19 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class EventCategory(val label: String) {
-    WORK("کاری"),
-    PERSONAL("شخصی"),
-    STUDY("مطالعه"),
-    HEALTH("سلامت");
+enum class EventCategory(@StringRes val labelRes: Int) {
+    WORK(R.string.enum_label_19),
+    PERSONAL(R.string.enum_label_20),
+    STUDY(R.string.enum_label_21),
+    HEALTH(R.string.enum_label_11);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): EventCategory = entries.firstOrNull { it.name == name } ?: PERSONAL

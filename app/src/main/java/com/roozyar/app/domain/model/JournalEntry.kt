@@ -1,16 +1,21 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class JournalMood(val label: String, val emoji: String) {
-    GREAT("عالی", "😄"),
-    GOOD("خوب", "🙂"),
-    OKAY("معمولی", "😐"),
-    TIRED("خسته", "😴"),
-    SAD("ناراحت", "😔"),
-    ENERGETIC("پرانرژی", "⚡");
+enum class JournalMood(@StringRes val labelRes: Int, val emoji: String) {
+    GREAT(R.string.enum_label_13, "😄"),
+    GOOD(R.string.enum_label_14, "🙂"),
+    OKAY(R.string.enum_label_15, "😐"),
+    TIRED(R.string.enum_label_16, "😴"),
+    SAD(R.string.enum_label_17, "😔"),
+    ENERGETIC(R.string.enum_label_18, "⚡");
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): JournalMood? = entries.firstOrNull { it.name == name }

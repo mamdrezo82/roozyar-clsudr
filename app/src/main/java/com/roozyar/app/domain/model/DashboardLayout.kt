@@ -1,24 +1,30 @@
 package com.roozyar.app.domain.model
 
-enum class DashboardCard(val label: String) {
-    PROGRESS("پیشرفت امروز"),
-    TODAY_TASKS("وظایف امروز"),
-    HABITS("عادت‌های امروز"),
-    EVENTS("رویدادهای امروز"),
-    FOCUS("تمرکز امروز"),
-    GOALS("اهداف فعال"),
-    LEVEL("سطح و امتیاز"),
-    QUICK_ACTIONS("دسترسی سریع");
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
+enum class DashboardCard(@StringRes val labelRes: Int) {
+    PROGRESS(R.string.dashboard_screen_11),
+    TODAY_TASKS(R.string.dashboard_screen_02),
+    HABITS(R.string.dashboard_screen_13),
+    EVENTS(R.string.dashboard_screen_05),
+    FOCUS(R.string.dashboard_screen_07),
+    GOALS(R.string.dashboard_screen_08),
+    LEVEL(R.string.enum_label_32),
+    QUICK_ACTIONS(R.string.dashboard_screen_10);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String): DashboardCard? = entries.firstOrNull { it.name == name }
     }
 }
 
-enum class DashboardMode(val label: String) {
-    GENERAL("عمومی"),
-    EXAM("کنکور"),
-    INTERNSHIP("کارآموزی");
+enum class DashboardMode(@StringRes val labelRes: Int) {
+    GENERAL(R.string.enum_label_33),
+    EXAM(R.string.enum_label_34),
+    INTERNSHIP(R.string.enum_label_35);
+    val label: String get() = AppStrings.get(labelRes)
 
     companion object {
         fun fromName(name: String?): DashboardMode = entries.firstOrNull { it.name == name } ?: GENERAL

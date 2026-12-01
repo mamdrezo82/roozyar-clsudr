@@ -1,12 +1,17 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.LocalDate
 import java.time.ZoneId
 
-enum class ReportPeriod(val label: String, val days: Int) {
-    DAY("امروز", 1),
-    WEEK("هفته", 7),
-    MONTH("ماه", 30),
+enum class ReportPeriod(@StringRes val labelRes: Int, val days: Int) {
+    DAY(R.string.tasks_screen_07, 1),
+    WEEK(R.string.enum_label_36, 7),
+    MONTH(R.string.enum_label_37, 30),;
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 data class PeriodMetrics(

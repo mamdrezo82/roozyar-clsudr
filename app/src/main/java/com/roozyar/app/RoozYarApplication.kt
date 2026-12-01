@@ -22,6 +22,7 @@ class RoozYarApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.roozyar.app.core.locale.AppStrings.init(this)
         Notifications.createChannels(this)
         // Keeps reminders correct after app updates, restores and clock/time-zone changes.
         appScope.launch { runCatching { rescheduleAll() } }

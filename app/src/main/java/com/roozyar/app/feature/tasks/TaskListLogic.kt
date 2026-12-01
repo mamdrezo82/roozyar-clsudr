@@ -1,5 +1,9 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
 import com.roozyar.app.core.date.toJalali
@@ -13,10 +17,11 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.Locale
 
-enum class TaskFilter(val label: String) {
-    ALL("همه"),
-    OPEN("باز"),
-    DONE("انجام‌شده"),
+enum class TaskFilter(@StringRes val labelRes: Int) {
+    ALL(R.string.enum_label_01),
+    OPEN(R.string.tasks_screen_06),
+    DONE(R.string.enum_label_03),;
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 fun priorityLabel(priority: TaskPriority): String = when (priority) {
@@ -61,13 +66,14 @@ fun formatDue(task: Task, zone: ZoneId): String? {
     }
 }
 
-enum class TaskGroupKind(val title: String) {
-    OVERDUE("عقب‌افتاده"),
-    TODAY("امروز"),
-    TOMORROW("فردا"),
-    LATER("بعداً"),
-    NO_DATE("بدون مهلت"),
-    DONE("انجام‌شده"),
+enum class TaskGroupKind(@StringRes val titleRes: Int) {
+    OVERDUE(R.string.tasks_screen_08),
+    TODAY(R.string.tasks_screen_07),
+    TOMORROW(R.string.enum_label_04),
+    LATER(R.string.enum_label_05),
+    NO_DATE(R.string.enum_label_06),
+    DONE(R.string.enum_label_03),;
+    val title: String get() = AppStrings.get(titleRes)
 }
 
 data class TaskGroup(val kind: TaskGroupKind, val tasks: List<Task>)

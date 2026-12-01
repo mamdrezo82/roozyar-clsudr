@@ -1,5 +1,9 @@
 package com.roozyar.app.feature.calendar
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.date.JalaliDate
 import com.roozyar.app.domain.model.Event
 import com.roozyar.app.domain.model.Goal
@@ -11,11 +15,12 @@ import java.time.ZoneId
 
 enum class Marker { EVENT, TASK, GOAL }
 
-enum class CalendarFilter(val label: String) {
-    ALL("همه"),
-    EVENTS("رویدادها"),
-    TASKS("وظایف"),
-    GOALS("اهداف"),
+enum class CalendarFilter(@StringRes val labelRes: Int) {
+    ALL(R.string.enum_label_01),
+    EVENTS(R.string.enum_label_07),
+    TASKS(R.string.tasks_screen_01),
+    GOALS(R.string.enum_label_08),;
+    val label: String get() = AppStrings.get(labelRes)
 }
 
 /** Everything the calendar can show, already narrowed to one day. */
