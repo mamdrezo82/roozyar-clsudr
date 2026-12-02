@@ -1,4 +1,4 @@
-commit: 82a841b0e135977550e1d36df3fe9fca4ca2a420
+commit: 3980978cff8aa3332e369f4ed55f2cc088f16b85
 release build (R8): OK
 ---- lint
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/build.gradle.kts:19: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
@@ -51,17 +51,10 @@ release build (R8): OK
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:18: Warning: A newer version of androidx.glance:glance-appwidget than 1.1.1 is available: 1.2.0 [GradleDependency]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:18: Warning: A newer version of androidx.glance:glance-appwidget than 1.1.1 is available: 1.2.0 [GradleDependency]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:18: Warning: A newer version of androidx.glance:glance-appwidget than 1.1.1 is available: 1.2.0 [GradleDependency]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:392: Warning: Repeated word "از" in message: possible typo [Typos]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/AndroidManifest.xml:7: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/notifications/Notifications.kt:28: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/notifications/Notifications.kt:30: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:200: Warning: The resource R.string.calendar_screen_01 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:201: Warning: The resource R.string.calendar_screen_02 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:202: Warning: The resource R.string.calendar_screen_03 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:203: Warning: The resource R.string.calendar_screen_04 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:204: Warning: The resource R.string.calendar_screen_05 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:205: Warning: The resource R.string.calendar_screen_06 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:206: Warning: The resource R.string.calendar_screen_07 appears to be unused [UnusedResources]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:212: Warning: The resource R.string.calendar_screen_13 appears to be unused [UnusedResources]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:252: Warning: The resource R.string.jalali_formatter_01 appears to be unused [UnusedResources]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:253: Warning: The resource R.string.jalali_formatter_02 appears to be unused [UnusedResources]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:254: Warning: The resource R.string.jalali_formatter_03 appears to be unused [UnusedResources]
@@ -80,7 +73,7 @@ release build (R8): OK
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:219: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:26: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-0 errors, 79 warnings
+0 errors, 72 warnings
    ```
 
-0 errors, 79 warnings
+0 errors, 72 warnings
