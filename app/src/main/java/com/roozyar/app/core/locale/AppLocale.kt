@@ -17,6 +17,9 @@ object AppLocale {
     private const val KEY = "language"
     const val DEFAULT = "fa"
 
+    /** Language code of the most recently applied locale; read by digit formatting. */
+    @Volatile var currentCode: String = DEFAULT
+
     fun saved(context: Context): String {
         val code = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
         return if (supported.any { it.code == code }) code!! else DEFAULT
@@ -24,11 +27,14 @@ object AppLocale {
 
     fun save(context: Context, code: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, code).apply()
+        currentCode = code
     }
 
     /** Wraps a context so resources and layout direction follow the chosen language. */
     fun wrap(base: Context): Context {
-        val locale = Locale.forLanguageTag(saved(base))
+        val code = saved(base)
+        currentCode = code
+        val locale = Locale.forLanguageTag(code)
         Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)
         config.setLocale(locale)

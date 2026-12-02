@@ -1,5 +1,9 @@
 package com.roozyar.app.domain.model
 
+import androidx.annotation.StringRes
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -80,32 +84,34 @@ object Xp {
 
 class AchievementDef(
     val code: String,
-    val title: String,
-    val description: String,
+    @StringRes val titleRes: Int,
+    @StringRes val descriptionRes: Int,
     val target: Int,
     val value: (ActivityStats) -> Int,
 ) {
+    val title: String get() = AppStrings.get(titleRes)
+    val description: String get() = AppStrings.get(descriptionRes)
     fun isUnlocked(s: ActivityStats): Boolean = value(s) >= target
 }
 
 object AchievementCatalog {
     val all: List<AchievementDef> = listOf(
-        AchievementDef("FIRST_TASK", "اولین قدم", "اولین وظیفه را انجام دهید", 1) { it.tasksDone },
-        AchievementDef("TASKS_10", "ده وظیفه", "۱۰ وظیفه انجام دهید", 10) { it.tasksDone },
-        AchievementDef("TASKS_50", "پنجاه وظیفه", "۵۰ وظیفه انجام دهید", 50) { it.tasksDone },
-        AchievementDef("TASKS_100", "صد وظیفه", "۱۰۰ وظیفه انجام دهید", 100) { it.tasksDone },
-        AchievementDef("HABIT_STREAK_7", "یک هفته پیوسته", "یک عادت را ۷ روز پیاپی انجام دهید", 7) { it.bestHabitStreak },
-        AchievementDef("HABIT_STREAK_30", "یک ماه پیوسته", "یک عادت را ۳۰ روز پیاپی انجام دهید", 30) { it.bestHabitStreak },
-        AchievementDef("HABIT_DAYS_30", "سی روز عادت", "در مجموع ۳۰ بار هدف روزانه یک عادت را کامل کنید", 30) { it.habitDaysDone },
-        AchievementDef("JOURNAL_1", "اولین یادداشت", "اولین یادداشت ژورنال را بنویسید", 1) { it.journalEntries },
-        AchievementDef("JOURNAL_10", "ده یادداشت", "۱۰ یادداشت بنویسید", 10) { it.journalEntries },
-        AchievementDef("JOURNAL_30", "سی یادداشت", "۳۰ یادداشت بنویسید", 30) { it.journalEntries },
-        AchievementDef("FOCUS_60", "یک ساعت تمرکز", "در مجموع ۶۰ دقیقه تمرکز کنید", 60) { it.focusMinutes },
-        AchievementDef("FOCUS_600", "ده ساعت تمرکز", "در مجموع ۶۰۰ دقیقه تمرکز کنید", 600) { it.focusMinutes },
-        AchievementDef("FOCUS_3000", "پنجاه ساعت تمرکز", "در مجموع ۳۰۰۰ دقیقه تمرکز کنید", 3000) { it.focusMinutes },
-        AchievementDef("MILESTONES_5", "مرحله به مرحله", "۵ مایلستون را کامل کنید", 5) { it.milestonesDone },
-        AchievementDef("GOAL_1", "هدف محقق‌شده", "اولین هدف را تکمیل کنید", 1) { it.goalsCompleted },
-        AchievementDef("GOALS_5", "پنج هدف", "۵ هدف را تکمیل کنید", 5) { it.goalsCompleted },
+        AchievementDef("FIRST_TASK", R.string.ach_first_task_title, R.string.ach_first_task_desc, 1) { it.tasksDone },
+        AchievementDef("TASKS_10", R.string.ach_tasks_10_title, R.string.ach_tasks_10_desc, 10) { it.tasksDone },
+        AchievementDef("TASKS_50", R.string.ach_tasks_50_title, R.string.ach_tasks_50_desc, 50) { it.tasksDone },
+        AchievementDef("TASKS_100", R.string.ach_tasks_100_title, R.string.ach_tasks_100_desc, 100) { it.tasksDone },
+        AchievementDef("HABIT_STREAK_7", R.string.ach_habit_streak_7_title, R.string.ach_habit_streak_7_desc, 7) { it.bestHabitStreak },
+        AchievementDef("HABIT_STREAK_30", R.string.ach_habit_streak_30_title, R.string.ach_habit_streak_30_desc, 30) { it.bestHabitStreak },
+        AchievementDef("HABIT_DAYS_30", R.string.ach_habit_days_30_title, R.string.ach_habit_days_30_desc, 30) { it.habitDaysDone },
+        AchievementDef("JOURNAL_1", R.string.ach_journal_1_title, R.string.ach_journal_1_desc, 1) { it.journalEntries },
+        AchievementDef("JOURNAL_10", R.string.ach_journal_10_title, R.string.ach_journal_10_desc, 10) { it.journalEntries },
+        AchievementDef("JOURNAL_30", R.string.ach_journal_30_title, R.string.ach_journal_30_desc, 30) { it.journalEntries },
+        AchievementDef("FOCUS_60", R.string.ach_focus_60_title, R.string.ach_focus_60_desc, 60) { it.focusMinutes },
+        AchievementDef("FOCUS_600", R.string.ach_focus_600_title, R.string.ach_focus_600_desc, 600) { it.focusMinutes },
+        AchievementDef("FOCUS_3000", R.string.ach_focus_3000_title, R.string.ach_focus_3000_desc, 3000) { it.focusMinutes },
+        AchievementDef("MILESTONES_5", R.string.ach_milestones_5_title, R.string.ach_milestones_5_desc, 5) { it.milestonesDone },
+        AchievementDef("GOAL_1", R.string.ach_goal_1_title, R.string.ach_goal_1_desc, 1) { it.goalsCompleted },
+        AchievementDef("GOALS_5", R.string.ach_goals_5_title, R.string.ach_goals_5_desc, 5) { it.goalsCompleted },
     )
 
     /** Achievements whose rule is satisfied but that have not been recorded yet. */
