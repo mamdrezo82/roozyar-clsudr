@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -147,7 +149,7 @@ fun TaskEditScreen(
                         viewModel.onReminderChange(it)
                         if (it != null) requestNotifications()
                     },
-                    labelOf = { if (it == null) "بدون یادآوری" else ReminderTimes.taskOffsetLabel(it) },
+                    labelOf = { if (it == null) AppStrings.get(R.string.msg_182) else ReminderTimes.taskOffsetLabel(it) },
                     label = stringResource(R.string.task_edit_20),
                     helper = (if (time == null) stringResource(R.string.task_edit_21) else "") +
                         stringResource(R.string.task_edit_22),
@@ -157,7 +159,7 @@ fun TaskEditScreen(
                 options = listOf<Int?>(null, 15, 30, 45, 60, 90, 120),
                 selected = state.estimate,
                 onSelect = viewModel::onEstimateChange,
-                labelOf = { if (it == null) "نامشخص" else "${it.toPersianDigits()} دقیقه" },
+                labelOf = { if (it == null) AppStrings.get(R.string.msg_183) else AppStrings.get(R.string.msg_034, it.toPersianDigits()) },
                 label = stringResource(R.string.task_edit_23),
                 tag = FieldTag.Optional,
                 helper = stringResource(R.string.task_edit_24),
@@ -170,7 +172,7 @@ fun TaskEditScreen(
                     options = listOf<Long?>(null) + state.goals.map { it.id },
                     selected = state.goalId,
                     onSelect = viewModel::onGoalChange,
-                    labelOf = { id -> if (id == null) "بدون هدف" else state.goals.firstOrNull { it.id == id }?.title ?: "" },
+                    labelOf = { id -> if (id == null) AppStrings.get(R.string.msg_121) else state.goals.firstOrNull { it.id == id }?.title ?: "" },
                 )
             }
         }

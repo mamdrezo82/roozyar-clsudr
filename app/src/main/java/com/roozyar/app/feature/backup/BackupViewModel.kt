@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.backup
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
@@ -56,10 +59,10 @@ class BackupViewModel @Inject constructor(
                     context.contentResolver.openOutputStream(uri, "wt")?.bufferedWriter(Charsets.UTF_8)?.use { it.write(json) }
                         ?: error("no stream")
                 }
-                _uiState.update { it.copy(busy = false, message = "نسخه پشتیبان ذخیره شد. این فایل رمزنگاری نشده است؛ آن را جای امن نگه دارید.", isError = false) }
+                _uiState.update { it.copy(busy = false, message = AppStrings.get(R.string.msg_094), isError = false) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(busy = false, message = "ذخیره نسخه پشتیبان انجام نشد.", isError = true) }
+                _uiState.update { it.copy(busy = false, message = AppStrings.get(R.string.msg_095), isError = true) }
             }
         }
     }
@@ -71,7 +74,7 @@ class BackupViewModel @Inject constructor(
                 val text = withContext(Dispatchers.IO) {
                     context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: error("no stream")
                 }
-                if (text.length > MAX_BACKUP_CHARS) throw BackupFormatException("فایل بیش از حد بزرگ است.")
+                if (text.length > MAX_BACKUP_CHARS) throw BackupFormatException(AppStrings.get(R.string.msg_096))
                 val counts = repository.inspect(text)
                 pendingJson = text
                 _uiState.update { it.copy(busy = false, pendingCounts = counts) }
@@ -79,7 +82,7 @@ class BackupViewModel @Inject constructor(
                 _uiState.update { it.copy(busy = false, message = e.message, isError = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(busy = false, message = "خواندن فایل ممکن نشد.", isError = true) }
+                _uiState.update { it.copy(busy = false, message = AppStrings.get(R.string.msg_097), isError = true) }
             }
         }
     }
@@ -92,12 +95,12 @@ class BackupViewModel @Inject constructor(
             try {
                 repository.restore(json)
                 runCatching { rescheduleReminders() }
-                _uiState.update { it.copy(busy = false, message = "اطلاعات با موفقیت بازیابی شد.", isError = false) }
+                _uiState.update { it.copy(busy = false, message = AppStrings.get(R.string.msg_098), isError = false) }
             } catch (e: BackupFormatException) {
                 _uiState.update { it.copy(busy = false, message = e.message, isError = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(busy = false, message = "بازیابی انجام نشد. اطلاعات فعلی دست‌نخورده مانده است.", isError = true) }
+                _uiState.update { it.copy(busy = false, message = AppStrings.get(R.string.msg_099), isError = true) }
             }
         }
     }

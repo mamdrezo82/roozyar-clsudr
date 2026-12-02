@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -152,9 +154,9 @@ fun TaskItem(
                         Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.task_item_04), tint = scheme.onSurfaceVariant)
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                        DropdownMenuItem(text = { Text("ویرایش") }, onClick = { expanded = false; onClick() })
+                        DropdownMenuItem(text = { Text(AppStrings.get(R.string.msg_186)) }, onClick = { expanded = false; onClick() })
                         DropdownMenuItem(
-                            text = { Text("حذف", color = scheme.error) },
+                            text = { Text(AppStrings.get(R.string.focus_screen_17), color = scheme.error) },
                             onClick = { expanded = false; onDelete() },
                         )
                     }

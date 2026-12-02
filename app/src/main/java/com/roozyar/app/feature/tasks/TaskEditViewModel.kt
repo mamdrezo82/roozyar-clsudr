@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -83,7 +86,7 @@ class TaskEditViewModel @Inject constructor(
             try {
                 val task = getTask(taskId)
                 if (task == null) {
-                    _uiState.update { it.copy(isLoading = false, loadError = "این وظیفه پیدا نشد.") }
+                    _uiState.update { it.copy(isLoading = false, loadError = AppStrings.get(R.string.msg_184)) }
                     return@launch
                 }
                 original = task
@@ -106,7 +109,7 @@ class TaskEditViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isLoading = false, loadError = "خواندن وظیفه ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, loadError = AppStrings.get(R.string.msg_185)) }
             }
         }
     }
@@ -171,7 +174,7 @@ class TaskEditViewModel @Inject constructor(
                 _uiState.update { it.copy(isSaving = false, saved = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isSaving = false, saveError = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, saveError = AppStrings.get(R.string.msg_106)) }
             }
         }
     }

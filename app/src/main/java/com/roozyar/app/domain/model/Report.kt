@@ -1,5 +1,7 @@
 package com.roozyar.app.domain.model
 
+
+
 import androidx.annotation.StringRes
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
@@ -97,16 +99,16 @@ fun buildReport(
 
     val insights = mutableListOf<String>()
     if (current.isEmpty && current.habitScheduled == 0) {
-        insights += "در این بازه فعالیتی ثبت نشده است."
+        insights += AppStrings.get(R.string.msg_023)
     } else {
         val taskDiff = current.tasksDone - previous.tasksDone
-        if (taskDiff > 0) insights += "$taskDiff وظیفه بیشتر از دوره قبل انجام دادید."
-        if (taskDiff < 0 && previous.tasksDone > 0) insights += "${-taskDiff} وظیفه کمتر از دوره قبل انجام دادید."
+        if (taskDiff > 0) insights += AppStrings.get(R.string.msg_024, taskDiff)
+        if (taskDiff < 0 && previous.tasksDone > 0) insights += AppStrings.get(R.string.msg_025, -taskDiff)
         val focusDiff = current.focusMinutes - previous.focusMinutes
-        if (focusDiff > 0) insights += "$focusDiff دقیقه بیشتر از دوره قبل تمرکز کردید."
-        if (focusDiff < 0 && previous.focusMinutes > 0) insights += "${-focusDiff} دقیقه کمتر از دوره قبل تمرکز کردید."
-        perHabit.maxByOrNull { it.percent }?.let { if (it.percent > 0) insights += "بهترین پایبندی: «${it.title}» با ٪${it.percent}." }
-        perHabit.minByOrNull { it.percent }?.let { if (it.percent < 50) insights += "«${it.title}» نیاز به توجه بیشتری دارد (٪${it.percent})." }
+        if (focusDiff > 0) insights += AppStrings.get(R.string.msg_026, focusDiff)
+        if (focusDiff < 0 && previous.focusMinutes > 0) insights += AppStrings.get(R.string.msg_027, -focusDiff)
+        perHabit.maxByOrNull { it.percent }?.let { if (it.percent > 0) insights += AppStrings.get(R.string.msg_028, it.title, it.percent) }
+        perHabit.minByOrNull { it.percent }?.let { if (it.percent < 50) insights += AppStrings.get(R.string.msg_029, it.title, it.percent) }
     }
     return PeriodReport(period, current, previous, perHabit.sortedByDescending { it.percent }, insights.take(4))
 }

@@ -1,5 +1,8 @@
 package com.roozyar.app.widget
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
 import com.roozyar.app.core.date.toJalali
@@ -30,12 +33,12 @@ fun buildWidgetData(tasks: List<Task>, habits: List<Habit>, logs: List<HabitLog>
     val habitsToday = habitsToday(buildHabitCards(habits, logs, today, zone))
     return WidgetData(
         dateLabel = JalaliFormatter.full(today.toJalali()),
-        tasksLine = if (summary.totalToday == 0) "امروز وظیفه‌ای ندارید"
-        else "وظایف امروز: ${summary.doneToday.toPersianDigits()} از ${summary.totalToday.toPersianDigits()}",
+        tasksLine = if (summary.totalToday == 0) AppStrings.get(R.string.msg_204)
+        else AppStrings.get(R.string.msg_205, summary.doneToday.toPersianDigits(), summary.totalToday.toPersianDigits()),
         tasks = summary.todayOpen.take(WIDGET_MAX_TASKS).map { it.title },
         moreCount = (summary.todayOpen.size - WIDGET_MAX_TASKS).coerceAtLeast(0),
         habitsLine = if (habitsToday.total == 0) null
-        else "عادت‌ها: ${habitsToday.done.toPersianDigits()} از ${habitsToday.total.toPersianDigits()}",
-        overdueLine = if (summary.overdueCount > 0) "${summary.overdueCount.toPersianDigits()} وظیفه عقب‌افتاده" else null,
+        else AppStrings.get(R.string.msg_206, habitsToday.done.toPersianDigits(), habitsToday.total.toPersianDigits()),
+        overdueLine = if (summary.overdueCount > 0) AppStrings.get(R.string.msg_118, summary.overdueCount.toPersianDigits()) else null,
     )
 }

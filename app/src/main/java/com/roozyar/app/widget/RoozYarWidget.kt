@@ -1,5 +1,8 @@
 package com.roozyar.app.widget
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.graphics.Color
@@ -85,18 +88,18 @@ private fun WidgetContent(d: WidgetData?) {
             .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
     ) {
         if (d == null) {
-            Text("روزیار", style = TextStyle(color = ColorProvider(Primary), fontSize = 14.sp, fontWeight = FontWeight.Bold))
-            Text("خواندن اطلاعات ممکن نشد", style = TextStyle(color = ColorProvider(Error), fontSize = 12.sp))
+            Text(AppStrings.get(R.string.app_name), style = TextStyle(color = ColorProvider(Primary), fontSize = 14.sp, fontWeight = FontWeight.Bold))
+            Text(AppStrings.get(R.string.msg_201), style = TextStyle(color = ColorProvider(Error), fontSize = 12.sp))
             return@Column
         }
-        Text("روزیار • ${d.dateLabel}", style = TextStyle(color = ColorProvider(Primary), fontSize = 12.sp, fontWeight = FontWeight.Bold), maxLines = 1)
+        Text(AppStrings.get(R.string.msg_202, d.dateLabel), style = TextStyle(color = ColorProvider(Primary), fontSize = 12.sp, fontWeight = FontWeight.Bold), maxLines = 1)
         Spacer(GlanceModifier.height(6.dp))
         Text(d.tasksLine, style = TextStyle(color = ColorProvider(OnSurface), fontSize = 14.sp, fontWeight = FontWeight.Bold), maxLines = 1)
         d.tasks.forEach { title ->
             Text("• $title", style = TextStyle(color = ColorProvider(OnSurface), fontSize = 13.sp), maxLines = 1)
         }
         if (d.moreCount > 0) {
-            Text("و ${d.moreCount} مورد دیگر", style = TextStyle(color = ColorProvider(Muted), fontSize = 11.sp), maxLines = 1)
+            Text(AppStrings.get(R.string.msg_203, d.moreCount), style = TextStyle(color = ColorProvider(Muted), fontSize = 11.sp), maxLines = 1)
         }
         Spacer(GlanceModifier.height(6.dp))
         d.habitsLine?.let { Text(it, style = TextStyle(color = ColorProvider(Primary), fontSize = 12.sp), maxLines = 1) }

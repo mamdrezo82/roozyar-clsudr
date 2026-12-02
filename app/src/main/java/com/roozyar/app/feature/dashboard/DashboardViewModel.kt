@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.dashboard
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.datastore.UserPreferences
@@ -120,7 +123,7 @@ class DashboardViewModel @Inject constructor(
             zone = zone,
         ) as DashboardUiState
     }
-        .catch { emit(DashboardUiState.Error("خواندن اطلاعات ممکن نشد.")) }
+        .catch { emit(DashboardUiState.Error(AppStrings.get(R.string.msg_119))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DashboardUiState.Loading)
 
     val zone: ZoneId get() = clock.zone

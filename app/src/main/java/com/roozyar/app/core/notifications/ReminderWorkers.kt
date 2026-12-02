@@ -1,5 +1,8 @@
 package com.roozyar.app.core.notifications
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -38,7 +41,7 @@ class TaskReminderWorker(context: Context, params: WorkerParameters) : Coroutine
         Notifications.show(
             applicationContext,
             Notifications.taskNotificationId(id),
-            "یادآوری وظیفه",
+            AppStrings.get(R.string.msg_010),
             if (due != null) "${task.title} • $due" else task.title,
         )
         return Result.success()
@@ -55,7 +58,7 @@ class HabitReminderWorker(context: Context, params: WorkerParameters) : Coroutin
         val doneToday = ep.habitRepository().observeLogsFrom(today).first()
             .firstOrNull { it.habitId == id && it.date == today }?.count ?: 0
         if (habit.isScheduledOn(today) && doneToday < habit.targetCount) {
-            Notifications.show(applicationContext, Notifications.habitNotificationId(id), "یادآوری عادت", habit.title)
+            Notifications.show(applicationContext, Notifications.habitNotificationId(id), AppStrings.get(R.string.msg_011), habit.title)
         }
         ep.scheduler().scheduleHabit(habit) // queue the next occurrence
         return Result.success()
@@ -68,8 +71,8 @@ class FocusEndWorker(context: Context, params: WorkerParameters) : CoroutineWork
         Notifications.show(
             applicationContext,
             Notifications.FOCUS_NOTIFICATION_ID,
-            if (isBreak) "استراحت تمام شد" else "جلسه تمرکز تمام شد",
-            if (isBreak) "وقت شروع دوباره است." else "آفرین! برنامه را باز کنید تا جلسه ثبت شود.",
+            if (isBreak) AppStrings.get(R.string.msg_012) else AppStrings.get(R.string.msg_013),
+            if (isBreak) AppStrings.get(R.string.msg_014) else AppStrings.get(R.string.msg_015),
         )
         return Result.success()
     }

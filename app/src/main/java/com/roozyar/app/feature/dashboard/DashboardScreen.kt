@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.dashboard
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -77,7 +79,7 @@ fun DashboardScreen(
                     Text(s.greeting, style = MaterialTheme.typography.headlineSmall)
                     Text(JalaliFormatter.full(s.today), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 }
-                IconButton(onClick = onCustomize) { Icon(Icons.Outlined.Tune, contentDescription = "سفارشی‌سازی صفحه خانه") }
+                IconButton(onClick = onCustomize) { Icon(Icons.Outlined.Tune, contentDescription = AppStrings.get(R.string.dashboard_customize_screen_01)) }
             }
             if (s.cards.isEmpty()) {
                 Text(
@@ -108,7 +110,7 @@ private fun TodayTasks(s: DashboardUiState.Success, viewModel: DashboardViewMode
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.dashboard_screen_02), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            TextButton(onClick = onOpenTasks) { Text("همه وظایف") }
+            TextButton(onClick = onOpenTasks) { Text(AppStrings.get(R.string.msg_114)) }
         }
         if (s.summary.todayOpen.isEmpty()) {
             Text(
@@ -136,7 +138,7 @@ private fun TodayEvents(s: DashboardUiState.Success, onOpenCalendar: () -> Unit,
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.dashboard_screen_05), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            TextButton(onClick = onOpenCalendar) { Text("تقویم") }
+            TextButton(onClick = onOpenCalendar) { Text(AppStrings.get(R.string.msg_006)) }
         }
         if (s.todayEvents.isEmpty()) {
             Text(stringResource(R.string.dashboard_screen_06), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
@@ -163,9 +165,9 @@ private fun FocusCard(minutes: Int, onOpenFocus: () -> Unit) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(R.string.dashboard_screen_07), style = MaterialTheme.typography.titleSmall)
-                Text("${minutes.toPersianDigits()} دقیقه", style = MaterialTheme.typography.headlineSmall, color = scheme.primary)
+                Text(AppStrings.get(R.string.msg_034, minutes.toPersianDigits()), style = MaterialTheme.typography.headlineSmall, color = scheme.primary)
             }
-            OutlinedButton(onClick = onOpenFocus, shape = RoundedCornerShape(50)) { Text("شروع تمرکز") }
+            OutlinedButton(onClick = onOpenFocus, shape = RoundedCornerShape(50)) { Text(AppStrings.get(R.string.msg_115)) }
         }
     }
 }
@@ -175,7 +177,7 @@ private fun GoalsSection(s: DashboardUiState.Success, onOpenGoals: () -> Unit, o
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.dashboard_screen_08), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            TextButton(onClick = onOpenGoals) { Text("همه اهداف") }
+            TextButton(onClick = onOpenGoals) { Text(AppStrings.get(R.string.msg_116)) }
         }
         if (s.goals.isEmpty()) {
             Text(stringResource(R.string.dashboard_screen_09), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -190,15 +192,15 @@ private fun QuickActions(onAddTask: () -> Unit, onAddEvent: () -> Unit, onAddJou
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.dashboard_screen_10), style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip(onClick = onAddEvent, label = { Text("رویداد") }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
-            AssistChip(onClick = onAddJournal, label = { Text("یادداشت") }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
+            AssistChip(onClick = onAddEvent, label = { Text(AppStrings.get(R.string.enum_label_25)) }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
+            AssistChip(onClick = onAddJournal, label = { Text(AppStrings.get(R.string.journal_screen_05)) }, leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) })
         }
         Button(
             onClick = onAddTask,
             modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(50),
             colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
-        ) { Text("وظیفه جدید", style = MaterialTheme.typography.labelLarge) }
+        ) { Text(AppStrings.get(R.string.task_edit_01), style = MaterialTheme.typography.labelLarge) }
     }
 }
 
@@ -215,7 +217,7 @@ private fun ProgressCard(summary: TodaySummary) {
                 )
             } else {
                 Text(
-                    "${summary.doneToday.toPersianDigits()} از ${summary.totalToday.toPersianDigits()} وظیفه انجام شده است",
+                    AppStrings.get(R.string.msg_117, summary.doneToday.toPersianDigits(), summary.totalToday.toPersianDigits()),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 AnimatedLinearProgress(
@@ -227,7 +229,7 @@ private fun ProgressCard(summary: TodaySummary) {
             }
             if (summary.overdueCount > 0) {
                 Text(
-                    "${summary.overdueCount.toPersianDigits()} وظیفه عقب‌افتاده",
+                    AppStrings.get(R.string.msg_118, summary.overdueCount.toPersianDigits()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -244,7 +246,7 @@ private fun HabitsCard(habits: HabitsToday, onClick: () -> Unit) {
                 Text(stringResource(R.string.dashboard_screen_13), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 if (habits.total > 0) {
                     Text(
-                        "${habits.done.toPersianDigits()} از ${habits.total.toPersianDigits()}",
+                        AppStrings.get(R.string.msg_048, habits.done.toPersianDigits(), habits.total.toPersianDigits()),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )

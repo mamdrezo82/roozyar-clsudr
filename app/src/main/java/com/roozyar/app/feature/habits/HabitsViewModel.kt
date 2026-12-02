@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.habits
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.Habit
@@ -48,7 +51,7 @@ class HabitsViewModel @Inject constructor(
             )
         }
     }
-        .catch { emit(HabitsUiState(isLoading = false, error = "خواندن عادت‌ها ممکن نشد.")) }
+        .catch { emit(HabitsUiState(isLoading = false, error = AppStrings.get(R.string.msg_147))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HabitsUiState())
 
     /** Adds [delta] to today's progress for [habit], clamped to 0..99. */

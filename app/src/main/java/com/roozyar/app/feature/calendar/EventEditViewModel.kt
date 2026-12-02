@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.calendar
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -67,7 +70,7 @@ class EventEditViewModel @Inject constructor(
             try {
                 val e = repository.getEvent(eventId)
                 if (e == null) {
-                    _uiState.update { it.copy(isLoading = false, error = "این رویداد پیدا نشد.") }
+                    _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_104)) }
                     return@launch
                 }
                 original = e
@@ -83,7 +86,7 @@ class EventEditViewModel @Inject constructor(
                 }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(isLoading = false, error = "خواندن رویداد ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_105)) }
             }
         }
     }
@@ -126,7 +129,7 @@ class EventEditViewModel @Inject constructor(
                 _uiState.update { it.copy(isSaving = false, done = true) }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(isSaving = false, error = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, error = AppStrings.get(R.string.msg_106)) }
             }
         }
     }
@@ -139,7 +142,7 @@ class EventEditViewModel @Inject constructor(
                 _uiState.update { it.copy(done = true) }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(error = "حذف انجام نشد.") }
+                _uiState.update { it.copy(error = AppStrings.get(R.string.msg_107)) }
             }
         }
     }

@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.dashboard
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -36,9 +38,9 @@ import com.roozyar.app.core.design.RoozYarTopBar
 import com.roozyar.app.domain.model.DashboardMode
 
 private fun modeHint(mode: DashboardMode) = when (mode) {
-    DashboardMode.GENERAL -> "پیشرفت، رویدادها، وظایف، عادت‌ها و اهداف."
-    DashboardMode.EXAM -> "تمرکز و وظایف درسی در بالا، سپس اهداف، عادت‌ها و سطح."
-    DashboardMode.INTERNSHIP -> "رویدادها و وظایف کاری در بالا، سپس پیشرفت، اهداف و تمرکز."
+    DashboardMode.GENERAL -> AppStrings.get(R.string.msg_108)
+    DashboardMode.EXAM -> AppStrings.get(R.string.msg_109)
+    DashboardMode.INTERNSHIP -> AppStrings.get(R.string.msg_110)
 }
 
 @Composable
@@ -83,7 +85,7 @@ fun DashboardCustomizeScreen(onBack: () -> Unit, viewModel: DashboardCustomizeVi
                     }
                 }
                 OutlinedButton(onClick = viewModel::resetToMode, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(50)) {
-                    Text("بازنشانی به چیدمان آماده «${l.mode.label}»")
+                    Text(AppStrings.get(R.string.msg_111, l.mode.label))
                 }
             }
         }

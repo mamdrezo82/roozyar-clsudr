@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.journal
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -72,7 +74,7 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
                 )
             }
             if (!state.isNew) {
-                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = "حذف یادداشت", tint = scheme.error) }
+                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = AppStrings.get(R.string.journal_edit_screen_14), tint = scheme.error) }
             }
         },
     ) {
@@ -94,7 +96,7 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
                 singleLine = false,
                 minLines = 8,
                 error = if (state.contentError) stringResource(R.string.journal_edit_screen_08) else null,
-                helper = if (words == 0) stringResource(R.string.journal_edit_screen_09) else "${words.toPersianDigits()} واژه • ${maxOf(1, (words + 199) / 200).toPersianDigits()} دقیقه مطالعه",
+                helper = if (words == 0) stringResource(R.string.journal_edit_screen_09) else AppStrings.get(R.string.msg_148, words.toPersianDigits(), maxOf(1, (words + 199) / 200).toPersianDigits()),
             )
         }
 
@@ -103,7 +105,7 @@ fun JournalEditScreen(onDone: () -> Unit, viewModel: JournalEditViewModel = hilt
                 options = listOf<JournalMood?>(null) + JournalMood.entries,
                 selected = state.mood,
                 onSelect = viewModel::onMoodChange,
-                labelOf = { if (it == null) "بدون حال‌وهوا" else "${it.emoji} ${it.label}" },
+                labelOf = { if (it == null) AppStrings.get(R.string.msg_149) else "${it.emoji} ${it.label}" },
             )
         }
 

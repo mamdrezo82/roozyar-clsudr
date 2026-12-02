@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.calendar
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -73,7 +75,7 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
         primaryEnabled = !state.isSaving,
         topActions = {
             if (!state.isNew) {
-                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = "حذف رویداد", tint = scheme.error) }
+                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = AppStrings.get(R.string.event_edit_screen_15), tint = scheme.error) }
             }
         },
     ) {

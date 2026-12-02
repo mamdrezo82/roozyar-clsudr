@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.habits
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -75,7 +77,7 @@ fun HabitEditScreen(onDone: () -> Unit, viewModel: HabitEditViewModel = hiltView
         primaryEnabled = !state.isSaving,
         topActions = {
             if (!state.isNew) {
-                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = "حذف عادت", tint = scheme.error) }
+                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = AppStrings.get(R.string.habit_edit_screen_20), tint = scheme.error) }
             }
         },
     ) {

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.timeline
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.TimelineItem
@@ -62,7 +65,7 @@ class TimelineViewModel @Inject constructor(
             zone = clock.zone,
         )
     }
-        .catch { emit(TimelineUiState(isLoading = false, error = "خواندن خط زمانی ممکن نشد.")) }
+        .catch { emit(TimelineUiState(isLoading = false, error = AppStrings.get(R.string.msg_200))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TimelineUiState())
 
     fun onFilter(type: TimelineType?) = filter.update { type }

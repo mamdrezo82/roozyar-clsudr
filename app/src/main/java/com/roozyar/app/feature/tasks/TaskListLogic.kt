@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+
+
 import androidx.annotation.StringRes
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
@@ -25,9 +27,9 @@ enum class TaskFilter(@StringRes val labelRes: Int) {
 }
 
 fun priorityLabel(priority: TaskPriority): String = when (priority) {
-    TaskPriority.CRITICAL -> "فوری"
-    TaskPriority.IMPORTANT -> "مهم"
-    TaskPriority.NORMAL -> "عادی"
+    TaskPriority.CRITICAL -> AppStrings.get(R.string.msg_187)
+    TaskPriority.IMPORTANT -> AppStrings.get(R.string.msg_188)
+    TaskPriority.NORMAL -> AppStrings.get(R.string.msg_189)
 }
 
 private val openOrder = compareBy<Task>({ it.dueAt == null }, { it.dueAt }, { it.priority.level })
@@ -60,7 +62,7 @@ fun formatDue(task: Task, zone: ZoneId): String? {
     val date = "${jalali.day.toPersianDigits()} ${JalaliFormatter.monthName(jalali.month)}"
     return if (task.dueHasTime) {
         val time = String.format(Locale.ROOT, "%02d:%02d", local.hour, local.minute)
-        "$date، ${time.toPersianDigits()}"
+        AppStrings.get(R.string.msg_190, date, time.toPersianDigits())
     } else {
         date
     }

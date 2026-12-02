@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.dashboard
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.domain.model.Goal
 import com.roozyar.app.feature.habits.HabitCardState
 
@@ -18,4 +21,4 @@ fun topGoals(goals: List<Goal>, limit: Int = 3): List<Goal> =
         .sortedWith(compareBy<Goal>({ it.deadline == null }, { it.deadline }).thenByDescending { it.createdAt })
         .take(limit)
 
-fun greeting(name: String): String = if (name.isBlank()) "سلام" else "سلام ${name.trim()}"
+fun greeting(name: String): String = if (name.isBlank()) AppStrings.get(R.string.msg_112) else AppStrings.get(R.string.msg_113, name.trim())

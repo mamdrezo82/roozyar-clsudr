@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.achievements
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -58,10 +60,10 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(R.string.achievements_screen_02), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "وظیفه انجام‌شده ${Xp.PER_TASK.toPersianDigits()} (فوری ${(Xp.PER_TASK + Xp.PER_CRITICAL_TASK_BONUS).toPersianDigits()}) • " +
-                                "روز تکمیل عادت ${Xp.PER_HABIT_DAY.toPersianDigits()} • یادداشت ${Xp.PER_JOURNAL_ENTRY.toPersianDigits()} • " +
-                                "هر ${Xp.FOCUS_BLOCK_MINUTES.toPersianDigits()} دقیقه تمرکز ${Xp.PER_FOCUS_BLOCK.toPersianDigits()} • " +
-                                "مایلستون ${Xp.PER_MILESTONE.toPersianDigits()} • هدف تکمیل‌شده ${Xp.PER_GOAL.toPersianDigits()}. " +
+                            AppStrings.get(R.string.msg_042, Xp.PER_TASK.toPersianDigits(), (Xp.PER_TASK + Xp.PER_CRITICAL_TASK_BONUS).toPersianDigits()) +
+                                AppStrings.get(R.string.msg_043, Xp.PER_HABIT_DAY.toPersianDigits(), Xp.PER_JOURNAL_ENTRY.toPersianDigits()) +
+                                AppStrings.get(R.string.msg_044, Xp.FOCUS_BLOCK_MINUTES.toPersianDigits(), Xp.PER_FOCUS_BLOCK.toPersianDigits()) +
+                                AppStrings.get(R.string.msg_045, Xp.PER_MILESTONE.toPersianDigits(), Xp.PER_GOAL.toPersianDigits()) +
                                 stringResource(R.string.achievements_screen_03),
                             style = MaterialTheme.typography.bodySmall,
                             color = scheme.onSurfaceVariant,
@@ -69,7 +71,7 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                     }
                 }
                 Text(
-                    "دستاوردها (${state.unlockedCount.toPersianDigits()} از ${state.items.size.toPersianDigits()})",
+                    AppStrings.get(R.string.msg_046, state.unlockedCount.toPersianDigits(), state.items.size.toPersianDigits()),
                     style = MaterialTheme.typography.titleMedium,
                 )
                 state.items.forEach { item ->
@@ -88,7 +90,7 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                                 if (at != null) {
                                     val j = at.atZone(zone).toLocalDate().toJalali()
                                     Text(
-                                        "کسب‌شده در ${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)} ${j.year.toPersianDigits()}",
+                                        AppStrings.get(R.string.msg_047, j.day.toPersianDigits(), JalaliFormatter.monthName(j.month), j.year.toPersianDigits()),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = scheme.primary,
                                     )
@@ -100,7 +102,7 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                                         trackColor = scheme.surfaceContainerHighest,
                                     )
                                     Text(
-                                        "${item.value.toPersianDigits()} از ${item.def.target.toPersianDigits()}",
+                                        AppStrings.get(R.string.msg_048, item.value.toPersianDigits(), item.def.target.toPersianDigits()),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = scheme.onSurfaceVariant,
                                     )
@@ -120,8 +122,8 @@ internal fun LevelCard(level: LevelProgress, onClick: (() -> Unit)? = null) {
     RoozYarCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("سطح ${level.level.toPersianDigits()}", style = MaterialTheme.typography.headlineSmall, color = scheme.secondary, modifier = Modifier.weight(1f))
-                Text("${level.totalXp.toPersianDigits()} امتیاز", style = MaterialTheme.typography.titleMedium, color = scheme.primary)
+                Text(AppStrings.get(R.string.msg_049, level.level.toPersianDigits()), style = MaterialTheme.typography.headlineSmall, color = scheme.secondary, modifier = Modifier.weight(1f))
+                Text(AppStrings.get(R.string.msg_050, level.totalXp.toPersianDigits()), style = MaterialTheme.typography.titleMedium, color = scheme.primary)
             }
             AnimatedLinearProgress(
                 progress = level.fraction,
@@ -130,7 +132,7 @@ internal fun LevelCard(level: LevelProgress, onClick: (() -> Unit)? = null) {
                 trackColor = scheme.surfaceContainerHighest,
             )
             Text(
-                "${(level.xpForNext - level.xpIntoLevel).toPersianDigits()} امتیاز تا سطح ${(level.level + 1).toPersianDigits()}",
+                AppStrings.get(R.string.msg_051, (level.xpForNext - level.xpIntoLevel).toPersianDigits(), (level.level + 1).toPersianDigits()),
                 style = MaterialTheme.typography.labelMedium,
                 color = scheme.onSurfaceVariant,
             )

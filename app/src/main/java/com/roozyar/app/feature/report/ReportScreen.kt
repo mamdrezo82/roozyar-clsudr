@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.report
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -72,12 +74,12 @@ private fun Content(r: PeriodReport) {
         Metric(stringResource(R.string.journal_screen_05), c.journalEntries.toPersianDigits(), delta(c.journalEntries - p.journalEntries, ""), Modifier.weight(1f))
         Metric(
             stringResource(R.string.report_screen_02),
-            c.habitAdherence?.let { "٪" + it.toPersianDigits() } ?: "—",
+            c.habitAdherence?.let { AppStrings.get(R.string.goals_screen_06) + it.toPersianDigits() } ?: "—",
             if (c.habitAdherence != null && p.habitAdherence != null) delta(c.habitAdherence!! - p.habitAdherence!!, stringResource(R.string.goals_screen_06)) else null,
             Modifier.weight(1f),
         )
     }
-    Text("مقایسه با ${prevLabel(r.period)}", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+    Text(AppStrings.get(R.string.msg_176, prevLabel(r.period)), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.report_screen_03), style = MaterialTheme.typography.titleSmall)
@@ -106,9 +108,9 @@ private fun Content(r: PeriodReport) {
 }
 
 private fun prevLabel(p: ReportPeriod) = when (p) {
-    ReportPeriod.DAY -> "دیروز"
-    ReportPeriod.WEEK -> "هفته قبل"
-    ReportPeriod.MONTH -> "۳۰ روز قبل"
+    ReportPeriod.DAY -> AppStrings.get(R.string.msg_177)
+    ReportPeriod.WEEK -> AppStrings.get(R.string.msg_178)
+    ReportPeriod.MONTH -> AppStrings.get(R.string.msg_179)
 }
 
 private data class Delta(val text: String, val positive: Boolean?)
@@ -116,7 +118,7 @@ private data class Delta(val text: String, val positive: Boolean?)
 private fun delta(diff: Int, suffix: String): Delta = when {
     diff > 0 -> Delta("+" + diff.toPersianDigits() + suffix, true)
     diff < 0 -> Delta("−" + (-diff).toPersianDigits() + suffix, false)
-    else -> Delta("بدون تغییر", null)
+    else -> Delta(AppStrings.get(R.string.msg_180), null)
 }
 
 @Composable

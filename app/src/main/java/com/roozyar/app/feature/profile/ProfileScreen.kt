@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.profile
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -63,7 +65,7 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                     Box(Modifier.size(88.dp).clip(CircleShape).background(scheme.primaryContainer), contentAlignment = Alignment.Center) {
                         Text(avatarInitial(p.displayName), style = MaterialTheme.typography.displaySmall, color = scheme.onPrimaryContainer)
                     }
-                    Text(p.displayName.ifBlank { "کاربر روزیار" }, style = MaterialTheme.typography.headlineSmall)
+                    Text(p.displayName.ifBlank { AppStrings.get(R.string.msg_173) }, style = MaterialTheme.typography.headlineSmall)
                     if (p.bio.isNotBlank()) {
                         Text(p.bio, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
                     }
@@ -122,7 +124,7 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
 
                 Text(stringResource(R.string.profile_screen_15), style = MaterialTheme.typography.titleMedium)
                 val context = LocalContext.current
-                InfoCard(stringResource(R.string.app_name), "نسخه ${appVersion(context).toPersianDigits()}")
+                InfoCard(stringResource(R.string.app_name), AppStrings.get(R.string.msg_174, appVersion(context).toPersianDigits()))
             }
         }
     }

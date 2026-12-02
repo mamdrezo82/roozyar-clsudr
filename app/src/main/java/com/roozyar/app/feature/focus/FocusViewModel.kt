@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.focus
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.ActiveFocus
@@ -93,7 +96,7 @@ class FocusViewModel @Inject constructor(
             goalTitles = goals.associate { it.id to it.title },
         )
     }
-        .catch { emit(FocusUiState(isLoading = false, error = "خواندن اطلاعات تمرکز ممکن نشد.")) }
+        .catch { emit(FocusUiState(isLoading = false, error = AppStrings.get(R.string.msg_123))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FocusUiState())
 
     init {

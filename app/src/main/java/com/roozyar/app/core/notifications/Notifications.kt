@@ -1,5 +1,7 @@
 package com.roozyar.app.core.notifications
 
+import com.roozyar.app.core.locale.AppStrings
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -26,8 +28,8 @@ object Notifications {
 
     fun createChannels(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_REMINDERS, "یادآوری‌ها", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "یادآوری وظایف و عادت‌ها"
+            val channel = NotificationChannel(CHANNEL_REMINDERS, AppStrings.get(R.string.msg_008), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = AppStrings.get(R.string.msg_009)
             }
             context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }

@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.journal
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -65,7 +67,7 @@ fun JournalScreen(
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(state.error!!, color = scheme.error)
                 }
-                !state.hasAny -> EmptyState("هنوز یادداشتی ندارید", "با دکمه «یادداشت جدید» اولین یادداشت را بنویسید. همه چیز فقط روی گوشی شما می‌ماند.")
+                !state.hasAny -> EmptyState(AppStrings.get(R.string.msg_153), AppStrings.get(R.string.msg_154))
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -114,7 +116,7 @@ fun JournalScreen(
             contentColor = scheme.onPrimaryContainer,
             shape = RoundedCornerShape(50),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("یادداشت جدید", style = MaterialTheme.typography.labelLarge) },
+            text = { Text(AppStrings.get(R.string.journal_edit_screen_01), style = MaterialTheme.typography.labelLarge) },
         )
     }
 }
@@ -146,7 +148,7 @@ private fun EntryCard(entry: JournalEntry, state: JournalUiState, onClick: () ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        entry.displayTitle.ifBlank { "بدون عنوان" },
+                        entry.displayTitle.ifBlank { AppStrings.get(R.string.msg_155) },
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -177,7 +179,7 @@ private fun EntryCard(entry: JournalEntry, state: JournalUiState, onClick: () ->
                 entry.tags.take(3).forEach { Pill("#$it", scheme.primary) }
             }
             Text(
-                "${entry.wordCount.toPersianDigits()} کلمه • ${entry.readingMinutes.toPersianDigits()} دقیقه مطالعه",
+                AppStrings.get(R.string.msg_156, entry.wordCount.toPersianDigits(), entry.readingMinutes.toPersianDigits()),
                 style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant,
             )

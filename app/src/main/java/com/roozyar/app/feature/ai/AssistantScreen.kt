@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.ai
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -92,7 +94,7 @@ fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltView
                     value = state.input,
                     onValueChange = viewModel::onInput,
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("فرمان را بنویسید…") },
+                    placeholder = { Text(AppStrings.get(R.string.msg_053)) },
                     shape = RoundedCornerShape(50),
                     maxLines = 3,
                     colors = TextFieldDefaults.colors(
@@ -137,8 +139,8 @@ private fun Bubble(m: ChatMessage, viewModel: AssistantViewModel) {
                                         onClick = { viewModel.approve(m.id) },
                                         shape = RoundedCornerShape(50),
                                         colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
-                                    ) { Text("تأیید") }
-                                    OutlinedButton(onClick = { viewModel.cancel(m.id) }, shape = RoundedCornerShape(50)) { Text("لغو") }
+                                    ) { Text(AppStrings.get(R.string.msg_004)) }
+                                    OutlinedButton(onClick = { viewModel.cancel(m.id) }, shape = RoundedCornerShape(50)) { Text(AppStrings.get(R.string.msg_054)) }
                                 }
                             } else {
                                 Text(stringResource(R.string.assistant_screen_05), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)

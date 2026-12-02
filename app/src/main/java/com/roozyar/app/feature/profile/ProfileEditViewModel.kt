@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.profile
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.UserProfile
@@ -34,7 +37,7 @@ class ProfileEditViewModel @Inject constructor(private val repository: ProfileRe
                 _uiState.update { it.copy(isLoading = false, profile = p) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isLoading = false, error = "خواندن اطلاعات ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_119)) }
             }
         }
     }
@@ -59,7 +62,7 @@ class ProfileEditViewModel @Inject constructor(private val repository: ProfileRe
                 _uiState.update { it.copy(isSaving = false, done = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isSaving = false, error = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, error = AppStrings.get(R.string.msg_106)) }
             }
         }
     }

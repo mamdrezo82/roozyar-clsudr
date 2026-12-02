@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.Task
@@ -65,7 +68,7 @@ class TasksViewModel @Inject constructor(
             zone = zone,
         )
     }
-        .catch { emit(TasksUiState(isLoading = false, error = "خواندن وظایف ممکن نشد.")) }
+        .catch { emit(TasksUiState(isLoading = false, error = AppStrings.get(R.string.msg_196))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TasksUiState())
 
     fun onQueryChange(value: String) = query.update { value }

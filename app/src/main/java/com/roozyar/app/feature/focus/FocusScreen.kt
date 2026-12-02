@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.focus
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -111,7 +113,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                             FilterChip(
                                 selected = state.selection.minutes == m,
                                 onClick = { viewModel.onMinutes(m) },
-                                label = { Text("${m.toPersianDigits()} دقیقه") },
+                                label = { Text(AppStrings.get(R.string.msg_034, m.toPersianDigits())) },
                                 shape = RoundedCornerShape(50),
                             )
                         }
@@ -119,7 +121,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                     if (state.openTasks.isNotEmpty()) {
                         Text(stringResource(R.string.focus_screen_07), style = MaterialTheme.typography.titleSmall)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = state.selection.taskId == null, onClick = { viewModel.onTask(null) }, label = { Text("بدون وظیفه") }, shape = RoundedCornerShape(50))
+                            FilterChip(selected = state.selection.taskId == null, onClick = { viewModel.onTask(null) }, label = { Text(AppStrings.get(R.string.msg_120)) }, shape = RoundedCornerShape(50))
                             state.openTasks.take(12).forEach { t ->
                                 FilterChip(selected = state.selection.taskId == t.id, onClick = { viewModel.onTask(t.id) }, label = { Text(t.title) }, shape = RoundedCornerShape(50))
                             }
@@ -128,7 +130,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                     if (state.goals.isNotEmpty()) {
                         Text(stringResource(R.string.focus_screen_08), style = MaterialTheme.typography.titleSmall)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = state.selection.goalId == null, onClick = { viewModel.onGoal(null) }, label = { Text("بدون هدف") }, shape = RoundedCornerShape(50))
+                            FilterChip(selected = state.selection.goalId == null, onClick = { viewModel.onGoal(null) }, label = { Text(AppStrings.get(R.string.msg_121)) }, shape = RoundedCornerShape(50))
                             state.goals.forEach { g ->
                                 FilterChip(selected = state.selection.goalId == g.id, onClick = { viewModel.onGoal(g.id) }, label = { Text(g.title) }, shape = RoundedCornerShape(50))
                             }
@@ -146,7 +148,7 @@ fun FocusScreen(onBack: () -> Unit, viewModel: FocusViewModel = hiltViewModel())
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         breakPresetMinutes.forEach { m ->
                             OutlinedButton(onClick = { viewModel.startBreak(m) }, shape = RoundedCornerShape(50), modifier = Modifier.weight(1f)) {
-                                Text("استراحت ${m.toPersianDigits()} دقیقه")
+                                Text(AppStrings.get(R.string.msg_122, m.toPersianDigits()))
                             }
                         }
                     }
@@ -236,14 +238,14 @@ private fun SessionRow(s: FocusSession, state: FocusUiState, onDelete: () -> Uni
                 tint = if (s.completed) scheme.primary else scheme.onSurfaceVariant,
             )
             Column(Modifier.weight(1f)) {
-                Text("${s.actualMinutes.toPersianDigits()} دقیقه" + (link?.let { " • $it" } ?: ""), style = MaterialTheme.typography.titleSmall)
+                Text(AppStrings.get(R.string.msg_034, s.actualMinutes.toPersianDigits()) + (link?.let { " • $it" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 Text(
                     "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}" + if (!s.completed) stringResource(R.string.focus_screen_25) else "",
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )
             }
-            IconButton(onClick = onDelete) { Icon(Icons.Filled.Close, contentDescription = "حذف جلسه", tint = scheme.onSurfaceVariant) }
+            IconButton(onClick = onDelete) { Icon(Icons.Filled.Close, contentDescription = AppStrings.get(R.string.focus_screen_15), tint = scheme.onSurfaceVariant) }
         }
     }
 }

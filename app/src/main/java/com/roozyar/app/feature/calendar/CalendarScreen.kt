@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.calendar
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -75,7 +77,7 @@ fun CalendarScreen(
         Column(Modifier.fillMaxSize()) {
             RoozYarTopBar(
                 title = stringResource(R.string.calendar_screen_08),
-                actions = { AssistChip(onClick = viewModel::goToToday, label = { Text("امروز") }, modifier = Modifier.padding(end = 8.dp)) },
+                actions = { AssistChip(onClick = viewModel::goToToday, label = { Text(AppStrings.get(R.string.tasks_screen_07)) }, modifier = Modifier.padding(end = 8.dp)) },
             )
             when {
                 state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -108,7 +110,7 @@ fun CalendarScreen(
             contentColor = scheme.onPrimaryContainer,
             shape = RoundedCornerShape(50),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("رویداد جدید", style = MaterialTheme.typography.labelLarge) },
+            text = { Text(AppStrings.get(R.string.event_edit_screen_01), style = MaterialTheme.typography.labelLarge) },
         )
     }
 }
@@ -116,14 +118,14 @@ fun CalendarScreen(
 @Composable
 private fun MonthHeader(state: CalendarUiState, onPrevious: () -> Unit, onNext: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onPrevious) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "ماه قبل") }
+        IconButton(onClick = onPrevious) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = AppStrings.get(R.string.msg_002)) }
         Text(
             "${JalaliFormatter.monthName(state.month)} ${state.year.toPersianDigits()}",
             modifier = Modifier.weight(1f),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge,
         )
-        IconButton(onClick = onNext) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "ماه بعد") }
+        IconButton(onClick = onNext) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = AppStrings.get(R.string.msg_003)) }
     }
 }
 
@@ -213,7 +215,7 @@ private fun markerColor(marker: Marker): Color = when (marker) {
 @Composable
 private fun Legend() {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)) {
-        listOf(Marker.EVENT to "رویداد", Marker.TASK to "وظیفه", Marker.GOAL to "مهلت هدف").forEach { (m, label) ->
+        listOf(Marker.EVENT to AppStrings.get(R.string.enum_label_25), Marker.TASK to AppStrings.get(R.string.enum_label_22), Marker.GOAL to AppStrings.get(R.string.calendar_screen_10)).forEach { (m, label) ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Box(Modifier.size(8.dp).clip(CircleShape).background(markerColor(m)))
                 Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -236,11 +238,11 @@ private fun Agenda(
     val j = agenda.date.toJalali()
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            "برنامه‌های ${JalaliFormatter.weekdayName(agenda.date.dayOfWeek)} ${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}",
+            AppStrings.get(R.string.msg_100, JalaliFormatter.weekdayName(agenda.date.dayOfWeek), j.day.toPersianDigits(), JalaliFormatter.monthName(j.month)),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f),
         )
-        Text("${agenda.itemCount.toPersianDigits()} مورد", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+        Text(AppStrings.get(R.string.msg_101, agenda.itemCount.toPersianDigits()), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
     }
     if (agenda.itemCount == 0 && agenda.habits.isEmpty()) {
         Text(stringResource(R.string.calendar_screen_09), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
@@ -309,11 +311,11 @@ private fun EventCard(event: Event, zone: ZoneId, onClick: () -> Unit) {
 
 /** «۱۰:۳۰ تا ۱۲:۰۰», «۱۰:۳۰» or «تمام روز». */
 fun formatEventTime(event: Event, zone: ZoneId): String {
-    if (!event.hasTime) return "تمام روز"
+    if (!event.hasTime) return AppStrings.get(R.string.calendar_screen_13)
     fun hm(i: java.time.Instant): String {
         val t = i.atZone(zone)
         return String.format(Locale.ROOT, "%02d:%02d", t.hour, t.minute).toPersianDigits()
     }
     val end = event.end
-    return if (end != null) "${hm(event.start)} تا ${hm(end)}" else hm(event.start)
+    return if (end != null) AppStrings.get(R.string.msg_102, hm(event.start), hm(end)) else hm(event.start)
 }

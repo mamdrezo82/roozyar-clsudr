@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.habits
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.domain.model.Habit
 import com.roozyar.app.domain.model.HabitLog
 import com.roozyar.app.domain.model.completionPercent
@@ -24,13 +27,13 @@ data class HabitCardState(
 }
 
 fun weekdayLetter(day: DayOfWeek): String = when (day) {
-    DayOfWeek.SATURDAY -> "ش"
-    DayOfWeek.SUNDAY -> "ی"
-    DayOfWeek.MONDAY -> "د"
-    DayOfWeek.TUESDAY -> "س"
-    DayOfWeek.WEDNESDAY -> "چ"
-    DayOfWeek.THURSDAY -> "پ"
-    DayOfWeek.FRIDAY -> "ج"
+    DayOfWeek.SATURDAY -> AppStrings.get(R.string.calendar_screen_01)
+    DayOfWeek.SUNDAY -> AppStrings.get(R.string.calendar_screen_02)
+    DayOfWeek.MONDAY -> AppStrings.get(R.string.calendar_screen_03)
+    DayOfWeek.TUESDAY -> AppStrings.get(R.string.calendar_screen_04)
+    DayOfWeek.WEDNESDAY -> AppStrings.get(R.string.calendar_screen_05)
+    DayOfWeek.THURSDAY -> AppStrings.get(R.string.calendar_screen_06)
+    DayOfWeek.FRIDAY -> AppStrings.get(R.string.calendar_screen_07)
 }
 
 /** Persian week order, Saturday first. */

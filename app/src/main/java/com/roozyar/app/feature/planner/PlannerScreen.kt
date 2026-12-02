@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.planner
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -52,9 +54,9 @@ private fun duration(minutes: Int): String {
     val h = minutes / 60
     val m = minutes % 60
     return when {
-        h == 0 -> "${m.toPersianDigits()} دقیقه"
-        m == 0 -> "${h.toPersianDigits()} ساعت"
-        else -> "${h.toPersianDigits()} ساعت و ${m.toPersianDigits()} دقیقه"
+        h == 0 -> AppStrings.get(R.string.msg_034, m.toPersianDigits())
+        m == 0 -> AppStrings.get(R.string.msg_158, h.toPersianDigits())
+        else -> AppStrings.get(R.string.msg_159, h.toPersianDigits(), m.toPersianDigits())
     }
 }
 
@@ -75,13 +77,13 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = state.dayOffset == 0, onClick = { viewModel.selectDay(0) }, label = { Text("امروز") }, shape = RoundedCornerShape(50))
-                    FilterChip(selected = state.dayOffset == 1, onClick = { viewModel.selectDay(1) }, label = { Text("فردا") }, shape = RoundedCornerShape(50))
+                    FilterChip(selected = state.dayOffset == 0, onClick = { viewModel.selectDay(0) }, label = { Text(AppStrings.get(R.string.tasks_screen_07)) }, shape = RoundedCornerShape(50))
+                    FilterChip(selected = state.dayOffset == 1, onClick = { viewModel.selectDay(1) }, label = { Text(AppStrings.get(R.string.enum_label_04)) }, shape = RoundedCornerShape(50))
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.planner_screen_02), style = MaterialTheme.typography.labelLarge)
-                    AssistChip(onClick = { pickStart = true }, label = { Text("از ${hm(state.windowStart)}") }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
-                    AssistChip(onClick = { pickEnd = true }, label = { Text("تا ${hm(state.windowEnd)}") }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
+                    AssistChip(onClick = { pickStart = true }, label = { Text(AppStrings.get(R.string.msg_160, hm(state.windowStart))) }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
+                    AssistChip(onClick = { pickEnd = true }, label = { Text(AppStrings.get(R.string.msg_161, hm(state.windowEnd))) }, leadingIcon = { Icon(Icons.Outlined.Schedule, null) })
                 }
                 if (state.windowError) Text(stringResource(R.string.planner_screen_03), color = scheme.error, style = MaterialTheme.typography.bodySmall)
 
@@ -89,7 +91,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                     Text(stringResource(R.string.planner_screen_04), style = MaterialTheme.typography.titleMedium)
                     Text(
                         "${JalaliFormatter.weekdayName(plan.date.dayOfWeek)} ${plan.date.toJalali().day.toPersianDigits()} ${JalaliFormatter.monthName(plan.date.toJalali().month)} • " +
-                            "زمان آزاد باقی‌مانده: ${duration(plan.freeMinutes)}",
+                            AppStrings.get(R.string.msg_162, duration(plan.freeMinutes)),
                         style = MaterialTheme.typography.labelMedium,
                         color = scheme.onSurfaceVariant,
                     )
@@ -98,7 +100,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                     }
                     plan.blocks.forEach { b -> BlockCard(b, onClick = { b.taskId?.let(onEditTask) }) }
                     if (plan.unscheduled.isNotEmpty()) {
-                        Text("جا نشد (${plan.unscheduled.size.toPersianDigits()})", style = MaterialTheme.typography.titleSmall, color = scheme.error)
+                        Text(AppStrings.get(R.string.msg_163, plan.unscheduled.size.toPersianDigits()), style = MaterialTheme.typography.titleSmall, color = scheme.error)
                         Text(stringResource(R.string.planner_screen_06), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                         plan.unscheduled.forEach { t ->
                             RoozYarCard(Modifier.fillMaxWidth(), onClick = { onEditTask(t.id) }) {
@@ -109,15 +111,15 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                 }
 
                 if (state.overdue.isNotEmpty()) {
-                    Text("عقب‌افتاده‌ها (${state.overdue.size.toPersianDigits()})", style = MaterialTheme.typography.titleMedium, color = scheme.error)
+                    Text(AppStrings.get(R.string.msg_164, state.overdue.size.toPersianDigits()), style = MaterialTheme.typography.titleMedium, color = scheme.error)
                     state.overdue.forEach { t ->
                         RoozYarCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(t.title, style = MaterialTheme.typography.titleSmall)
-                                formatDue(t, state.zone)?.let { Text("مهلت: $it", style = MaterialTheme.typography.labelMedium, color = scheme.error) }
+                                formatDue(t, state.zone)?.let { Text(AppStrings.get(R.string.msg_124, it), style = MaterialTheme.typography.labelMedium, color = scheme.error) }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    OutlinedButton(onClick = { viewModel.moveOverdue(t, 0) }, shape = RoundedCornerShape(50)) { Text("انتقال به امروز") }
-                                    OutlinedButton(onClick = { viewModel.moveOverdue(t, 1) }, shape = RoundedCornerShape(50)) { Text("انتقال به فردا") }
+                                    OutlinedButton(onClick = { viewModel.moveOverdue(t, 0) }, shape = RoundedCornerShape(50)) { Text(AppStrings.get(R.string.msg_165)) }
+                                    OutlinedButton(onClick = { viewModel.moveOverdue(t, 1) }, shape = RoundedCornerShape(50)) { Text(AppStrings.get(R.string.msg_166)) }
                                 }
                             }
                         }
@@ -133,7 +135,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                                     Text(s.milestoneTitle, style = MaterialTheme.typography.titleSmall)
                                     Text(s.goalTitle, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
                                 }
-                                TextButton(onClick = { viewModel.addMilestoneTask(s) }) { Text("افزودن به وظایف") }
+                                TextButton(onClick = { viewModel.addMilestoneTask(s) }) { Text(AppStrings.get(R.string.msg_167)) }
                             }
                         }
                     }
@@ -165,9 +167,9 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
 private fun BlockCard(b: PlanBlock, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val (label, color) = when (b.kind) {
-        PlanBlockKind.EVENT -> "رویداد" to scheme.primary
-        PlanBlockKind.FIXED_TASK -> "وظیفه با ساعت ثابت" to scheme.secondary
-        PlanBlockKind.PLANNED_TASK -> "پیشنهاد" to scheme.tertiary
+        PlanBlockKind.EVENT -> AppStrings.get(R.string.enum_label_25) to scheme.primary
+        PlanBlockKind.FIXED_TASK -> AppStrings.get(R.string.msg_168) to scheme.secondary
+        PlanBlockKind.PLANNED_TASK -> AppStrings.get(R.string.msg_169) to scheme.tertiary
     }
     RoozYarCard(Modifier.fillMaxWidth(), onClick = if (b.taskId != null) onClick else null) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -196,7 +198,7 @@ private fun WeekRow(d: DayLoad, windowMinutes: Int) {
                 modifier = Modifier.weight(1f),
             )
             Text(
-                "${d.taskCount.toPersianDigits()} وظیفه (${duration(d.taskMinutes)}) • ${d.eventCount.toPersianDigits()} رویداد",
+                AppStrings.get(R.string.msg_170, d.taskCount.toPersianDigits(), duration(d.taskMinutes), d.eventCount.toPersianDigits()),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (overloaded) scheme.error else scheme.onSurfaceVariant,
             )

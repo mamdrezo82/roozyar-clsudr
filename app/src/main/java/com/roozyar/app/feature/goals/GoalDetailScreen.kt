@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -68,7 +70,7 @@ fun GoalDetailScreen(
             onBack = onBack,
             actions = {
                 if (success != null) {
-                    IconButton(onClick = { onEdit(success.goal.id) }) { Icon(Icons.Filled.Edit, contentDescription = "ویرایش هدف") }
+                    IconButton(onClick = { onEdit(success.goal.id) }) { Icon(Icons.Filled.Edit, contentDescription = AppStrings.get(R.string.goal_edit_screen_02)) }
                 }
             },
         )
@@ -100,7 +102,7 @@ fun GoalDetailScreen(
                     goal.deadline?.let {
                         val status = deadlineStatus(goal, s.today)
                         Text(
-                            "مهلت: ${formatDeadline(it)}" + (status?.let { t -> " • $t" } ?: ""),
+                            AppStrings.get(R.string.msg_124, formatDeadline(it)) + (status?.let { t -> " • $t" } ?: ""),
                             style = MaterialTheme.typography.labelLarge,
                             color = if (goal.isOverdue(s.today)) scheme.error else scheme.onSurfaceVariant,
                         )
@@ -152,14 +154,14 @@ fun GoalDetailScreen(
                             value = newMilestone,
                             onValueChange = { newMilestone = it },
                             modifier = Modifier.weight(1f),
-                            placeholder = { Text("مرحله جدید") },
+                            placeholder = { Text(AppStrings.get(R.string.msg_125)) },
                             singleLine = true,
                             shape = RoundedCornerShape(50),
                         )
                         IconButton(
                             onClick = { viewModel.addMilestone(newMilestone); newMilestone = "" },
                             enabled = newMilestone.isNotBlank(),
-                        ) { Icon(Icons.Filled.Add, contentDescription = "افزودن مرحله") }
+                        ) { Icon(Icons.Filled.Add, contentDescription = AppStrings.get(R.string.msg_126)) }
                     }
 
                     if (s.tasks.isNotEmpty()) {
@@ -180,14 +182,14 @@ fun GoalDetailScreen(
                             onClick = { viewModel.toggleCompleted(goal) },
                             modifier = Modifier.fillMaxWidth().height(52.dp),
                             shape = RoundedCornerShape(50),
-                        ) { Text("بازگشایی هدف", style = MaterialTheme.typography.labelLarge) }
+                        ) { Text(AppStrings.get(R.string.msg_127), style = MaterialTheme.typography.labelLarge) }
                     } else {
                         Button(
                             onClick = { viewModel.toggleCompleted(goal) },
                             modifier = Modifier.fillMaxWidth().height(52.dp),
                             shape = RoundedCornerShape(50),
                             colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
-                        ) { Text("تکمیل هدف", style = MaterialTheme.typography.labelLarge) }
+                        ) { Text(AppStrings.get(R.string.msg_128), style = MaterialTheme.typography.labelLarge) }
                     }
                 }
             }

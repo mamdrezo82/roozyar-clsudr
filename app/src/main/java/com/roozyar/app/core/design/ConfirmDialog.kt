@@ -1,5 +1,8 @@
 package com.roozyar.app.core.design
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,7 +20,7 @@ fun ConfirmDialog(
     confirmLabel: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
-    dismissLabel: String = "انصراف",
+    dismissLabel: String = AppStrings.get(R.string.msg_001),
     destructive: Boolean = false,
 ) {
     AlertDialog(

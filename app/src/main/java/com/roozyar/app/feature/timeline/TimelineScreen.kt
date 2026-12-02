@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.timeline
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -67,14 +69,14 @@ fun TimelineScreen(onBack: () -> Unit, viewModel: TimelineViewModel = hiltViewMo
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.error!!, color = scheme.error) }
-            !state.hasAny -> EmptyState("هنوز چیزی ثبت نشده", "وظایف انجام‌شده، یادداشت‌ها، جلسه‌های تمرکز، اهداف و دستاوردهای شما اینجا به ترتیب زمان نمایش داده می‌شوند.")
+            !state.hasAny -> EmptyState(AppStrings.get(R.string.msg_197), AppStrings.get(R.string.msg_198))
             else -> LazyColumn(
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 item(key = "filters") {
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = state.filter == null, onClick = { viewModel.onFilter(null) }, label = { Text("همه") }, shape = RoundedCornerShape(50))
+                        FilterChip(selected = state.filter == null, onClick = { viewModel.onFilter(null) }, label = { Text(AppStrings.get(R.string.enum_label_01)) }, shape = RoundedCornerShape(50))
                         TimelineType.entries.forEach { t ->
                             FilterChip(selected = state.filter == t, onClick = { viewModel.onFilter(t) }, label = { Text(t.label) }, shape = RoundedCornerShape(50))
                         }
@@ -100,7 +102,7 @@ fun TimelineScreen(onBack: () -> Unit, viewModel: TimelineViewModel = hiltViewMo
 private fun DayHeader(date: LocalDate) {
     val j = date.toJalali()
     Text(
-        "${JalaliFormatter.weekdayName(date.dayOfWeek)}، ${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)} ${j.year.toPersianDigits()}",
+        AppStrings.get(R.string.msg_199, JalaliFormatter.weekdayName(date.dayOfWeek), j.day.toPersianDigits(), JalaliFormatter.monthName(j.month), j.year.toPersianDigits()),
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(top = 12.dp, bottom = 2.dp),

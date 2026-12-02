@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -63,7 +65,7 @@ fun TasksScreen(
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(state.error!!, color = scheme.error)
                 }
-                !state.hasAnyTasks -> EmptyState("هنوز وظیفه‌ای ندارید", "با دکمه «وظیفه جدید» اولین وظیفه را ثبت کنید.")
+                !state.hasAnyTasks -> EmptyState(AppStrings.get(R.string.msg_191), AppStrings.get(R.string.msg_192))
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -105,7 +107,7 @@ fun TasksScreen(
                             FilterChip(
                                 selected = state.category == null,
                                 onClick = { viewModel.onCategoryChange(null) },
-                                label = { Text("همه دسته‌ها") },
+                                label = { Text(AppStrings.get(R.string.msg_193)) },
                                 shape = RoundedCornerShape(50),
                             )
                             TaskCategory.entries.filter { it != TaskCategory.NONE }.forEach { c ->
@@ -153,14 +155,14 @@ fun TasksScreen(
             contentColor = scheme.onPrimaryContainer,
             shape = RoundedCornerShape(50),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("وظیفه جدید", style = MaterialTheme.typography.labelLarge) },
+            text = { Text(AppStrings.get(R.string.task_edit_01), style = MaterialTheme.typography.labelLarge) },
         )
     }
 
     state.pendingDelete?.let { task ->
         ConfirmDialog(
             title = stringResource(R.string.tasks_screen_04),
-            message = "«${task.title}» برای همیشه حذف می‌شود.",
+            message = AppStrings.get(R.string.msg_194, task.title),
             confirmLabel = stringResource(R.string.focus_screen_17),
             destructive = true,
             onConfirm = viewModel::onDeleteConfirm,
@@ -207,7 +209,7 @@ private fun SummaryCard(summary: TasksSummary) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(stringResource(R.string.tasks_screen_05), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "${summary.done.toPersianDigits()} از ${(summary.open + summary.done).toPersianDigits()} وظیفه انجام شده",
+                        AppStrings.get(R.string.msg_195, summary.done.toPersianDigits(), (summary.open + summary.done).toPersianDigits()),
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                     )

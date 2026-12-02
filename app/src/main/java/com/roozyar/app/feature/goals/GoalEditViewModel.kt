@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -58,7 +61,7 @@ class GoalEditViewModel @Inject constructor(
             try {
                 val goal = repository.getGoal(goalId)
                 if (goal == null) {
-                    _uiState.update { it.copy(isLoading = false, error = "این هدف پیدا نشد.") }
+                    _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_130)) }
                     return@launch
                 }
                 original = goal
@@ -70,7 +73,7 @@ class GoalEditViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isLoading = false, error = "خواندن هدف ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_129)) }
             }
         }
     }
@@ -108,7 +111,7 @@ class GoalEditViewModel @Inject constructor(
                 _uiState.update { it.copy(isSaving = false, done = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isSaving = false, error = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, error = AppStrings.get(R.string.msg_106)) }
             }
         }
     }
@@ -121,7 +124,7 @@ class GoalEditViewModel @Inject constructor(
                 _uiState.update { it.copy(done = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(error = "حذف انجام نشد.") }
+                _uiState.update { it.copy(error = AppStrings.get(R.string.msg_107)) }
             }
         }
     }

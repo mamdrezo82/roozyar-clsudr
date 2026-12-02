@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -67,7 +69,7 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
         primaryEnabled = !state.isSaving,
         topActions = {
             if (!state.isNew) {
-                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = "حذف هدف", tint = scheme.error) }
+                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Filled.Delete, contentDescription = AppStrings.get(R.string.goal_edit_screen_11), tint = scheme.error) }
             }
         },
     ) {

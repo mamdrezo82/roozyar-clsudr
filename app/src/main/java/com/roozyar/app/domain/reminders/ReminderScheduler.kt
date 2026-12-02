@@ -1,5 +1,8 @@
 package com.roozyar.app.domain.reminders
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.domain.model.Habit
 import com.roozyar.app.domain.model.Task
 import com.roozyar.app.domain.model.TaskStatus
@@ -30,12 +33,12 @@ object ReminderTimes {
     val taskOffsetsMinutes: List<Int> = listOf(0, 10, 30, 60, 1440)
 
     fun taskOffsetLabel(minutes: Int): String = when (minutes) {
-        0 -> "در لحظه مهلت"
-        10 -> "۱۰ دقیقه قبل"
-        30 -> "۳۰ دقیقه قبل"
-        60 -> "۱ ساعت قبل"
-        1440 -> "۱ روز قبل"
-        else -> "$minutes دقیقه قبل"
+        0 -> AppStrings.get(R.string.msg_036)
+        10 -> AppStrings.get(R.string.msg_037)
+        30 -> AppStrings.get(R.string.msg_038)
+        60 -> AppStrings.get(R.string.msg_039)
+        1440 -> AppStrings.get(R.string.msg_040)
+        else -> AppStrings.get(R.string.msg_041, minutes)
     }
 
     /** When the task's reminder should fire, or null if it has none (no reminder, no deadline, or not open). */

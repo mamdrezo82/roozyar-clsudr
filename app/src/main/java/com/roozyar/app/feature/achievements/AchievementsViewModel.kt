@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.achievements
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.AchievementCatalog
@@ -48,6 +51,6 @@ class AchievementsViewModel @Inject constructor(
     val uiState: StateFlow<AchievementsUiState> = combine(stats(), repository.observeUnlocked()) { s, unlocked ->
         AchievementsUiState(isLoading = false, level = Xp.progress(Xp.total(s)), items = buildAchievementItems(s, unlocked))
     }
-        .catch { emit(AchievementsUiState(isLoading = false, error = "خواندن دستاوردها ممکن نشد.")) }
+        .catch { emit(AchievementsUiState(isLoading = false, error = AppStrings.get(R.string.msg_052))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AchievementsUiState())
 }

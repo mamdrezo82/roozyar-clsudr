@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.journal
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -53,19 +56,19 @@ class JournalEditViewModel @Inject constructor(
             try {
                 val e = repository.getEntry(entryId)
                 if (e == null) {
-                    _uiState.update { it.copy(isLoading = false, error = "این یادداشت پیدا نشد.") }
+                    _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_150)) }
                     return@launch
                 }
                 original = e
                 _uiState.update {
                     it.copy(
                         isLoading = false, isNew = false, title = e.title, body = e.body, mood = e.mood,
-                        tagsText = e.tags.joinToString("، "), starred = e.starred,
+                        tagsText = e.tags.joinToString(AppStrings.get(R.string.msg_151)), starred = e.starred,
                     )
                 }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(isLoading = false, error = "خواندن یادداشت ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_152)) }
             }
         }
     }
@@ -105,7 +108,7 @@ class JournalEditViewModel @Inject constructor(
                 _uiState.update { it.copy(isSaving = false, done = true) }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(isSaving = false, error = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, error = AppStrings.get(R.string.msg_106)) }
             }
         }
     }
@@ -118,7 +121,7 @@ class JournalEditViewModel @Inject constructor(
                 _uiState.update { it.copy(done = true) }
             } catch (ex: Exception) {
                 if (ex is CancellationException) throw ex
-                _uiState.update { it.copy(error = "حذف انجام نشد.") }
+                _uiState.update { it.copy(error = AppStrings.get(R.string.msg_107)) }
             }
         }
     }

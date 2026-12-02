@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.habits
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -63,7 +65,7 @@ fun HabitsScreen(
                 state.error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(state.error!!, color = scheme.error)
                 }
-                state.cards.isEmpty() -> EmptyState("هنوز عادتی ندارید", "با دکمه «عادت جدید» اولین عادت را بسازید.")
+                state.cards.isEmpty() -> EmptyState(AppStrings.get(R.string.msg_140), AppStrings.get(R.string.msg_141))
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -87,7 +89,7 @@ fun HabitsScreen(
             contentColor = scheme.onPrimaryContainer,
             shape = RoundedCornerShape(50),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("عادت جدید", style = MaterialTheme.typography.labelLarge) },
+            text = { Text(AppStrings.get(R.string.habit_edit_screen_01), style = MaterialTheme.typography.labelLarge) },
         )
     }
 }
@@ -111,7 +113,7 @@ private fun TodayCard(state: HabitsUiState) {
                 Text(stringResource(R.string.dashboard_screen_13), style = MaterialTheme.typography.titleMedium)
                 Text(
                     if (state.totalToday == 0) stringResource(R.string.dashboard_screen_14)
-                    else "${state.doneToday.toPersianDigits()} از ${state.totalToday.toPersianDigits()} عادت انجام شده",
+                    else AppStrings.get(R.string.msg_142, state.doneToday.toPersianDigits(), state.totalToday.toPersianDigits()),
                     style = MaterialTheme.typography.bodySmall,
                     color = scheme.onSurfaceVariant,
                 )
@@ -140,14 +142,14 @@ private fun HabitCard(card: HabitCardState, onClick: () -> Unit, onToggle: () ->
                             modifier = Modifier.size(16.dp),
                         )
                         Text(
-                            if (card.streak > 0) "${card.streak.toPersianDigits()} روز پیاپی" else stringResource(R.string.habits_screen_01),
+                            if (card.streak > 0) AppStrings.get(R.string.msg_143, card.streak.toPersianDigits()) else stringResource(R.string.habits_screen_01),
                             style = MaterialTheme.typography.labelMedium,
                             color = if (card.streak > 0) scheme.secondary else scheme.onSurfaceVariant,
                         )
                     }
                 }
                 when {
-                    !card.scheduledToday -> Text("امروز نیست", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+                    !card.scheduledToday -> Text(AppStrings.get(R.string.msg_144), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
                     habit.targetCount <= 1 -> IconButton(onClick = onToggle) {
                         Icon(
                             if (card.doneToday) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
@@ -170,7 +172,7 @@ private fun HabitCard(card: HabitCardState, onClick: () -> Unit, onToggle: () ->
                                 Text(habit.unit, style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
                             }
                         }
-                        IconButton(onClick = { onChange(1) }) { Icon(Icons.Filled.Add, contentDescription = "افزودن") }
+                        IconButton(onClick = { onChange(1) }) { Icon(Icons.Filled.Add, contentDescription = AppStrings.get(R.string.msg_145)) }
                     }
                 }
             }
@@ -179,7 +181,7 @@ private fun HabitCard(card: HabitCardState, onClick: () -> Unit, onToggle: () ->
             }
             card.completionPercent?.let {
                 Text(
-                    "پایبندی ۳۰ روز اخیر: ٪${it.toPersianDigits()}",
+                    AppStrings.get(R.string.msg_146, it.toPersianDigits()),
                     style = MaterialTheme.typography.labelMedium,
                     color = scheme.onSurfaceVariant,
                 )

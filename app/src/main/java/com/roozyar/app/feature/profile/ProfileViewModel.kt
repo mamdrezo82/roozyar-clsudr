@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.profile
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.UserProfile
@@ -48,6 +51,6 @@ class ProfileViewModel @Inject constructor(
         val cards = buildHabitCards(h, logs, LocalDate.now(clock), clock.zone)
         ProfileUiState(isLoading = false, profile = profile, stats = computeProfileStats(t, cards, g, j))
     }
-        .catch { emit(ProfileUiState(isLoading = false, error = "خواندن اطلاعات پروفایل ممکن نشد.")) }
+        .catch { emit(ProfileUiState(isLoading = false, error = AppStrings.get(R.string.msg_175))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProfileUiState())
 }

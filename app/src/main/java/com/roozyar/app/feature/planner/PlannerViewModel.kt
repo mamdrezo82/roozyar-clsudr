@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.planner
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.datastore.UserPreferences
@@ -100,7 +103,7 @@ class PlannerViewModel @Inject constructor(
             zone = zone,
         )
     }
-        .catch { emit(PlannerUiState(isLoading = false, error = "ساخت برنامه ممکن نشد.")) }
+        .catch { emit(PlannerUiState(isLoading = false, error = AppStrings.get(R.string.msg_171))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlannerUiState())
 
     fun selectDay(offset: Int) = dayOffset.update { offset }

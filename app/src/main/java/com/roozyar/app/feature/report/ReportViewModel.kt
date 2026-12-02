@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.report
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.PeriodReport
@@ -46,7 +49,7 @@ class ReportViewModel @Inject constructor(
     val uiState: StateFlow<ReportUiState> = combine(other, habitData, period) { (t, s, j), (h, l), p ->
         ReportUiState(isLoading = false, period = p, report = buildReport(p, t, h, l, s, j, LocalDate.now(clock), clock.zone))
     }
-        .catch { emit(ReportUiState(isLoading = false, error = "ساخت گزارش ممکن نشد.")) }
+        .catch { emit(ReportUiState(isLoading = false, error = AppStrings.get(R.string.msg_181))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReportUiState())
 
     fun onPeriod(p: ReportPeriod) = period.update { p }

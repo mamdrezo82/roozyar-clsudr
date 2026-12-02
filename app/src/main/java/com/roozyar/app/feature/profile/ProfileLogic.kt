@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.profile
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.domain.model.Goal
 import com.roozyar.app.domain.model.JournalEntry
 import com.roozyar.app.domain.model.Task
@@ -33,4 +36,4 @@ fun computeProfileStats(
 )
 
 /** First letter of the name for the avatar circle, or a neutral mark when there is no name. */
-fun avatarInitial(name: String): String = name.trim().firstOrNull()?.toString() ?: "؟"
+fun avatarInitial(name: String): String = name.trim().firstOrNull()?.toString() ?: AppStrings.get(R.string.msg_172)

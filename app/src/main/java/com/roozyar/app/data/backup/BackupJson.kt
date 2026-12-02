@@ -1,5 +1,8 @@
 package com.roozyar.app.data.backup
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.database.ActionLogEntity
 import com.roozyar.app.core.database.EventEntity
 import com.roozyar.app.core.database.FocusSessionEntity
@@ -83,10 +86,10 @@ object BackupJson {
     fun parse(json: String): BackupSnapshot {
         try {
             val root = JSONObject(json)
-            if (root.optString("app") != APP) throw BackupFormatException("این فایل پشتیبان روزیار نیست.")
+            if (root.optString("app") != APP) throw BackupFormatException(AppStrings.get(R.string.msg_016))
             val version = root.optInt("version", -1)
-            if (version < 1) throw BackupFormatException("نسخه فایل پشتیبان نامعتبر است.")
-            if (version > VERSION) throw BackupFormatException("این پشتیبان با نسخه جدیدتری از برنامه ساخته شده است؛ ابتدا برنامه را به‌روزرسانی کنید.")
+            if (version < 1) throw BackupFormatException(AppStrings.get(R.string.msg_017))
+            if (version > VERSION) throw BackupFormatException(AppStrings.get(R.string.msg_018))
 
             val snapshot = BackupSnapshot(
                 tasks = list(root, "tasks") { o ->
@@ -166,17 +169,17 @@ object BackupJson {
             checkReferences(snapshot)
             return snapshot
         } catch (e: JSONException) {
-            throw BackupFormatException("فایل پشتیبان معتبر یا کامل نیست.")
+            throw BackupFormatException(AppStrings.get(R.string.msg_019))
         }
     }
 
     private fun checkReferences(s: BackupSnapshot) {
         val habitIds = s.habits.map { it.id }.toSet()
         val goalIds = s.goals.map { it.id }.toSet()
-        if (s.habitLogs.any { it.habitId !in habitIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (سابقه عادت بدون عادت).")
+        if (s.habitLogs.any { it.habitId !in habitIds }) throw BackupFormatException(AppStrings.get(R.string.msg_020))
         val taskIds = s.tasks.map { it.id }.toSet()
-        if (s.taskEvents.any { it.taskId !in taskIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (تاریخچه وظیفه بدون وظیفه).")
-        if (s.milestones.any { it.goalId !in goalIds }) throw BackupFormatException("فایل پشتیبان ناسازگار است (مایلستون بدون هدف).")
+        if (s.taskEvents.any { it.taskId !in taskIds }) throw BackupFormatException(AppStrings.get(R.string.msg_021))
+        if (s.milestones.any { it.goalId !in goalIds }) throw BackupFormatException(AppStrings.get(R.string.msg_022))
     }
 
     private fun <T> array(items: List<T>, f: (T) -> JSONObject): JSONArray = JSONArray().also { a -> items.forEach { a.put(f(it)) } }

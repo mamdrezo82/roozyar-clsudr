@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.backup
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -38,9 +41,9 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
 
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("پشتیبان‌گیری", style = MaterialTheme.typography.titleSmall)
+            Text(AppStrings.get(R.string.msg_087), style = MaterialTheme.typography.titleSmall)
             Text(
-                "همه اطلاعات فقط روی همین گوشی است. برای جلوگیری از از دست رفتن داده‌ها (مثلاً با حذف برنامه) یک فایل پشتیبان بگیرید. فایل رمزنگاری نمی‌شود.",
+                AppStrings.get(R.string.msg_088),
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant,
             )
@@ -51,13 +54,13 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(containerColor = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer),
-                ) { Text("تهیه پشتیبان", style = MaterialTheme.typography.labelLarge) }
+                ) { Text(AppStrings.get(R.string.msg_089), style = MaterialTheme.typography.labelLarge) }
                 OutlinedButton(
                     onClick = { importLauncher.launch(arrayOf("*/*")) },
                     enabled = !state.busy,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(50),
-                ) { Text("بازیابی از فایل", style = MaterialTheme.typography.labelLarge) }
+                ) { Text(AppStrings.get(R.string.msg_090), style = MaterialTheme.typography.labelLarge) }
             }
             state.message?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = if (state.isError) scheme.error else scheme.primary)
@@ -67,11 +70,11 @@ fun BackupSection(viewModel: BackupViewModel = hiltViewModel()) {
 
     state.pendingCounts?.let { c ->
         ConfirmDialog(
-            title = "بازیابی اطلاعات",
+            title = AppStrings.get(R.string.msg_091),
             message = "تمام اطلاعات فعلی حذف و با این فایل جایگزین می‌شود:\n" +
-                "${c.tasks.toPersianDigits()} وظیفه، ${c.habits.toPersianDigits()} عادت، ${c.goals.toPersianDigits()} هدف، " +
+                AppStrings.get(R.string.msg_092, c.tasks.toPersianDigits(), c.habits.toPersianDigits(), c.goals.toPersianDigits()) +
                 "${c.journalEntries.toPersianDigits()} یادداشت، ${c.events.toPersianDigits()} رویداد.\nاین کار قابل بازگشت نیست.",
-            confirmLabel = "جایگزین کن",
+            confirmLabel = AppStrings.get(R.string.msg_093),
             destructive = true,
             onConfirm = viewModel::confirmImport,
             onDismiss = viewModel::cancelImport,

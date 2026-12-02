@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.ai
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.common.toPersianDigits
@@ -93,7 +96,7 @@ class AssistantViewModel @Inject constructor(
                 handle(RuleBasedParser.parse(t, LocalDate.now(clock)))
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                reply("مشکلی پیش آمد و درخواست انجام نشد.")
+                reply(AppStrings.get(R.string.msg_055))
             } finally {
                 _uiState.update { it.copy(busy = false) }
             }
@@ -109,7 +112,7 @@ class AssistantViewModel @Inject constructor(
                 reply(outcome.message)
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                reply("اجرای عملیات ناموفق بود. چیزی تغییر نکرده است یا باید دستی بررسی شود.")
+                reply(AppStrings.get(R.string.msg_056))
             }
         }
     }
@@ -117,7 +120,7 @@ class AssistantViewModel @Inject constructor(
     fun cancel(messageId: Long) {
         pendingRuns.remove(messageId)
         resolve(messageId)
-        reply("لغو شد؛ تغییری اعمال نشد.")
+        reply(AppStrings.get(R.string.msg_057))
     }
 
     private fun append(m: ChatMessage) = _uiState.update { it.copy(messages = it.messages + m) }
@@ -129,7 +132,7 @@ class AssistantViewModel @Inject constructor(
     private fun propose(summary: String, spec: com.roozyar.app.domain.ai.ActionSpec, run: suspend () -> Outcome) {
         val id = nextId++
         pendingRuns[id] = run
-        append(ChatMessage(id, fromUser = false, text = "می‌خواهم این کار را انجام بدهم:", pending = PendingAction(summary, spec.title)))
+        append(ChatMessage(id, fromUser = false, text = AppStrings.get(R.string.msg_058), pending = PendingAction(summary, spec.title)))
     }
 
     private suspend fun handle(intent: AssistantIntent) {
@@ -143,23 +146,23 @@ class AssistantViewModel @Inject constructor(
             AssistantIntent.GoalsStatus -> reply(goalsText())
             AssistantIntent.WeekReport -> reply(weekReportText())
             is AssistantIntent.CreateTask -> propose(
-                "ثبت وظیفه «${intent.title}»" + (intent.dueDate?.let { " با مهلت ${dateLabel(it)}" } ?: " بدون مهلت"), spec!!,
+                AppStrings.get(R.string.msg_059, intent.title) + (intent.dueDate?.let { AppStrings.get(R.string.msg_060, dateLabel(it)) } ?: AppStrings.get(R.string.msg_061)), spec!!,
             ) { createTask(intent, today) }
-            is AssistantIntent.CreateJournal -> propose("ثبت یادداشت: «${intent.body.take(80)}»", spec!!) { createJournal(intent) }
+            is AssistantIntent.CreateJournal -> propose(AppStrings.get(R.string.msg_062, intent.body.take(80)), spec!!) { createJournal(intent) }
             is AssistantIntent.MoveTask -> {
                 val match = findOpenTask(intent.titleQuery)
                 when (match) {
-                    is Match.None -> reply("وظیفه باز با عنوان شبیه «${intent.titleQuery}» پیدا نشد.")
+                    is Match.None -> reply(AppStrings.get(R.string.msg_063, intent.titleQuery))
                     is Match.Many -> reply("چند وظیفه با این نام هست؛ دقیق‌تر بگویید:\n" + match.titles.joinToString("\n") { "• $it" })
-                    is Match.One -> propose("انتقال «${match.task.title}» به ${dateLabel(intent.date)}", spec!!) { moveTask(match.task, intent.date) }
+                    is Match.One -> propose(AppStrings.get(R.string.msg_064, match.task.title, dateLabel(intent.date)), spec!!) { moveTask(match.task, intent.date) }
                 }
             }
             is AssistantIntent.CompleteTask -> {
                 val match = findOpenTask(intent.titleQuery)
                 when (match) {
-                    is Match.None -> reply("وظیفه باز با عنوان شبیه «${intent.titleQuery}» پیدا نشد.")
+                    is Match.None -> reply(AppStrings.get(R.string.msg_063, intent.titleQuery))
                     is Match.Many -> reply("چند وظیفه با این نام هست؛ دقیق‌تر بگویید:\n" + match.titles.joinToString("\n") { "• $it" })
-                    is Match.One -> propose("علامت‌زدن «${match.task.title}» به‌عنوان انجام‌شده", spec!!) { completeTask(match.task) }
+                    is Match.One -> propose(AppStrings.get(R.string.msg_065, match.task.title), spec!!) { completeTask(match.task) }
                 }
             }
         }
@@ -170,7 +173,7 @@ class AssistantViewModel @Inject constructor(
     private suspend fun todayTasksText(): String {
         val now = clock.instant()
         val s = summarizeToday(observeTasks().first(), now, clock.zone)
-        if (s.todayOpen.isEmpty() && s.overdueCount == 0) return if (s.totalToday == 0) "امروز وظیفه‌ای ثبت نشده است." else "همه وظایف امروز انجام شده‌اند."
+        if (s.todayOpen.isEmpty() && s.overdueCount == 0) return if (s.totalToday == 0) AppStrings.get(R.string.msg_066) else AppStrings.get(R.string.dashboard_screen_04)
         val lines = s.todayOpen.take(MAX_LISTED).mapIndexed { i, t -> "${i + 1}. ${t.title}" }
         val more = (s.todayOpen.size - MAX_LISTED).coerceAtLeast(0)
         return buildString {
@@ -183,7 +186,7 @@ class AssistantViewModel @Inject constructor(
     private suspend fun overdueText(): String {
         val now = clock.instant()
         val overdue = observeTasks().first().filter { it.isOverdue(now, clock.zone) }.sortedBy { it.dueAt }
-        if (overdue.isEmpty()) return "وظیفه عقب‌افتاده‌ای ندارید."
+        if (overdue.isEmpty()) return AppStrings.get(R.string.msg_067)
         val lines = overdue.take(MAX_LISTED).mapIndexed { i, t -> "${i + 1}. ${t.title}" }
         return ("${overdue.size} وظیفه عقب‌افتاده:\n" + lines.joinToString("\n") +
             if (overdue.size > MAX_LISTED) "\nو ${overdue.size - MAX_LISTED} مورد دیگر" else "").toPersianDigits()
@@ -191,12 +194,12 @@ class AssistantViewModel @Inject constructor(
 
     private suspend fun goalsText(): String {
         val active = goals.observeGoals().first().filter { !it.completed }
-        if (active.isEmpty()) return "هدف فعالی ندارید."
+        if (active.isEmpty()) return AppStrings.get(R.string.dashboard_screen_09)
         val today = LocalDate.now(clock)
         return ("اهداف فعال:\n" + active.take(MAX_LISTED).joinToString("\n") { g ->
             val pct = (g.progress * 100).toInt()
-            val left = g.daysRemaining(today)?.let { d -> if (d >= 0) " — $d روز مانده" else " — ${-d} روز گذشته از مهلت" } ?: ""
-            "• ${g.title}: ٪$pct$left"
+            val left = g.daysRemaining(today)?.let { d -> if (d >= 0) AppStrings.get(R.string.msg_068, d) else AppStrings.get(R.string.msg_069, -d) } ?: ""
+            AppStrings.get(R.string.msg_070, g.title, pct, left)
         }).toPersianDigits()
     }
 
@@ -213,7 +216,7 @@ class AssistantViewModel @Inject constructor(
             append("• وظیفه انجام‌شده: ${c.tasksDone}\n")
             append("• تمرکز: ${c.focusMinutes} دقیقه\n")
             append("• یادداشت: ${c.journalEntries}\n")
-            append("• پایبندی عادت‌ها: ${c.habitAdherence?.let { "٪$it" } ?: "—"}")
+            append(AppStrings.get(R.string.msg_071, c.habitAdherence?.let { "٪$it" } ?: "—"))
             if (r.insights.isNotEmpty()) append("\n\n" + r.insights.joinToString("\n") { "– $it" })
         }.toPersianDigits()
     }
@@ -231,27 +234,27 @@ class AssistantViewModel @Inject constructor(
         val stored = getTask(id)
         val ok = stored != null && stored.title == i.title && stored.status == TaskStatus.OPEN &&
             stored.dueAt?.atZone(clock.zone)?.toLocalDate() == i.dueDate
-        return if (ok) Outcome(true, "وظیفه «${i.title}» ثبت شد.") else Outcome(false, "ثبت وظیفه تأیید نشد؛ لطفاً لیست وظایف را بررسی کنید.")
+        return if (ok) Outcome(true, AppStrings.get(R.string.msg_072, i.title)) else Outcome(false, AppStrings.get(R.string.msg_073))
     }
 
     private suspend fun createJournal(i: AssistantIntent.CreateJournal): Outcome {
         val now = clock.instant()
         val id = journal.saveEntry(JournalEntry(0, "", i.body, null, emptyList(), false, false, now, now))
         val stored = journal.getEntry(id)
-        return if (stored != null && stored.body == i.body) Outcome(true, "یادداشت ثبت شد.") else Outcome(false, "ثبت یادداشت تأیید نشد.")
+        return if (stored != null && stored.body == i.body) Outcome(true, AppStrings.get(R.string.msg_074)) else Outcome(false, AppStrings.get(R.string.msg_075))
     }
 
     private suspend fun moveTask(task: Task, date: LocalDate): Outcome {
         saveTask(task.copy(dueAt = movedDueAt(task, date, clock.zone)))
         val stored = getTask(task.id)
         val ok = stored?.dueAt?.atZone(clock.zone)?.toLocalDate() == date
-        return if (ok) Outcome(true, "«${task.title}» به ${dateLabel(date)} منتقل شد.") else Outcome(false, "انتقال تأیید نشد.")
+        return if (ok) Outcome(true, AppStrings.get(R.string.msg_076, task.title, dateLabel(date))) else Outcome(false, AppStrings.get(R.string.msg_077))
     }
 
     private suspend fun completeTask(task: Task): Outcome {
         setTaskStatus(task.id, TaskStatus.DONE)
         val ok = getTask(task.id)?.status == TaskStatus.DONE
-        return if (ok) Outcome(true, "«${task.title}» انجام‌شده ثبت شد.") else Outcome(false, "تغییر وضعیت تأیید نشد.")
+        return if (ok) Outcome(true, AppStrings.get(R.string.msg_078, task.title)) else Outcome(false, AppStrings.get(R.string.msg_079))
     }
 
     // ---------- helpers ----------
@@ -281,16 +284,16 @@ class AssistantViewModel @Inject constructor(
     }
 
     private fun helpText(): String = "این‌ها را می‌توانم انجام بدهم:\n" +
-        ActionRegistry.allowed.joinToString("\n") { "• ${it.title}" + if (it.requiresApproval) " (با تأیید شما)" else "" }
+        ActionRegistry.allowed.joinToString("\n") { "• ${it.title}" + if (it.requiresApproval) AppStrings.get(R.string.msg_080) else "" }
 
     companion object {
         val examples = listOf(
-            "امروز چه کارهایی دارم؟",
-            "کارهای عقب‌افتاده‌ام را نشان بده",
-            "یک وظیفه جدید ثبت کن: خرید نان برای فردا",
-            "ارسال گزارش را برای فردا منتقل کن",
-            "وضعیت اهدافم را بررسی کن",
-            "گزارش هفته را آماده کن",
+            AppStrings.get(R.string.msg_081),
+            AppStrings.get(R.string.msg_082),
+            AppStrings.get(R.string.msg_083),
+            AppStrings.get(R.string.msg_084),
+            AppStrings.get(R.string.msg_085),
+            AppStrings.get(R.string.msg_086),
         )
     }
 }

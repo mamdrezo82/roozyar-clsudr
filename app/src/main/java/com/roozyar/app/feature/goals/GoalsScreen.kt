@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.ui.res.stringResource
 import com.roozyar.app.R
 
@@ -75,7 +77,7 @@ fun GoalsScreen(
                             FilterChip(
                                 selected = state.filter == null,
                                 onClick = { viewModel.onFilterChange(null) },
-                                label = { Text("همه") },
+                                label = { Text(AppStrings.get(R.string.enum_label_01)) },
                                 shape = RoundedCornerShape(50),
                             )
                             GoalCategory.entries.forEach { c ->
@@ -102,7 +104,7 @@ fun GoalsScreen(
                     if (state.completed.isNotEmpty()) {
                         item(key = "doneHeader") {
                             Text(
-                                "تکمیل‌شده (${state.completed.size.toPersianDigits()})",
+                                AppStrings.get(R.string.msg_134, state.completed.size.toPersianDigits()),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = scheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 8.dp),
@@ -120,7 +122,7 @@ fun GoalsScreen(
             contentColor = scheme.onPrimaryContainer,
             shape = RoundedCornerShape(50),
             icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-            text = { Text("هدف جدید", style = MaterialTheme.typography.labelLarge) },
+            text = { Text(AppStrings.get(R.string.goal_edit_screen_01), style = MaterialTheme.typography.labelLarge) },
         )
     }
 }
@@ -145,7 +147,7 @@ private fun SummaryCard(state: GoalsUiState) {
                 trackColor = scheme.surfaceContainerHighest,
             )
             Text(
-                "${state.activeCount.toPersianDigits()} هدف فعال • ${state.completedCount.toPersianDigits()} تکمیل‌شده",
+                AppStrings.get(R.string.msg_135, state.activeCount.toPersianDigits(), state.completedCount.toPersianDigits()),
                 style = MaterialTheme.typography.labelMedium,
                 color = scheme.onSurfaceVariant,
             )
@@ -173,7 +175,7 @@ internal fun GoalCard(goal: Goal, today: LocalDate, onClick: () -> Unit) {
             goal.deadline?.let {
                 val status = deadlineStatus(goal, today)
                 Text(
-                    "مهلت: ${formatDeadline(it)}" + (status?.let { s -> " • $s" } ?: ""),
+                    AppStrings.get(R.string.msg_124, formatDeadline(it)) + (status?.let { s -> " • $s" } ?: ""),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (goal.isOverdue(today)) scheme.error else scheme.onSurfaceVariant,
                 )
@@ -186,7 +188,7 @@ internal fun GoalCard(goal: Goal, today: LocalDate, onClick: () -> Unit) {
             )
             Text(
                 if (goal.milestones.isEmpty()) stringResource(R.string.goals_screen_07)
-                else "${goal.doneMilestones.toPersianDigits()} از ${goal.milestones.size.toPersianDigits()} مایلستون",
+                else AppStrings.get(R.string.msg_136, goal.doneMilestones.toPersianDigits(), goal.milestones.size.toPersianDigits()),
                 style = MaterialTheme.typography.labelSmall,
                 color = scheme.onSurfaceVariant,
             )

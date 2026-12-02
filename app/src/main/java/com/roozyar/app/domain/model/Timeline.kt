@@ -1,5 +1,7 @@
 package com.roozyar.app.domain.model
 
+
+
 import androidx.annotation.StringRes
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
@@ -32,16 +34,16 @@ fun buildTimeline(
     now: Instant,
 ): List<TimelineItem> {
     val items = mutableListOf<TimelineItem>()
-    tasks.filter { it.status == TaskStatus.DONE }.forEach { items += TimelineItem(TimelineType.TASK, it.updatedAt, "وظیفه انجام شد", it.title) }
+    tasks.filter { it.status == TaskStatus.DONE }.forEach { items += TimelineItem(TimelineType.TASK, it.updatedAt, AppStrings.get(R.string.msg_030), it.title) }
     goals.forEach { g ->
-        items += TimelineItem(TimelineType.GOAL, g.createdAt, "هدف تعریف شد", g.title)
+        items += TimelineItem(TimelineType.GOAL, g.createdAt, AppStrings.get(R.string.msg_031), g.title)
         val done = g.completedAt
-        if (g.completed && done != null) items += TimelineItem(TimelineType.GOAL, done, "هدف تکمیل شد", g.title)
+        if (g.completed && done != null) items += TimelineItem(TimelineType.GOAL, done, AppStrings.get(R.string.msg_032), g.title)
     }
-    journal.filter { !it.isDraft }.forEach { items += TimelineItem(TimelineType.JOURNAL, it.createdAt, "یادداشت", it.displayTitle.ifBlank { null }) }
-    sessions.filter { it.actualMinutes >= 1 }.forEach { items += TimelineItem(TimelineType.FOCUS, it.startedAt, "جلسه تمرکز", "${it.actualMinutes} دقیقه") }
+    journal.filter { !it.isDraft }.forEach { items += TimelineItem(TimelineType.JOURNAL, it.createdAt, AppStrings.get(R.string.journal_screen_05), it.displayTitle.ifBlank { null }) }
+    sessions.filter { it.actualMinutes >= 1 }.forEach { items += TimelineItem(TimelineType.FOCUS, it.startedAt, AppStrings.get(R.string.msg_033), AppStrings.get(R.string.msg_034, it.actualMinutes)) }
     val titles = AchievementCatalog.all.associate { it.code to it.title }
-    unlocked.forEach { (code, at) -> titles[code]?.let { items += TimelineItem(TimelineType.ACHIEVEMENT, at, "دستاورد جدید", it) } }
-    events.filter { !it.start.isAfter(now) }.forEach { items += TimelineItem(TimelineType.EVENT, it.start, "رویداد", it.title) }
+    unlocked.forEach { (code, at) -> titles[code]?.let { items += TimelineItem(TimelineType.ACHIEVEMENT, at, AppStrings.get(R.string.msg_035), it) } }
+    events.filter { !it.start.isAfter(now) }.forEach { items += TimelineItem(TimelineType.EVENT, it.start, AppStrings.get(R.string.enum_label_25), it.title) }
     return items.sortedByDescending { it.at }
 }

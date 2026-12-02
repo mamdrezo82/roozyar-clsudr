@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.Goal
@@ -55,7 +58,7 @@ class GoalsViewModel @Inject constructor(
     val uiState: StateFlow<GoalsUiState> = combine(repository.observeGoals(), filter) { goals, f ->
         buildGoalsState(goals, f, LocalDate.now(clock))
     }
-        .catch { emit(GoalsUiState(isLoading = false, error = "خواندن اهداف ممکن نشد.")) }
+        .catch { emit(GoalsUiState(isLoading = false, error = AppStrings.get(R.string.msg_137))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GoalsUiState())
 
     fun onFilterChange(category: GoalCategory?) = filter.update { category }

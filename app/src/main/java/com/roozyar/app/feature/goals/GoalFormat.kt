@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
 import com.roozyar.app.core.date.toJalali
@@ -16,8 +19,8 @@ fun deadlineStatus(goal: Goal, today: LocalDate): String? {
     if (goal.completed) return null
     val days = goal.daysRemaining(today) ?: return null
     return when {
-        days > 0 -> "${days.toInt().toPersianDigits()} روز مانده"
-        days == 0L -> "مهلت امروز است"
-        else -> "${(-days).toInt().toPersianDigits()} روز گذشته"
+        days > 0 -> AppStrings.get(R.string.msg_131, days.toInt().toPersianDigits())
+        days == 0L -> AppStrings.get(R.string.msg_132)
+        else -> AppStrings.get(R.string.msg_133, (-days).toInt().toPersianDigits())
     }
 }

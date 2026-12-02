@@ -1,5 +1,8 @@
 package com.roozyar.app.core.design
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -28,8 +31,8 @@ fun RoozYarTimePickerDialog(
         shape = MaterialTheme.shapes.extraLarge,
         text = { TimePicker(state = state) },
         confirmButton = {
-            TextButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text("تأیید") }
+            TextButton(onClick = { onConfirm(LocalTime.of(state.hour, state.minute)) }) { Text(AppStrings.get(R.string.msg_004)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(AppStrings.get(R.string.msg_001)) } },
     )
 }

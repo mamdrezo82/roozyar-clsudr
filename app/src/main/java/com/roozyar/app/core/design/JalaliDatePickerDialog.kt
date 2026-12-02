@@ -1,5 +1,8 @@
 package com.roozyar.app.core.design
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -58,7 +61,7 @@ fun JalaliDatePickerDialog(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = {
                     if (month == 1) { month = 12; year -= 1 } else month -= 1
-                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "ماه قبل") }
+                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = AppStrings.get(R.string.msg_002)) }
                 Text(
                     "${JalaliFormatter.monthName(month)} ${year.toPersianDigits()}",
                     style = MaterialTheme.typography.titleMedium,
@@ -67,7 +70,7 @@ fun JalaliDatePickerDialog(
                 )
                 IconButton(onClick = {
                     if (month == 12) { month = 1; year += 1 } else month += 1
-                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "ماه بعد") }
+                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = AppStrings.get(R.string.msg_003)) }
             }
         },
         text = {
@@ -110,13 +113,13 @@ fun JalaliDatePickerDialog(
                     selected = today
                     year = today.year
                     month = today.month
-                }) { Text("امروز") }
+                }) { Text(AppStrings.get(R.string.tasks_screen_07)) }
             }
         },
         confirmButton = {
-            TextButton(enabled = selected != null, onClick = { selected?.let(onConfirm) }) { Text("تأیید") }
+            TextButton(enabled = selected != null, onClick = { selected?.let(onConfirm) }) { Text(AppStrings.get(R.string.msg_004)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("انصراف") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(AppStrings.get(R.string.msg_001)) } },
     )
 }
 

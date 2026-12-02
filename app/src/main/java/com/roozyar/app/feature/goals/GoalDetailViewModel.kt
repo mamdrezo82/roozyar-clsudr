@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -54,7 +57,7 @@ class GoalDetailViewModel @Inject constructor(
             )
         }
     }
-        .catch { emit(GoalDetailUiState.Error("خواندن هدف ممکن نشد.")) }
+        .catch { emit(GoalDetailUiState.Error(AppStrings.get(R.string.msg_129))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GoalDetailUiState.Loading)
 
     fun addMilestone(title: String) {

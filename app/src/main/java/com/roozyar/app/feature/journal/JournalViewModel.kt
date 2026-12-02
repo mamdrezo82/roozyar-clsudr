@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.journal
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.domain.model.JournalEntry
@@ -48,7 +51,7 @@ class JournalViewModel @Inject constructor(
             zone = clock.zone,
         )
     }
-        .catch { emit(JournalUiState(isLoading = false, error = "خواندن یادداشت‌ها ممکن نشد.")) }
+        .catch { emit(JournalUiState(isLoading = false, error = AppStrings.get(R.string.msg_157))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), JournalUiState())
 
     fun onQueryChange(v: String) = query.update { v }

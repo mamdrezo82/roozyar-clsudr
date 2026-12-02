@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.calendar
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.date.JalaliDate
@@ -92,7 +95,7 @@ class CalendarViewModel @Inject constructor(
             zone = zone,
         )
     }
-        .catch { emit(CalendarUiState(isLoading = false, error = "خواندن تقویم ممکن نشد.")) }
+        .catch { emit(CalendarUiState(isLoading = false, error = AppStrings.get(R.string.msg_103))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CalendarUiState())
 
     fun selectDate(date: LocalDate) = selection.update { it.copy(selected = date) }

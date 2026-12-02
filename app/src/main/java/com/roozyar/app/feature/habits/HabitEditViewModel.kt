@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.habits
 
+import com.roozyar.app.R
+import com.roozyar.app.core.locale.AppStrings
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -56,7 +59,7 @@ class HabitEditViewModel @Inject constructor(
             try {
                 val habit = repository.getHabit(habitId)
                 if (habit == null) {
-                    _uiState.update { it.copy(isLoading = false, error = "این عادت پیدا نشد.") }
+                    _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_138)) }
                     return@launch
                 }
                 original = habit
@@ -69,7 +72,7 @@ class HabitEditViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isLoading = false, error = "خواندن عادت ممکن نشد.") }
+                _uiState.update { it.copy(isLoading = false, error = AppStrings.get(R.string.msg_139)) }
             }
         }
     }
@@ -110,7 +113,7 @@ class HabitEditViewModel @Inject constructor(
                 _uiState.update { it.copy(isSaving = false, done = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(isSaving = false, error = "ذخیره‌سازی انجام نشد.") }
+                _uiState.update { it.copy(isSaving = false, error = AppStrings.get(R.string.msg_106)) }
             }
         }
     }
@@ -124,7 +127,7 @@ class HabitEditViewModel @Inject constructor(
                 _uiState.update { it.copy(done = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                _uiState.update { it.copy(error = "حذف انجام نشد.") }
+                _uiState.update { it.copy(error = AppStrings.get(R.string.msg_107)) }
             }
         }
     }
