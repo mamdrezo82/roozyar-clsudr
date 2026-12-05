@@ -1,8 +1,8 @@
-commit: 89fcbc8e705c22fee2a210c744342a1c355ea894
+commit: 3cbd592dfa4d71fecf95adab5b307266f7c366d1
 release build (R8): OK
 ---- lint
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/build.gradle.kts:19: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:41: Warning: Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the bundle configuration [AppBundleLocaleChanges]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:54: Warning: Found dynamic locale changes, but did not find corresponding Play Core library calls for downloading languages and splitting by language is not disabled in the bundle configuration [AppBundleLocaleChanges]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.9.2 is available: 9.5.3. (There is also a newer version of 8.9.𝑥 available, if upgrading to 9.5.3 is difficult: 8.9.3) [AndroidGradlePluginVersion]
@@ -61,8 +61,9 @@ release build (R8): OK
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values-en/strings.xml:219: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/values/strings.xml:219: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:30: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-0 errors, 61 warnings
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:28: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:42: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+0 errors, 62 warnings
    ```
 
-0 errors, 61 warnings
+0 errors, 62 warnings
