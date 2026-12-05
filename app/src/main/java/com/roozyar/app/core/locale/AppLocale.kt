@@ -11,6 +11,7 @@ object AppLocale {
     val supported = listOf(
         AppLanguage("fa", "فارسی"),
         AppLanguage("en", "English"),
+        AppLanguage("ar", "العربية"),
     )
 
     private const val PREFS = "roozyar_locale"
