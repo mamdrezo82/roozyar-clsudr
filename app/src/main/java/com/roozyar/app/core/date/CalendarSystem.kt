@@ -1,5 +1,7 @@
 package com.roozyar.app.core.date
 
+import com.roozyar.app.core.common.toPersianDigits
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppLocale
 import com.roozyar.app.core.locale.AppStrings
@@ -81,4 +83,24 @@ enum class CalendarSystem(val code: String) {
             return if (AppLocale.currentCode == "fa") JALALI else GREGORIAN
         }
     }
+}
+
+fun LocalDate.toCalParts(): CalendarSystem.Parts = CalendarSystem.current().parts(this)
+
+fun CalendarSystem.Parts.monthName(): String = CalendarSystem.current().monthName(year, month)
+
+/** Date text in the active calendar and language, e.g. "20 Aban 1405" or "20 November 2026". */
+object DateText {
+    private fun digits(n: Int) = n.toPersianDigits()
+
+    fun dayMonth(date: LocalDate): String = date.toCalParts().let { "${digits(it.day)} ${it.monthName()}" }
+
+    fun dayMonthYear(date: LocalDate): String =
+        date.toCalParts().let { "${digits(it.day)} ${it.monthName()} ${digits(it.year)}" }
+
+    fun weekdayDayMonth(date: LocalDate): String =
+        "${JalaliFormatter.weekdayName(date.dayOfWeek)} ${dayMonth(date)}"
+
+    fun full(date: LocalDate): String =
+        "${JalaliFormatter.weekdayName(date.dayOfWeek)}${AppStrings.get(R.string.date_separator)} ${dayMonthYear(date)}"
 }

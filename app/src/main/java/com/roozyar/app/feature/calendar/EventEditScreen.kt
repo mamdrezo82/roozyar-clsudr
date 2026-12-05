@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.calendar
 
+import com.roozyar.app.core.date.DateText
+
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.compose.ui.res.stringResource
@@ -38,7 +40,7 @@ import com.roozyar.app.core.design.FieldTag
 import com.roozyar.app.core.design.FormField
 import com.roozyar.app.core.design.FormScreen
 import com.roozyar.app.core.design.FormSection
-import com.roozyar.app.core.design.JalaliDatePickerDialog
+import com.roozyar.app.core.design.AppDatePickerDialog
 import com.roozyar.app.core.design.PickerField
 import com.roozyar.app.core.design.RoozYarTimePickerDialog
 import com.roozyar.app.core.design.RoozYarTopBar
@@ -104,7 +106,7 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
         FormSection(stringResource(R.string.event_edit_screen_08), Icons.Outlined.Schedule) {
             PickerField(
                 label = stringResource(R.string.event_edit_screen_09),
-                valueText = "${state.date.day.toPersianDigits()} ${JalaliFormatter.monthName(state.date.month)} ${state.date.year.toPersianDigits()}",
+                valueText = DateText.dayMonthYear(state.date),
                 placeholder = "",
                 icon = Icons.Outlined.CalendarMonth,
                 tag = FieldTag.Required,
@@ -146,7 +148,7 @@ fun EventEditScreen(onDone: () -> Unit, viewModel: EventEditViewModel = hiltView
     }
 
     if (showDate) {
-        JalaliDatePickerDialog(
+        AppDatePickerDialog(
             initial = state.date,
             today = viewModel.today,
             onConfirm = { viewModel.onDateChange(it); showDate = false },

@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.goals
 
+import com.roozyar.app.core.date.DateText
+
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.compose.ui.res.stringResource
@@ -37,7 +39,7 @@ import com.roozyar.app.core.design.FieldTag
 import com.roozyar.app.core.design.FormField
 import com.roozyar.app.core.design.FormScreen
 import com.roozyar.app.core.design.FormSection
-import com.roozyar.app.core.design.JalaliDatePickerDialog
+import com.roozyar.app.core.design.AppDatePickerDialog
 import com.roozyar.app.core.design.PickerField
 import com.roozyar.app.core.design.RoozYarTopBar
 import com.roozyar.app.domain.model.GoalCategory
@@ -117,7 +119,7 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
             val d = state.deadline
             PickerField(
                 label = stringResource(R.string.goal_edit_screen_09),
-                valueText = d?.let { "${it.day.toPersianDigits()} ${JalaliFormatter.monthName(it.month)} ${it.year.toPersianDigits()}" },
+                valueText = d?.let { DateText.dayMonthYear(it) },
                 placeholder = stringResource(R.string.task_edit_16),
                 icon = Icons.Outlined.CalendarMonth,
                 tag = FieldTag.Optional,
@@ -131,7 +133,7 @@ fun GoalEditScreen(onDone: () -> Unit, viewModel: GoalEditViewModel = hiltViewMo
     }
 
     if (showDate) {
-        JalaliDatePickerDialog(
+        AppDatePickerDialog(
             initial = state.deadline,
             today = viewModel.today,
             onConfirm = { viewModel.onDeadlineChange(it); showDate = false },

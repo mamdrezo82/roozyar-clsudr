@@ -37,7 +37,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.core.design.RoozYarCard
 import com.roozyar.app.core.design.RoozYarTimePickerDialog
 import com.roozyar.app.core.design.RoozYarTopBar
@@ -90,7 +91,7 @@ fun PlannerScreen(onBack: () -> Unit, onEditTask: (Long) -> Unit, viewModel: Pla
                 state.plan?.let { plan ->
                     Text(stringResource(R.string.planner_screen_04), style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "${JalaliFormatter.weekdayName(plan.date.dayOfWeek)} ${plan.date.toJalali().day.toPersianDigits()} ${JalaliFormatter.monthName(plan.date.toJalali().month)} • " +
+                        "${JalaliFormatter.weekdayName(plan.date.dayOfWeek)} ${plan.date.toCalParts().day.toPersianDigits()} ${plan.date.toCalParts().monthName()} • " +
                             AppStrings.get(R.string.msg_162, duration(plan.freeMinutes)),
                         style = MaterialTheme.typography.labelMedium,
                         color = scheme.onSurfaceVariant,
@@ -188,12 +189,12 @@ private fun BlockCard(b: PlanBlock, onClick: () -> Unit) {
 @Composable
 private fun WeekRow(d: DayLoad, windowMinutes: Int) {
     val scheme = MaterialTheme.colorScheme
-    val j = d.date.toJalali()
+    val j = d.date.toCalParts()
     val overloaded = d.taskMinutes > windowMinutes
     RoozYarCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "${JalaliFormatter.weekdayName(d.date.dayOfWeek)} ${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}",
+                "${JalaliFormatter.weekdayName(d.date.dayOfWeek)} ${j.day.toPersianDigits()} ${j.monthName()}",
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f),
             )

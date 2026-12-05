@@ -6,8 +6,6 @@ import com.roozyar.app.core.locale.AppStrings
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
 import com.roozyar.app.domain.model.Event
 import com.roozyar.app.domain.model.EventCategory
 import com.roozyar.app.domain.repository.EventRepository
@@ -27,7 +25,7 @@ data class EventEditUiState(
     val isLoading: Boolean = true,
     val isNew: Boolean = true,
     val title: String = "",
-    val date: JalaliDate = LocalDate.now().toJalali(),
+    val date: LocalDate = LocalDate.now(),
     val startTime: LocalTime? = null,
     val endTime: LocalTime? = null,
     val category: EventCategory = EventCategory.PERSONAL,
@@ -50,13 +48,13 @@ class EventEditViewModel @Inject constructor(
     private val initialEpochDay: Long = savedStateHandle.get<Long>("date") ?: -1L
     private var original: Event? = null
 
-    val today: JalaliDate get() = LocalDate.now(clock).toJalali()
+    val today: LocalDate get() = LocalDate.now(clock)
 
     private val _uiState = MutableStateFlow(
         EventEditUiState(
             isLoading = eventId > 0,
             isNew = eventId <= 0,
-            date = (if (initialEpochDay >= 0) LocalDate.ofEpochDay(initialEpochDay) else LocalDate.now(clock)).toJalali(),
+            date = if (initialEpochDay >= 0) LocalDate.ofEpochDay(initialEpochDay) else LocalDate.now(clock),
         ),
     )
     val uiState: StateFlow<EventEditUiState> = _uiState.asStateFlow()
@@ -78,7 +76,7 @@ class EventEditViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false, isNew = false, title = e.title,
-                        date = start.toLocalDate().toJalali(),
+                        date = start.toLocalDate(),
                         startTime = if (e.hasTime) start.toLocalTime() else null,
                         endTime = if (e.hasTime) e.end?.atZone(clock.zone)?.toLocalTime() else null,
                         category = e.category, location = e.location,
@@ -92,7 +90,7 @@ class EventEditViewModel @Inject constructor(
     }
 
     fun onTitleChange(v: String) = _uiState.update { it.copy(title = v, titleError = false) }
-    fun onDateChange(v: JalaliDate) = _uiState.update { it.copy(date = v) }
+    fun onDateChange(v: LocalDate) = _uiState.update { it.copy(date = v) }
     fun onCategoryChange(v: EventCategory) = _uiState.update { it.copy(category = v) }
     fun onLocationChange(v: String) = _uiState.update { it.copy(location = v) }
 
@@ -112,7 +110,7 @@ class EventEditViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, error = null) }
             try {
-                val day = s.date.toLocalDate()
+                val day = s.date
                 val start = day.atTime(s.startTime ?: LocalTime.MIDNIGHT).atZone(clock.zone).toInstant()
                 val end = if (s.startTime != null && s.endTime != null) day.atTime(s.endTime).atZone(clock.zone).toInstant() else null
                 repository.saveEvent(

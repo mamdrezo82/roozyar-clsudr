@@ -1,5 +1,7 @@
 package com.roozyar.app.widget
 
+import com.roozyar.app.core.date.DateText
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
 
@@ -32,7 +34,7 @@ fun buildWidgetData(tasks: List<Task>, habits: List<Habit>, logs: List<HabitLog>
     val summary = summarizeToday(tasks, now, zone)
     val habitsToday = habitsToday(buildHabitCards(habits, logs, today, zone))
     return WidgetData(
-        dateLabel = JalaliFormatter.full(today.toJalali()),
+        dateLabel = DateText.full(today),
         tasksLine = if (summary.totalToday == 0) AppStrings.get(R.string.msg_204)
         else AppStrings.get(R.string.msg_205, summary.doneToday.toPersianDigits(), summary.totalToday.toPersianDigits()),
         tasks = summary.todayOpen.take(WIDGET_MAX_TASKS).map { it.title },

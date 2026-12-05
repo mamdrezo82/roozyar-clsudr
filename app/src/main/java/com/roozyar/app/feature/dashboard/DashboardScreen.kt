@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.dashboard
 
+import com.roozyar.app.core.date.DateText
+
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.compose.ui.res.stringResource
@@ -77,7 +79,7 @@ fun DashboardScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(s.greeting, style = MaterialTheme.typography.headlineSmall)
-                    Text(JalaliFormatter.full(s.today), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+                    Text(DateText.full(s.today), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
                 }
                 IconButton(onClick = onCustomize) { Icon(Icons.Outlined.Tune, contentDescription = AppStrings.get(R.string.dashboard_customize_screen_01)) }
             }

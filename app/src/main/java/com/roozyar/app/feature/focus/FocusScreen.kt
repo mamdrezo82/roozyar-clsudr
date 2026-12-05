@@ -47,7 +47,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.core.design.ConfirmDialog
 import com.roozyar.app.core.design.RoozYarCard
 import com.roozyar.app.core.design.RoozYarTopBar
@@ -228,7 +229,7 @@ private fun Stat(label: String, value: Int) {
 private fun SessionRow(s: FocusSession, state: FocusUiState, onDelete: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val zone = remember { ZoneId.systemDefault() }
-    val j = s.date(zone).toJalali()
+    val j = s.date(zone).toCalParts()
     val link = s.taskId?.let { state.taskTitles[it] } ?: s.goalId?.let { state.goalTitles[it] }
     RoozYarCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -240,7 +241,7 @@ private fun SessionRow(s: FocusSession, state: FocusUiState, onDelete: () -> Uni
             Column(Modifier.weight(1f)) {
                 Text(AppStrings.get(R.string.msg_034, s.actualMinutes.toPersianDigits()) + (link?.let { " • $it" } ?: ""), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}" + if (!s.completed) stringResource(R.string.focus_screen_25) else "",
+                    "${j.day.toPersianDigits()} ${j.monthName()}" + if (!s.completed) stringResource(R.string.focus_screen_25) else "",
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )

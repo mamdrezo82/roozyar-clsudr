@@ -5,13 +5,14 @@ import com.roozyar.app.core.locale.AppStrings
 
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.domain.model.Goal
 import java.time.LocalDate
 
 fun formatDeadline(date: LocalDate): String {
-    val j = date.toJalali()
-    return "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)} ${j.year.toPersianDigits()}"
+    val j = date.toCalParts()
+    return "${j.day.toPersianDigits()} ${j.monthName()} ${j.year.toPersianDigits()}"
 }
 
 /** «۴۰ روز مانده» / «امروز» / «۳ روز گذشته»; null without a deadline or once completed. */

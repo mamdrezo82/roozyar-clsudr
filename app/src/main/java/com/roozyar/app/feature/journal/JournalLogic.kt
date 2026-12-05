@@ -6,7 +6,8 @@ import com.roozyar.app.core.locale.AppStrings
 
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.domain.model.JournalEntry
 import com.roozyar.app.domain.model.journalStreak
 import com.roozyar.app.domain.model.localDate
@@ -53,7 +54,7 @@ fun computeStats(entries: List<JournalEntry>, today: java.time.LocalDate, zone: 
 /** e.g. «۲۰ آبان ۱۴۰۵ • ۱۴:۳۰» */
 fun formatEntryDate(entry: JournalEntry, zone: ZoneId): String {
     val local = LocalDateTime.ofInstant(entry.createdAt, zone)
-    val j = local.toLocalDate().toJalali()
+    val j = local.toLocalDate().toCalParts()
     val time = String.format(Locale.ROOT, "%02d:%02d", local.hour, local.minute)
-    return "${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)} ${j.year.toPersianDigits()} • ${time.toPersianDigits()}"
+    return "${j.day.toPersianDigits()} ${j.monthName()} ${j.year.toPersianDigits()} • ${time.toPersianDigits()}"
 }

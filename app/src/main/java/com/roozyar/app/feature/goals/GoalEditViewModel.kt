@@ -6,8 +6,6 @@ import com.roozyar.app.core.locale.AppStrings
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
 import com.roozyar.app.domain.model.Goal
 import com.roozyar.app.domain.model.GoalCategory
 import com.roozyar.app.domain.model.TaskPriority
@@ -30,7 +28,7 @@ data class GoalEditUiState(
     val description: String = "",
     val category: GoalCategory = GoalCategory.PERSONAL,
     val priority: TaskPriority = TaskPriority.NORMAL,
-    val deadline: JalaliDate? = null,
+    val deadline: LocalDate? = null,
     val titleError: Boolean = false,
     val isSaving: Boolean = false,
     val error: String? = null,
@@ -50,7 +48,7 @@ class GoalEditViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(GoalEditUiState(isLoading = goalId > 0, isNew = goalId <= 0))
     val uiState: StateFlow<GoalEditUiState> = _uiState.asStateFlow()
 
-    val today: JalaliDate get() = LocalDate.now(clock).toJalali()
+    val today: LocalDate get() = LocalDate.now(clock)
 
     init {
         if (goalId > 0) load()
@@ -68,7 +66,7 @@ class GoalEditViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false, isNew = false, title = goal.title, description = goal.description,
-                        category = goal.category, priority = goal.priority, deadline = goal.deadline?.toJalali(),
+                        category = goal.category, priority = goal.priority, deadline = goal.deadline,
                     )
                 }
             } catch (e: Exception) {
@@ -82,7 +80,7 @@ class GoalEditViewModel @Inject constructor(
     fun onDescriptionChange(v: String) = _uiState.update { it.copy(description = v) }
     fun onCategoryChange(v: GoalCategory) = _uiState.update { it.copy(category = v) }
     fun onPriorityChange(v: TaskPriority) = _uiState.update { it.copy(priority = v) }
-    fun onDeadlineChange(v: JalaliDate?) = _uiState.update { it.copy(deadline = v) }
+    fun onDeadlineChange(v: LocalDate?) = _uiState.update { it.copy(deadline = v) }
 
     fun save() {
         val s = _uiState.value
@@ -102,7 +100,7 @@ class GoalEditViewModel @Inject constructor(
                         description = s.description.trim(),
                         category = s.category,
                         priority = s.priority,
-                        deadline = s.deadline?.toLocalDate(),
+                        deadline = s.deadline,
                         completed = base?.completed ?: false,
                         completedAt = base?.completedAt,
                         createdAt = base?.createdAt ?: clock.instant(),

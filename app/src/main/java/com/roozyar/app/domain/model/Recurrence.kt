@@ -1,7 +1,6 @@
 package com.roozyar.app.domain.model
 
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.CalendarSystem
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -9,12 +8,13 @@ import java.time.ZoneId
 
 private const val MAX_STEPS = 400
 
-/** Same day of the next Jalali month; the day is clamped when the next month is shorter (e.g. 31 -> 30). */
+/** Same day of the next month in the active calendar; the day is clamped when the next month is shorter (e.g. 31 -> 30). */
 internal fun addJalaliMonth(date: LocalDate): LocalDate {
-    val j = date.toJalali()
-    val year = if (j.month == 12) j.year + 1 else j.year
-    val month = if (j.month == 12) 1 else j.month + 1
-    return JalaliDate(year, month, minOf(j.day, JalaliDate.monthLength(year, month))).toLocalDate()
+    val system = CalendarSystem.current()
+    val p = system.parts(date)
+    val year = if (p.month == 12) p.year + 1 else p.year
+    val month = if (p.month == 12) 1 else p.month + 1
+    return system.toLocal(year, month, minOf(p.day, system.monthLength(year, month)))
 }
 
 private fun step(date: LocalDate, repeat: TaskRepeat): LocalDate = when (repeat) {

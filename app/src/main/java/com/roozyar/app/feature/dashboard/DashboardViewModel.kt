@@ -6,8 +6,6 @@ import com.roozyar.app.core.locale.AppStrings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.datastore.UserPreferences
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
 import com.roozyar.app.domain.model.DashboardCard
 import com.roozyar.app.domain.model.Event
 import com.roozyar.app.domain.model.Goal
@@ -47,7 +45,7 @@ sealed interface DashboardUiState {
     data object Loading : DashboardUiState
     data class Error(val message: String) : DashboardUiState
     data class Success(
-        val today: JalaliDate,
+        val today: LocalDate,
         val localToday: LocalDate,
         val greeting: String,
         val summary: TodaySummary,
@@ -109,7 +107,7 @@ class DashboardViewModel @Inject constructor(
         val zone = clock.zone
         val localToday = now.atZone(zone).toLocalDate()
         DashboardUiState.Success(
-            today = localToday.toJalali(),
+            today = localToday,
             localToday = localToday,
             greeting = greeting(c.profile.displayName),
             summary = summarizeToday(c.tasks, now, zone),

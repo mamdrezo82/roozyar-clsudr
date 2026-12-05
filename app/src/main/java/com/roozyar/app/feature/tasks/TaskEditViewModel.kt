@@ -1,13 +1,13 @@
 package com.roozyar.app.feature.tasks
 
+import java.time.LocalDate
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
 import com.roozyar.app.domain.model.Task
 import com.roozyar.app.domain.model.TaskCategory
 import com.roozyar.app.domain.model.TaskPriority
@@ -36,7 +36,7 @@ data class TaskEditUiState(
     val title: String = "",
     val description: String = "",
     val priority: TaskPriority = TaskPriority.NORMAL,
-    val dueDate: JalaliDate? = null,
+    val dueDate: LocalDate? = null,
     val dueTime: LocalTime? = null,
     val category: TaskCategory = TaskCategory.NONE,
     val reminder: Int? = null,
@@ -66,7 +66,7 @@ class TaskEditViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(TaskEditUiState(isLoading = taskId > 0, isNew = taskId <= 0))
     val uiState: StateFlow<TaskEditUiState> = _uiState.asStateFlow()
 
-    val today: JalaliDate get() = clock.instant().atZone(clock.zone).toLocalDate().toJalali()
+    val today: LocalDate get() = clock.instant().atZone(clock.zone).toLocalDate()
 
     init {
         if (taskId > 0) load()
@@ -98,7 +98,7 @@ class TaskEditViewModel @Inject constructor(
                         title = task.title,
                         description = task.description,
                         priority = task.priority,
-                        dueDate = due?.toLocalDate()?.toJalali(),
+                        dueDate = due?.toLocalDate(),
                         dueTime = if (task.dueHasTime) due?.toLocalTime() else null,
                         goalId = task.goalId,
                         category = task.category,
@@ -120,7 +120,7 @@ class TaskEditViewModel @Inject constructor(
 
     fun onPriorityChange(value: TaskPriority) = _uiState.update { it.copy(priority = value) }
 
-    fun onDueDateChange(value: JalaliDate?) = _uiState.update {
+    fun onDueDateChange(value: LocalDate?) = _uiState.update {
         // A time without a date makes no sense, so clearing the date clears the time too.
         it.copy(dueDate = value, dueTime = if (value == null) null else it.dueTime, reminder = if (value == null) null else it.reminder, repeat = if (value == null) TaskRepeat.NONE else it.repeat)
     }
@@ -148,7 +148,7 @@ class TaskEditViewModel @Inject constructor(
             _uiState.update { it.copy(isSaving = true, saveError = null) }
             try {
                 val due = s.dueDate?.let { d ->
-                    d.toLocalDate().atTime(s.dueTime ?: LocalTime.MIDNIGHT).atZone(clock.zone).toInstant()
+                    d.atTime(s.dueTime ?: LocalTime.MIDNIGHT).atZone(clock.zone).toInstant()
                 }
                 val base = original
                 val now = clock.instant()

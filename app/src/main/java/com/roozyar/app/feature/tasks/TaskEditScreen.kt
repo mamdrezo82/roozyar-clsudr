@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.core.date.DateText
+
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.compose.ui.res.stringResource
@@ -33,7 +35,7 @@ import com.roozyar.app.core.design.FieldTag
 import com.roozyar.app.core.design.FormField
 import com.roozyar.app.core.design.FormScreen
 import com.roozyar.app.core.design.FormSection
-import com.roozyar.app.core.design.JalaliDatePickerDialog
+import com.roozyar.app.core.design.AppDatePickerDialog
 import com.roozyar.app.core.design.PickerField
 import com.roozyar.app.core.design.RoozYarTimePickerDialog
 import com.roozyar.app.core.design.RoozYarTopBar
@@ -117,7 +119,7 @@ fun TaskEditScreen(
             val date = state.dueDate
             PickerField(
                 label = stringResource(R.string.task_edit_15),
-                valueText = date?.let { "${it.day.toPersianDigits()} ${JalaliFormatter.monthName(it.month)} ${it.year.toPersianDigits()}" },
+                valueText = date?.let { DateText.dayMonthYear(it) },
                 placeholder = stringResource(R.string.task_edit_16),
                 icon = Icons.Outlined.CalendarMonth,
                 tag = FieldTag.Optional,
@@ -181,7 +183,7 @@ fun TaskEditScreen(
     }
 
     if (showDatePicker) {
-        JalaliDatePickerDialog(
+        AppDatePickerDialog(
             initial = state.dueDate,
             today = viewModel.today,
             onConfirm = { viewModel.onDueDateChange(it); showDatePicker = false },

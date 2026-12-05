@@ -36,22 +36,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.roozyar.app.core.common.toPersianDigits
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.JalaliFormatter
+import com.roozyar.app.core.date.CalendarSystem
+import com.roozyar.app.feature.calendar.monthGrid
+import java.time.LocalDate
 
-private val weekdayHeaders = listOf("ش", "ی", "د", "س", "چ", "پ", "ج") // Saturday first
-
-/** Jalali month-grid date picker. Shown in RTL, so Saturday is the rightmost column. */
+/** Month-grid date picker in the active calendar system (Jalali, Gregorian or Hijri). */
 @Composable
-fun JalaliDatePickerDialog(
-    initial: JalaliDate?,
-    today: JalaliDate,
-    onConfirm: (JalaliDate) -> Unit,
+fun AppDatePickerDialog(
+    initial: LocalDate?,
+    today: LocalDate,
+    onConfirm: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val system = remember { CalendarSystem.current() }
     var selected by remember { mutableStateOf(initial) }
-    var year by remember { mutableIntStateOf((initial ?: today).year) }
-    var month by remember { mutableIntStateOf((initial ?: today).month) }
+    var year by remember { mutableIntStateOf(system.parts(initial ?: today).year) }
+    var month by remember { mutableIntStateOf(system.parts(initial ?: today).month) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -63,7 +63,7 @@ fun JalaliDatePickerDialog(
                     if (month == 1) { month = 12; year -= 1 } else month -= 1
                 }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = AppStrings.get(R.string.msg_002)) }
                 Text(
-                    "${JalaliFormatter.monthName(month)} ${year.toPersianDigits()}",
+                    "${system.monthName(year, month)} ${year.toPersianDigits()}",
                     style = MaterialTheme.typography.titleMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),
@@ -76,7 +76,7 @@ fun JalaliDatePickerDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(Modifier.fillMaxWidth()) {
-                    weekdayHeaders.forEach { h ->
+                    system.weekdayLabels().forEach { h ->
                         Text(
                             h,
                             modifier = Modifier.weight(1f),
@@ -86,18 +86,12 @@ fun JalaliDatePickerDialog(
                         )
                     }
                 }
-                val first = JalaliDate(year, month, 1)
-                val offset = (first.dayOfWeek.value + 1) % 7
-                val length = JalaliDate.monthLength(year, month)
-                val rows = (offset + length + 6) / 7
-                for (r in 0 until rows) {
+                monthGrid(system, year, month).forEach { week ->
                     Row(Modifier.fillMaxWidth()) {
-                        for (c in 0 until 7) {
-                            val day = r * 7 + c - offset + 1
-                            if (day in 1..length) {
-                                val date = JalaliDate(year, month, day)
+                        week.forEach { date ->
+                            if (date != null) {
                                 DayCell(
-                                    day = day,
+                                    day = system.parts(date).day,
                                     isSelected = date == selected,
                                     isToday = date == today,
                                     modifier = Modifier.weight(1f),
@@ -111,8 +105,8 @@ fun JalaliDatePickerDialog(
                 }
                 TextButton(onClick = {
                     selected = today
-                    year = today.year
-                    month = today.month
+                    year = system.parts(today).year
+                    month = system.parts(today).month
                 }) { Text(AppStrings.get(R.string.tasks_screen_07)) }
             }
         },

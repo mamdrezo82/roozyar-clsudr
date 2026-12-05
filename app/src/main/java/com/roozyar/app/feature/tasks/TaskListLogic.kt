@@ -8,7 +8,8 @@ import com.roozyar.app.core.locale.AppStrings
 
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.domain.model.Task
 import com.roozyar.app.domain.model.TaskCategory
 import com.roozyar.app.domain.model.TaskPriority
@@ -58,8 +59,8 @@ fun filterAndSort(tasks: List<Task>, query: String, filter: TaskFilter, category
 fun formatDue(task: Task, zone: ZoneId): String? {
     val due = task.dueAt ?: return null
     val local = LocalDateTime.ofInstant(due, zone)
-    val jalali = local.toLocalDate().toJalali()
-    val date = "${jalali.day.toPersianDigits()} ${JalaliFormatter.monthName(jalali.month)}"
+    val jalali = local.toLocalDate().toCalParts()
+    val date = "${jalali.day.toPersianDigits()} ${jalali.monthName()}"
     return if (task.dueHasTime) {
         val time = String.format(Locale.ROOT, "%02d:%02d", local.hour, local.minute)
         AppStrings.get(R.string.msg_190, date, time.toPersianDigits())

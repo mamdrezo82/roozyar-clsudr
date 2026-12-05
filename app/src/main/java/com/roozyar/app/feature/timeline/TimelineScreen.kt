@@ -40,7 +40,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.core.design.EmptyState
 import com.roozyar.app.core.design.RoozYarCard
 import com.roozyar.app.core.design.RoozYarTopBar
@@ -100,9 +101,9 @@ fun TimelineScreen(onBack: () -> Unit, viewModel: TimelineViewModel = hiltViewMo
 
 @Composable
 private fun DayHeader(date: LocalDate) {
-    val j = date.toJalali()
+    val j = date.toCalParts()
     Text(
-        AppStrings.get(R.string.msg_199, JalaliFormatter.weekdayName(date.dayOfWeek), j.day.toPersianDigits(), JalaliFormatter.monthName(j.month), j.year.toPersianDigits()),
+        AppStrings.get(R.string.msg_199, JalaliFormatter.weekdayName(date.dayOfWeek), j.day.toPersianDigits(), j.monthName(), j.year.toPersianDigits()),
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(top = 12.dp, bottom = 2.dp),

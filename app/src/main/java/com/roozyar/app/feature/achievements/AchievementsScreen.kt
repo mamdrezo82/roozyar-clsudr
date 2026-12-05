@@ -33,7 +33,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.roozyar.app.core.design.AnimatedLinearProgress
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.core.design.RoozYarCard
 import com.roozyar.app.core.design.RoozYarTopBar
 import com.roozyar.app.domain.model.LevelProgress
@@ -88,9 +89,9 @@ fun AchievementsScreen(onBack: () -> Unit, viewModel: AchievementsViewModel = hi
                                 Text(item.def.description, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                                 val at = item.unlockedAt
                                 if (at != null) {
-                                    val j = at.atZone(zone).toLocalDate().toJalali()
+                                    val j = at.atZone(zone).toLocalDate().toCalParts()
                                     Text(
-                                        AppStrings.get(R.string.msg_047, j.day.toPersianDigits(), JalaliFormatter.monthName(j.month), j.year.toPersianDigits()),
+                                        AppStrings.get(R.string.msg_047, j.day.toPersianDigits(), j.monthName(), j.year.toPersianDigits()),
                                         style = MaterialTheme.typography.labelSmall,
                                         color = scheme.primary,
                                     )

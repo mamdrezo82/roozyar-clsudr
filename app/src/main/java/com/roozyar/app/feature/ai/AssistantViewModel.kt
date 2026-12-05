@@ -7,7 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roozyar.app.core.common.toPersianDigits
 import com.roozyar.app.core.date.JalaliFormatter
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.toCalParts
+import com.roozyar.app.core.date.monthName
 import com.roozyar.app.domain.ai.ActionRegistry
 import com.roozyar.app.domain.ai.AssistantIntent
 import com.roozyar.app.domain.ai.RuleBasedParser
@@ -279,8 +280,8 @@ class AssistantViewModel @Inject constructor(
     }
 
     private fun dateLabel(date: LocalDate): String {
-        val j = date.toJalali()
-        return "${JalaliFormatter.weekdayName(date.dayOfWeek)} ${j.day.toPersianDigits()} ${JalaliFormatter.monthName(j.month)}"
+        val j = date.toCalParts()
+        return "${JalaliFormatter.weekdayName(date.dayOfWeek)} ${j.day.toPersianDigits()} ${j.monthName()}"
     }
 
     private fun helpText(): String = "این‌ها را می‌توانم انجام بدهم:\n" +
