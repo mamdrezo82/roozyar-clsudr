@@ -8,7 +8,7 @@ import org.junit.Test
 class StringsConsistencyTest {
     private val res = File("src/main/res")
     private val entry = Regex("""<string name="([^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
-    private val placeholder = Regex("""%\d\$s""")
+    private val placeholder = Regex("%\\d\\$" + "s")
 
     private fun load(dir: File): Map<String, String> =
         entry.findAll(File(dir, "strings.xml").readText()).associate { it.groupValues[1] to it.groupValues[2] }
