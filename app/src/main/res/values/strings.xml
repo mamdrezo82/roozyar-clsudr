@@ -22,7 +22,7 @@
     <string name="task_edit_18">افزودن ساعت</string>
     <string name="task_edit_19">تکرار</string>
     <string name="task_edit_20">یادآوری</string>
-    <string name="task_edit_21">بدون ساعت، یادآوری نسبت به ساعت ۹ صبح همان روز است. </string>
+    <string name="task_edit_21">"بدون ساعت، یادآوری نسبت به ساعت ۹ صبح همان روز است. "</string>
     <string name="task_edit_22">یادآوری‌ها ممکن است کمی با تأخیر برسند.</string>
     <string name="task_edit_23">برآورد زمان</string>
     <string name="task_edit_24">برنامه‌ریز از این عدد برای چیدن وظیفه در زمان‌های آزاد استفاده می‌کند.</string>
@@ -35,7 +35,7 @@
     <string name="focus_screen_06">مدت جلسه</string>
     <string name="focus_screen_07">وظیفه مرتبط (اختیاری)</string>
     <string name="focus_screen_08">هدف مرتبط (اختیاری)</string>
-    <string name="focus_screen_09">  شروع تمرکز</string>
+    <string name="focus_screen_09">"  شروع تمرکز"</string>
     <string name="focus_screen_10">جلسه‌های اخیر</string>
     <string name="focus_screen_11">استراحت پایان یابد؟</string>
     <string name="focus_screen_12">جلسه متوقف می‌شود. اگر دست‌کم یک دقیقه گذشته باشد، همان مقدار ثبت می‌شود.</string>
@@ -51,7 +51,7 @@
     <string name="focus_screen_22">۷ روز اخیر</string>
     <string name="focus_screen_23">کامل</string>
     <string name="focus_screen_24">نیمه‌کاره</string>
-    <string name="focus_screen_25"> • زودتر متوقف شد</string>
+    <string name="focus_screen_25">" • زودتر متوقف شد"</string>
     <string name="assistant_screen_01">دستیار روزیار</string>
     <string name="assistant_screen_02">موتور: قواعد ساده (بدون مدل زبانی). فقط فرمان‌های مشخص را می‌فهمد؛ هر تغییری فقط با تأیید شما انجام می‌شود. دستیار با مدل زبانی محلی بعداً اضافه می‌شود.</string>
     <string name="assistant_screen_03">چه کاری برایت انجام بدهم؟ مثلاً:</string>
@@ -130,7 +130,7 @@
     <string name="planner_screen_07">مرحله بعدی اهداف</string>
     <string name="planner_screen_08">نمای هفته</string>
     <string name="profile_screen_01">پروفایل و تنظیمات</string>
-    <string name="profile_screen_02">  ویرایش مشخصات</string>
+    <string name="profile_screen_02">"  ویرایش مشخصات"</string>
     <string name="profile_screen_03">آمار شما</string>
     <string name="profile_screen_04">وظیفه انجام‌شده</string>
     <string name="profile_screen_05">وظیفه باز</string>
@@ -179,7 +179,7 @@
     <string name="achievements_screen_03">امتیاز از روی اطلاعات ذخیره‌شده محاسبه می‌شود؛ با حذف یک مورد، امتیازش هم کم می‌شود.</string>
     <string name="dashboard_customize_screen_01">سفارشی‌سازی صفحه خانه</string>
     <string name="dashboard_customize_screen_02">حالت</string>
-    <string name="dashboard_customize_screen_03"> انتخاب حالت، چیدمان فعلی را با چیدمان آماده آن حالت جایگزین می‌کند.</string>
+    <string name="dashboard_customize_screen_03">" انتخاب حالت، چیدمان فعلی را با چیدمان آماده آن حالت جایگزین می‌کند."</string>
     <string name="dashboard_customize_screen_04">کارت‌ها</string>
     <string name="dashboard_customize_screen_05">بالا</string>
     <string name="dashboard_customize_screen_06">پایین</string>

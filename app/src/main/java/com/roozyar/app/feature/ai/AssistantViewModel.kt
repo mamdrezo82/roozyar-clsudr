@@ -287,7 +287,7 @@ class AssistantViewModel @Inject constructor(
         ActionRegistry.allowed.joinToString("\n") { "• ${it.title}" + if (it.requiresApproval) AppStrings.get(R.string.msg_080) else "" }
 
     companion object {
-        val examples = listOf(
+        val examples: List<String> get() = listOf(
             AppStrings.get(R.string.msg_081),
             AppStrings.get(R.string.msg_082),
             AppStrings.get(R.string.msg_083),

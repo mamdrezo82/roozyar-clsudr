@@ -22,7 +22,7 @@
     <string name="task_edit_18">Add a time</string>
     <string name="task_edit_19">Repeat</string>
     <string name="task_edit_20">Reminder</string>
-    <string name="task_edit_21">Without a time, the reminder is set relative to 9 AM that day. </string>
+    <string name="task_edit_21">"Without a time, the reminder is set relative to 9 AM that day. "</string>
     <string name="task_edit_22">Reminders may arrive slightly late.</string>
     <string name="task_edit_23">Time estimate</string>
     <string name="task_edit_24">The planner uses this number to fit the task into your free time.</string>
@@ -35,7 +35,7 @@
     <string name="focus_screen_06">Session length</string>
     <string name="focus_screen_07">Related task (optional)</string>
     <string name="focus_screen_08">Related goal (optional)</string>
-    <string name="focus_screen_09">  Start focus</string>
+    <string name="focus_screen_09">"  Start focus"</string>
     <string name="focus_screen_10">Recent sessions</string>
     <string name="focus_screen_11">End the break?</string>
     <string name="focus_screen_12">The session will stop. If at least one minute has passed, that time is recorded.</string>
@@ -51,7 +51,7 @@
     <string name="focus_screen_22">Last 7 days</string>
     <string name="focus_screen_23">Completed</string>
     <string name="focus_screen_24">Unfinished</string>
-    <string name="focus_screen_25"> • stopped early</string>
+    <string name="focus_screen_25">" • stopped early"</string>
     <string name="assistant_screen_01">RoozYar assistant</string>
     <string name="assistant_screen_02">Engine: simple rules (no language model). It only understands specific commands; every change happens only with your approval. A local language-model assistant will be added later.</string>
     <string name="assistant_screen_03">What can I do for you? For example:</string>
@@ -130,7 +130,7 @@
     <string name="planner_screen_07">Next goal steps</string>
     <string name="planner_screen_08">Week view</string>
     <string name="profile_screen_01">Profile and settings</string>
-    <string name="profile_screen_02">  Edit profile</string>
+    <string name="profile_screen_02">"  Edit profile"</string>
     <string name="profile_screen_03">Your stats</string>
     <string name="profile_screen_04">tasks completed</string>
     <string name="profile_screen_05">open tasks</string>
@@ -179,7 +179,7 @@
     <string name="achievements_screen_03">Points are calculated from your saved data; deleting an item also lowers its points.</string>
     <string name="dashboard_customize_screen_01">Customize home screen</string>
     <string name="dashboard_customize_screen_02">Mode</string>
-    <string name="dashboard_customize_screen_03"> Choosing a mode replaces your current layout with that mode\'s preset layout.</string>
+    <string name="dashboard_customize_screen_03">" Choosing a mode replaces your current layout with that mode\'s preset layout."</string>
     <string name="dashboard_customize_screen_04">Cards</string>
     <string name="dashboard_customize_screen_05">Up</string>
     <string name="dashboard_customize_screen_06">Down</string>
@@ -473,7 +473,7 @@
     <string name="msg_169">Suggestion</string>
     <string name="msg_170">%1$s tasks (%2$s) • %3$s events</string>
     <string name="msg_171">Could not build the plan.</string>
-    <string name="msg_172">?</string>
+    <string name="msg_172">\?</string>
     <string name="msg_173">RoozYar user</string>
     <string name="msg_174">Version %1$s</string>
     <string name="msg_175">Could not load profile data.</string>

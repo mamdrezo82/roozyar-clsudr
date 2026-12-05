@@ -1,5 +1,9 @@
 package com.roozyar.app.core.navigation
 
+import androidx.compose.ui.res.stringResource
+
+import androidx.annotation.StringRes
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
 
@@ -99,15 +103,15 @@ object Routes {
     fun goalEdit(id: Long?): String = "goal_edit?goalId=${id ?: -1L}"
 }
 
-private data class TopLevelDestination(val route: String, val label: String, val icon: ImageVector)
+private data class TopLevelDestination(val route: String, @StringRes val labelRes: Int, val icon: ImageVector)
 
 // Order is logical (first item sits on the right in RTL): Home, Calendar, Hub, Goals, Profile.
 private val topLevelDestinations = listOf(
-    TopLevelDestination(Routes.HOME, AppStrings.get(R.string.msg_005), Icons.Outlined.Home),
-    TopLevelDestination(Routes.CALENDAR, AppStrings.get(R.string.msg_006), Icons.Outlined.CalendarMonth),
-    TopLevelDestination(Routes.HUB, AppStrings.get(R.string.hub_screen_08), Icons.Outlined.GridView),
-    TopLevelDestination(Routes.GOALS, AppStrings.get(R.string.enum_label_08), Icons.Outlined.Flag),
-    TopLevelDestination(Routes.PROFILE, AppStrings.get(R.string.msg_007), Icons.Outlined.Person),
+    TopLevelDestination(Routes.HOME, R.string.msg_005, Icons.Outlined.Home),
+    TopLevelDestination(Routes.CALENDAR, R.string.msg_006, Icons.Outlined.CalendarMonth),
+    TopLevelDestination(Routes.HUB, R.string.hub_screen_08, Icons.Outlined.GridView),
+    TopLevelDestination(Routes.GOALS, R.string.enum_label_08, Icons.Outlined.Flag),
+    TopLevelDestination(Routes.PROFILE, R.string.msg_007, Icons.Outlined.Person),
 )
 
 /** Screens opened from the Hub keep the Hub tab highlighted. */
@@ -153,8 +157,8 @@ fun RoozYarRoot() {
                                     }
                                 }
                             },
-                            icon = { Icon(destination.icon, contentDescription = destination.label) },
-                            label = { Text(destination.label, style = MaterialTheme.typography.labelSmall) },
+                            icon = { Icon(destination.icon, contentDescription = stringResource(destination.labelRes)) },
+                            label = { Text(stringResource(destination.labelRes), style = MaterialTheme.typography.labelSmall) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = scheme.primary,
                                 selectedTextColor = scheme.primary,
