@@ -21,6 +21,18 @@ object AppLocale {
     /** Language code of the most recently applied locale; read by digit formatting. */
     @Volatile var currentCode: String = DEFAULT
 
+    /** "auto", "jalali", "gregorian" or "hijri". */
+    @Volatile var calendarChoice: String = "auto"
+
+    fun saveCalendar(context: Context, choice: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("calendar", choice).apply()
+        calendarChoice = choice
+    }
+
+    fun loadCalendar(context: Context) {
+        calendarChoice = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("calendar", "auto") ?: "auto"
+    }
+
     fun saved(context: Context): String {
         val code = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
         return if (supported.any { it.code == code }) code!! else DEFAULT
@@ -35,6 +47,7 @@ object AppLocale {
     fun wrap(base: Context): Context {
         val code = saved(base)
         currentCode = code
+        loadCalendar(base)
         val locale = Locale.forLanguageTag(code)
         Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)

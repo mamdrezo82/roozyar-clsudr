@@ -59,7 +59,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
 
-private val weekdayHeaders = listOf("ش", "ی", "د", "س", "چ", "پ", "ج")
 
 @Composable
 fun CalendarScreen(
@@ -120,7 +119,7 @@ private fun MonthHeader(state: CalendarUiState, onPrevious: () -> Unit, onNext: 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onPrevious) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = AppStrings.get(R.string.msg_002)) }
         Text(
-            "${JalaliFormatter.monthName(state.month)} ${state.year.toPersianDigits()}",
+            "${state.system.monthName(state.year, state.month)} ${state.year.toPersianDigits()}",
             modifier = Modifier.weight(1f),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge,
@@ -135,26 +134,25 @@ private fun MonthGrid(state: CalendarUiState, onSelect: (LocalDate) -> Unit) {
     RoozYarCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(8.dp)) {
             Row(Modifier.fillMaxWidth()) {
-                weekdayHeaders.forEachIndexed { i, h ->
+                state.system.weekdayLabels().forEachIndexed { i, h ->
                     Text(
                         h,
                         modifier = Modifier.weight(1f).padding(vertical = 8.dp),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.labelMedium,
-                        color = if (i == 6) scheme.error else scheme.onSurfaceVariant,
+                        color = if (state.system.firstDayOfWeek().plus(i.toLong()) in state.system.weekend()) scheme.error else scheme.onSurfaceVariant,
                     )
                 }
             }
             state.grid.forEach { week ->
                 Row(Modifier.fillMaxWidth()) {
-                    week.forEachIndexed { i, jd ->
-                        if (jd == null) {
+                    week.forEachIndexed { i, date ->
+                        if (date == null) {
                             Box(Modifier.weight(1f).aspectRatio(1f))
                         } else {
-                            val date = jd.toLocalDate()
                             DayCell(
-                                day = jd.day,
-                                isFriday = i == 6,
+                                day = state.system.parts(date).day,
+                                isFriday = state.system.firstDayOfWeek().plus(i.toLong()) in state.system.weekend(),
                                 isSelected = date == state.selected,
                                 isToday = date == state.today,
                                 markers = state.markers[date].orEmpty(),
@@ -235,10 +233,10 @@ private fun Agenda(
 ) {
     val scheme = MaterialTheme.colorScheme
     val agenda = state.agenda
-    val j = agenda.date.toJalali()
+    val j = state.system.parts(agenda.date)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            AppStrings.get(R.string.msg_100, JalaliFormatter.weekdayName(agenda.date.dayOfWeek), j.day.toPersianDigits(), JalaliFormatter.monthName(j.month)),
+            AppStrings.get(R.string.msg_100, JalaliFormatter.weekdayName(agenda.date.dayOfWeek), j.day.toPersianDigits(), state.system.monthName(j.year, j.month)),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f),
         )

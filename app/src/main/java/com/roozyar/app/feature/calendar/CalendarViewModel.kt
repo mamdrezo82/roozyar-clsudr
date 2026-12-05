@@ -5,8 +5,7 @@ import com.roozyar.app.core.locale.AppStrings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.roozyar.app.core.date.JalaliDate
-import com.roozyar.app.core.date.toJalali
+import com.roozyar.app.core.date.CalendarSystem
 import com.roozyar.app.domain.model.Task
 import com.roozyar.app.domain.model.TaskStatus
 import com.roozyar.app.domain.repository.EventRepository
@@ -20,6 +19,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,14 +31,21 @@ import javax.inject.Inject
 
 private const val LOG_WINDOW_DAYS = 400L
 
-data class CalendarSelection(val year: Int, val month: Int, val selected: LocalDate, val filter: CalendarFilter)
+data class CalendarSelection(
+    val year: Int,
+    val month: Int,
+    val selected: LocalDate,
+    val filter: CalendarFilter,
+    val system: CalendarSystem = CalendarSystem.current(),
+)
 
 data class CalendarUiState(
     val isLoading: Boolean = true,
     val error: String? = null,
     val year: Int = 1400,
     val month: Int = 1,
-    val grid: List<List<JalaliDate?>> = emptyList(),
+    val system: CalendarSystem = CalendarSystem.current(),
+    val grid: List<List<LocalDate?>> = emptyList(),
     val markers: Map<LocalDate, Set<Marker>> = emptyMap(),
     val selected: LocalDate = LocalDate.now(),
     val today: LocalDate = LocalDate.now(),
@@ -63,8 +70,9 @@ class CalendarViewModel @Inject constructor(
 
     private fun initialSelection(): CalendarSelection {
         val today = LocalDate.now(clock)
-        val j = today.toJalali()
-        return CalendarSelection(j.year, j.month, today, CalendarFilter.ALL)
+        val system = CalendarSystem.current()
+        val j = system.parts(today)
+        return CalendarSelection(j.year, j.month, today, CalendarFilter.ALL, system)
     }
 
     private val planned = combine(events.observeEvents(), observeTasks(), goals.observeGoals()) { e, t, g -> Triple(e, t, g) }
@@ -73,7 +81,12 @@ class CalendarViewModel @Inject constructor(
         habits.observeLogsFrom(LocalDate.now(clock).minusDays(LOG_WINDOW_DAYS)),
     ) { h, l -> h to l }
 
-    val uiState: StateFlow<CalendarUiState> = combine(planned, habitData, selection) { (ev, tasks, gl), (hb, logs), sel ->
+    /** If the language or calendar choice changed since this ViewModel was created, start again at today. */
+    private val normalizedSelection = selection.map { sel ->
+        if (sel.system != CalendarSystem.current()) initialSelection().also { selection.value = it } else sel
+    }
+
+    val uiState: StateFlow<CalendarUiState> = combine(planned, habitData, normalizedSelection) { (ev, tasks, gl), (hb, logs), sel ->
         val zone = clock.zone
         val agenda = agendaFor(sel.selected, ev, tasks, gl, hb, sel.filter, zone)
         val doneIds = logs.filter { it.date == sel.selected }
@@ -84,7 +97,8 @@ class CalendarViewModel @Inject constructor(
             isLoading = false,
             year = sel.year,
             month = sel.month,
-            grid = monthGrid(sel.year, sel.month),
+            system = sel.system,
+            grid = monthGrid(sel.system, sel.year, sel.month),
             markers = markersByDate(ev, tasks, gl, sel.filter, zone),
             selected = sel.selected,
             today = LocalDate.now(clock),
@@ -108,8 +122,9 @@ class CalendarViewModel @Inject constructor(
 
     fun goToToday() {
         val today = LocalDate.now(clock)
-        val j = today.toJalali()
-        selection.update { it.copy(year = j.year, month = j.month, selected = today) }
+        val system = CalendarSystem.current()
+        val j = system.parts(today)
+        selection.update { it.copy(year = j.year, month = j.month, selected = today, system = system) }
     }
 
     private fun moveMonth(delta: Int) {
@@ -118,8 +133,8 @@ class CalendarViewModel @Inject constructor(
             var m = s.month + delta
             if (m < 1) { m = 12; y -= 1 } else if (m > 12) { m = 1; y += 1 }
             val today = LocalDate.now(clock)
-            val t = today.toJalali()
-            val selected = if (t.year == y && t.month == m) today else JalaliDate(y, m, 1).toLocalDate()
+            val t = s.system.parts(today)
+            val selected = if (t.year == y && t.month == m) today else s.system.toLocal(y, m, 1)
             s.copy(year = y, month = m, selected = selected)
         }
     }

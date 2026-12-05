@@ -548,4 +548,9 @@
     <string name="weekday_thu">الخميس</string>
     <string name="weekday_fri">الجمعة</string>
     <string name="date_separator">،</string>
+    <string name="calendar_title">Calendar type</string>
+    <string name="calendar_auto">Automatic (by language)</string>
+    <string name="calendar_jalali">Solar Hijri (Jalali)</string>
+    <string name="calendar_gregorian">Gregorian</string>
+    <string name="calendar_hijri">Hijri (lunar)</string>
 </resources>

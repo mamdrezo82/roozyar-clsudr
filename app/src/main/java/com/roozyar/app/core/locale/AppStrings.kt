@@ -15,6 +15,7 @@ object AppStrings {
     fun init(context: Context) {
         appContext = context.applicationContext
         AppLocale.currentCode = AppLocale.saved(context.applicationContext)
+        AppLocale.loadCalendar(context.applicationContext)
     }
 
     fun get(@StringRes id: Int, vararg args: Any): String {

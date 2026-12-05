@@ -122,6 +122,24 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                     }
                 }
 
+                Text(stringResource(R.string.calendar_title), style = MaterialTheme.typography.titleMedium)
+                val calChoice = com.roozyar.app.core.locale.AppLocale.calendarChoice
+                listOf(
+                    "auto" to R.string.calendar_auto,
+                    "jalali" to R.string.calendar_jalali,
+                    "gregorian" to R.string.calendar_gregorian,
+                    "hijri" to R.string.calendar_hijri,
+                ).forEach { (code, label) ->
+                    androidx.compose.material3.TextButton(onClick = {
+                        if (code != calChoice) {
+                            com.roozyar.app.core.locale.AppLocale.saveCalendar(langContext, code)
+                            (langContext as? android.app.Activity)?.recreate()
+                        }
+                    }) {
+                        Text(stringResource(label) + if (code == calChoice) "  ✓" else "")
+                    }
+                }
+
                 Text(stringResource(R.string.profile_screen_15), style = MaterialTheme.typography.titleMedium)
                 val context = LocalContext.current
                 InfoCard(stringResource(R.string.app_name), AppStrings.get(R.string.msg_174, appVersion(context).toPersianDigits()))

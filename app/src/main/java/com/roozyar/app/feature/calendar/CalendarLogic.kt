@@ -50,6 +50,20 @@ fun monthGrid(year: Int, month: Int): List<List<JalaliDate?>> {
     }
 }
 
+/** Rows of 7 cells for one month of [system], starting at the system's first weekday; null pads the ends. */
+fun monthGrid(system: com.roozyar.app.core.date.CalendarSystem, year: Int, month: Int): List<List<LocalDate?>> {
+    val first = system.toLocal(year, month, 1)
+    val length = system.monthLength(year, month)
+    val offset = (first.dayOfWeek.value - system.firstDayOfWeek().value + 7) % 7
+    val rows = (offset + length + 6) / 7
+    return (0 until rows).map { r ->
+        (0 until 7).map { c ->
+            val day = r * 7 + c - offset + 1
+            if (day in 1..length) first.plusDays((day - 1).toLong()) else null
+        }
+    }
+}
+
 private fun matchesFilter(filter: CalendarFilter, marker: Marker) =
     filter == CalendarFilter.ALL || (filter == CalendarFilter.EVENTS && marker == Marker.EVENT) ||
         (filter == CalendarFilter.TASKS && marker == Marker.TASK) || (filter == CalendarFilter.GOALS && marker == Marker.GOAL)

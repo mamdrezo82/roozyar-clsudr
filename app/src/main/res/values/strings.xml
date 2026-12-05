@@ -548,4 +548,9 @@
     <string name="weekday_thu">پنجشنبه</string>
     <string name="weekday_fri">جمعه</string>
     <string name="date_separator">،</string>
+    <string name="calendar_title">نوع تقویم</string>
+    <string name="calendar_auto">خودکار (بر اساس زبان)</string>
+    <string name="calendar_jalali">شمسی (جلالی)</string>
+    <string name="calendar_gregorian">میلادی</string>
+    <string name="calendar_hijri">هجری قمری</string>
 </resources>
