@@ -1,31 +1,7 @@
-commit: c80019fb465206197ed41c71b069b68ac9a9fee8
-> Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:55 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:101 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:147 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:193 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:11:239 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:55 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:101 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:147 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:193 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/date/JalaliFormatter.kt:12:239 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/design/Form.kt:51:5 Functions which invoke @Composable functions must be marked with the @Composable annotation
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/design/Form.kt:51:14 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/design/Form.kt:52:5 Functions which invoke @Composable functions must be marked with the @Composable annotation
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/design/Form.kt:52:14 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:37 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:82 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:127 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:172 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:217 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:262 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:60:307 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:311:5 Functions which invoke @Composable functions must be marked with the @Composable annotation
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/calendar/CalendarScreen.kt:312:32 @Composable invocations can only happen from the context of a @Composable function
+commit: 867609e5e5728e3a237560966bb5a42df5738d42
+> Task :app:compileDebugUnitTestKotlin FAILED
+e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/test/java/com/roozyar/app/i18n/StringsConsistencyTest.kt:11:45 Unresolved reference 's'.
 * What went wrong:
-Execution failed for task ':app:compileDebugKotlin'.
-org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
-BUILD FAILED in 57s
+Execution failed for task ':app:compileDebugUnitTestKotlin'.
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugUnitTestKotlin'.
+BUILD FAILED in 1m 15s
