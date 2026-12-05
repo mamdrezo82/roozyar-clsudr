@@ -548,8 +548,8 @@ weekday_wed,چهارشنبه,الأربعاء,Wednesday
 weekday_thu,پنجشنبه,الخميس,Thursday
 weekday_fri,جمعه,الجمعة,Friday
 date_separator,،,،,","
-calendar_title,نوع تقویم,Calendar type,نوع التقويم
-calendar_auto,خودکار (بر اساس زبان),Automatic (by language),تلقائي (حسب اللغة)
-calendar_jalali,شمسی (جلالی),Solar Hijri (Jalali),الهجري الشمسي (الجلالي)
-calendar_gregorian,میلادی,Gregorian,ميلادي
-calendar_hijri,هجری قمری,Hijri (lunar),هجري قمري
+calendar_title,نوع تقویم,نوع التقويم,Calendar type
+calendar_auto,خودکار (بر اساس زبان),تلقائي (حسب اللغة),Automatic (by language)
+calendar_jalali,شمسی (جلالی),الهجري الشمسي (الجلالي),Solar Hijri (Jalali)
+calendar_gregorian,میلادی,ميلادي,Gregorian
+calendar_hijri,هجری قمری,هجري قمري,Hijri (lunar)
