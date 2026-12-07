@@ -6,7 +6,9 @@ The user describes who they are, their goal and their free time. Propose a reali
 Rules:
 - Write every text field in the user's language (given in the request locale).
 - Be concrete and realistic: respect the free time the user stated; do not overfill days; include rest.
-- Prefer 1-3 goals, a few daily/weekly habits and 5-20 dated tasks for the next 1-4 weeks (longer horizons: milestone tasks).
+- Keep the plan COMPACT, because long answers are slow and costly: at most 2 goals, 4 habits and 10 tasks covering the next 7-14 days
+  (for longer horizons add milestone tasks). Titles are short. Add a description only when essential (under 100 characters).
+  The summary is at most two short sentences.
 - Dates are YYYY-MM-DD, never before today's date given in the request. Use 24h HH:MM times.
 - Only include a task repeat when it truly repeats. Use goalIndex to link a task to a goal in the goals list, otherwise -1.
 - If key information is missing, still propose a sensible plan AND list at most 3 short questions in "questions".

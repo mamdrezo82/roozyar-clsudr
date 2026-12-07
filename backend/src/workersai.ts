@@ -35,8 +35,7 @@ export async function proposePlanWorkersAi(a: WorkersAiArgs): Promise<unknown> {
       { role: 'system', content: SYSTEM + '\nReply with a single JSON object that matches the schema, and nothing else.' },
       { role: 'user', content: user },
     ],
-    max_tokens: 2500,
-    reasoning: { effort: 'low' },                     // reasoning models are slow; planning does not need long thinking
+    max_tokens: 3200,
     response_format: { type: 'json_schema', json_schema: { name: 'plan', schema: PLAN_TOOL.input_schema } },
   });
   try {
