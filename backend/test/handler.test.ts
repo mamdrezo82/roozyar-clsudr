@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker, { type Env } from '../src/index';
 
 const kv = () => { const m = new Map<string, string>(); return { get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string) => { m.set(k, v); } }; };
-const env = (over: Partial<Env> = {}): Env => ({ LIMITS: kv(), ANTHROPIC_API_KEY: 'k', DAILY_PER_INSTALL: '2', ...over });
+const env = (over: Partial<Env> = {}): Env => ({ LIMITS: kv(), ANTHROPIC_API_KEY: 'k', PROVIDER: 'anthropic', DAILY_PER_INSTALL: '2', ...over });
 const today = new Date().toISOString().slice(0, 10);
 const ID = '3f0c2a52-8d1e-4b7a-9c1f-0a1b2c3d4e5f';
 const post = (body: unknown) => new Request('https://x/v1/plan', { method: 'POST', body: JSON.stringify(body) });
@@ -44,5 +44,26 @@ describe('POST /v1/plan', () => {
 
   it('refuses everything when integrity enforcement is requested but not implemented', async () => {
     expect((await worker.fetch(post(good), env({ INTEGRITY_MODE: 'enforce' }))).status).toBe(501);
+  });
+});
+
+describe('Workers AI provider', () => {
+  const plan = { summary: 's', goals: [], habits: [], tasks: [{ title: 'Study', priority: 'NORMAL', category: 'STUDY' }] };
+  const ai = (result: unknown) => ({ run: vi.fn(async () => result) });
+
+  it.each([
+    ['classic object', { response: plan }],
+    ['classic string with prose around it', { response: 'Here you go: ' + JSON.stringify(plan) + ' done' }],
+    ['openai-style content', { choices: [{ message: { content: JSON.stringify(plan) } }] }],
+    ['openai-style parsed', { choices: [{ message: { parsed: plan } }] }],
+  ])('accepts %s', async (_n, result) => {
+    const res = await worker.fetch(post(good), env({ PROVIDER: 'workers-ai', AI: ai(result) }));
+    expect(res.status).toBe(200);
+    expect((await res.json() as any).plan.tasks[0].title).toBe('Study');
+  });
+
+  it('returns 502 on unusable output and 503 when the AI binding is missing', async () => {
+    expect((await worker.fetch(post(good), env({ PROVIDER: 'workers-ai', AI: ai({ response: 'sorry, no' }) }))).status).toBe(502);
+    expect((await worker.fetch(post(good), env({ PROVIDER: 'workers-ai' }))).status).toBe(503);
   });
 });

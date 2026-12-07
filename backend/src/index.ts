@@ -1,10 +1,13 @@
 import { proposePlan } from './anthropic';
+import { proposePlanWorkersAi, type AiBinding } from './workersai';
 import { consume, type KV } from './limits';
 import { sanitizePlan } from './plan';
 
 export interface Env {
   LIMITS: KV;
-  ANTHROPIC_API_KEY: string;
+  AI?: AiBinding;
+  ANTHROPIC_API_KEY?: string;
+  PROVIDER?: string;          // "workers-ai" (default, free tier) or "anthropic"
   MODEL?: string;
   DAILY_PER_INSTALL?: string;
   DAILY_PER_IP?: string;
@@ -56,7 +59,15 @@ export default {
     if (!verdict.ok) return json(429, { error: 'rate_limited', reason: verdict.reason });
 
     try {
-      const raw = await proposePlan({ apiKey: env.ANTHROPIC_API_KEY, model: env.MODEL ?? 'claude-haiku-5-5', locale, today, timezone, message });
+      const provider = env.PROVIDER ?? 'workers-ai';
+      let raw: unknown;
+      if (provider === 'anthropic') {
+        if (!env.ANTHROPIC_API_KEY) return json(503, { error: 'not_configured' });
+        raw = await proposePlan({ apiKey: env.ANTHROPIC_API_KEY, model: env.MODEL ?? 'claude-haiku-5-5', locale, today, timezone, message });
+      } else {
+        if (!env.AI) return json(503, { error: 'not_configured' });
+        raw = await proposePlanWorkersAi({ ai: env.AI, model: env.MODEL ?? '@cf/openai/gpt-oss-120b', locale, today, timezone, message });
+      }
       const plan = sanitizePlan(raw, today);
       if (!plan.goals.length && !plan.habits.length && !plan.tasks.length) return json(502, { error: 'empty_plan' });
       return json(200, { plan });

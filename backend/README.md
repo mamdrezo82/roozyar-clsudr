@@ -15,10 +15,26 @@ cd backend
 npm install
 npx wrangler login
 npx wrangler kv namespace create LIMITS      # id چاپ‌شده را در wrangler.toml بگذار
-npx wrangler secret put ANTHROPIC_API_KEY    # کلید را اینجا بچسبان (در هیچ فایلی ذخیره نمی‌شود)
 npm test && npx wrangler deploy
 ```
-آدرس چاپ‌شده (مثلاً `https://roozyar-api.<حساب>.workers.dev`) را به برنامه می‌دهیم. برای هزینهٔ مدل، در پنل Anthropic یک **سقف خرج ماهانه** بگذار.
+**هوش مصنوعی پیش‌فرض: Workers AI** (همراه همان حساب رایگان Cloudflare؛ کلید API و کارت بانکی لازم نیست).
+آدرس چاپ‌شده (مثلاً `https://roozyar-api.<حساب>.workers.dev`) را به برنامه می‌دهیم.
+
+### سهمیهٔ رایگان
+Cloudflare روزانه ۱۰٬۰۰۰ «نورون» رایگان می‌دهد (برای کل حساب، نه هر کاربر؛ ریست ساعت ۰۰:۰۰ UTC). هر طرح تقریباً ۵۰ تا ۱۵۰ نورون مصرف می‌کند
+(بسته به مدل و طول متن؛ عدد تقریبی است)، یعنی چند ده تا حدود دویست طرح در روز برای **همهٔ کاربران با هم**.
+مقدار `DAILY_GLOBAL` را کمتر از این سهمیه بگذار تا سرویس در میانهٔ روز یک‌دفعه قطع نشود. برای رشد، پلن Workers Paid (حداقل ۵ دلار در ماه) یا مدل ارزان‌تر لازم می‌شود.
+مدل را با `MODEL` در `wrangler.toml` عوض کن (فهرست و قیمت: صفحهٔ Workers AI Pricing در مستندات Cloudflare)؛ بعضی مدل‌های جدید فقط روی پلن پولی هستند.
+
+### بعد از دیپلوی حتماً تست کن
+خروجی هر مدل کمی فرق می‌کند. این را یک بار با curl امتحان کن و نتیجه را بفرست:
+```bash
+curl -s https://<آدرس>/v1/plan -H 'content-type: application/json' -d '{"installId":"3f0c2a52-8d1e-4b7a-9c1f-0a1b2c3d4e5f","locale":"fa","today":"YYYY-MM-DD","message":"کنکوری هستم، هدفم پزشکی، روزی ۴ ساعت وقت دارم"}'
+```
+کیفیت فارسی مدل‌های کوچک‌تر ضعیف‌تر است؛ اگر طرح بد بود مدل را عوض می‌کنیم.
+
+### Anthropic (اختیاری)
+اگر روزی حساب Anthropic داشتی: `PROVIDER="anthropic"`، `MODEL="claude-haiku-5-5"` و `npx wrangler secret put ANTHROPIC_API_KEY`.
 
 ## محافظت در برابر سوءاستفاده (وضعیت فعلی)
 - محدودیت روزانه برای هر نصب (`DAILY_PER_INSTALL`)، هر IP (`DAILY_PER_IP`) و کل سرویس (`DAILY_GLOBAL`)؛ اندازهٔ ورودی محدود است.

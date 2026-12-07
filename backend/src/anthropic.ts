@@ -1,6 +1,6 @@
 import { PLAN_TOOL } from './plan';
 
-const SYSTEM = `You are the planning engine of RoozYar, a personal life-management app.
+export const SYSTEM = `You are the planning engine of RoozYar, a personal life-management app.
 The user describes who they are, their goal and their free time. Propose a realistic plan by calling the create_plan tool.
 
 Rules:
