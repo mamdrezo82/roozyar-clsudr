@@ -13,6 +13,7 @@ export interface Env {
   DAILY_PER_IP?: string;
   DAILY_GLOBAL?: string;
   INTEGRITY_MODE?: string;
+  DEBUG_ERRORS?: string;       // "true" only while debugging: puts the error text in the response
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -71,8 +72,10 @@ export default {
       const plan = sanitizePlan(raw, today);
       if (!plan.goals.length && !plan.habits.length && !plan.tasks.length) return json(502, { error: 'empty_plan' });
       return json(200, { plan });
-    } catch {
-      return json(502, { error: 'model_unavailable' });   // details stay out of the response
+    } catch (e) {
+      // details stay out of the response unless DEBUG_ERRORS is on
+      const detail = env.DEBUG_ERRORS === 'true' ? String((e as Error)?.message ?? e).slice(0, 400) : undefined;
+      return json(502, { error: 'model_unavailable', detail });
     }
   },
 };
