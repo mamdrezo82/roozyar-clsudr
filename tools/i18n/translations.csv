@@ -1,565 +1,565 @@
-key,fa,ar,en
-app_name,روزیار,RoozYar,RoozYar
-widget_label,روزیار — امروز,روزيار — اليوم,RoozYar — Today
-widget_description,وظایف امروز و پیشرفت عادت‌ها,مهام اليوم وتقدّم العادات,Today's tasks and habit progress
-task_edit_01,وظیفه جدید,مهمة جديدة,New task
-task_edit_02,ویرایش وظیفه,تعديل المهمة,Edit task
-task_edit_03,افزودن وظیفه,إضافة المهمة,Add task
-task_edit_04,ذخیره تغییرات,حفظ التغييرات,Save changes
-task_edit_05,اطلاعات وظیفه,تفاصيل المهمة,Task details
-task_edit_06,عنوان,العنوان,Title
-task_edit_07,مثلاً: ارسال گزارش هفتگی,مثال: إرسال التقرير الأسبوعي,e.g. Send the weekly report
-task_edit_08,عنوان را وارد کنید.,أدخل عنواناً.,Enter a title.
-task_edit_09,توضیحات,الوصف,Description
-task_edit_10,جزئیات یا یادداشت کوتاه,تفاصيل أو ملاحظة قصيرة,Details or a short note
-task_edit_11,اولویت و دسته,الأولوية والتصنيف,Priority and category
-task_edit_12,اولویت,الأولوية,Priority
-task_edit_13,دسته,التصنيف,Category
-task_edit_14,زمان‌بندی,الجدولة,Scheduling
-task_edit_15,مهلت,تاريخ الاستحقاق,Due date
-task_edit_16,انتخاب تاریخ,اختر تاريخاً,Pick a date
-task_edit_17,ساعت,الوقت,Time
-task_edit_18,افزودن ساعت,إضافة وقت,Add a time
-task_edit_19,تکرار,التكرار,Repeat
-task_edit_20,یادآوری,التذكير,Reminder
-task_edit_21,بدون ساعت، یادآوری نسبت به ساعت ۹ صبح همان روز است. ,بدون وقت، يُضبط التذكير نسبةً إلى الساعة 9 صباحاً من ذلك اليوم. ,"Without a time, the reminder is set relative to 9 AM that day. "
-task_edit_22,یادآوری‌ها ممکن است کمی با تأخیر برسند.,قد تصل التذكيرات متأخرة قليلاً.,Reminders may arrive slightly late.
-task_edit_23,برآورد زمان,الوقت المقدّر,Time estimate
-task_edit_24,برنامه‌ریز از این عدد برای چیدن وظیفه در زمان‌های آزاد استفاده می‌کند.,يستخدم المخطِّط هذا الرقم لوضع المهمة في وقت فراغك.,The planner uses this number to fit the task into your free time.
-task_edit_25,هدف مرتبط,الهدف المرتبط,Related goal
-focus_screen_01,تمرکز,التركيز,Focus
-focus_screen_02,در حال تمرکز,قيد التركيز,Focusing
-focus_screen_03,استراحت,استراحة,Break
-focus_screen_04,توقف جلسه,إيقاف الجلسة,Stop session
-focus_screen_05,پایان استراحت,إنهاء الاستراحة,End break
-focus_screen_06,مدت جلسه,مدة الجلسة,Session length
-focus_screen_07,وظیفه مرتبط (اختیاری),المهمة المرتبطة (اختياري),Related task (optional)
-focus_screen_08,هدف مرتبط (اختیاری),الهدف المرتبط (اختياري),Related goal (optional)
-focus_screen_09,  شروع تمرکز,  ابدأ التركيز,  Start focus
-focus_screen_10,جلسه‌های اخیر,الجلسات الأخيرة,Recent sessions
-focus_screen_11,استراحت پایان یابد؟,إنهاء الاستراحة؟,End the break?
-focus_screen_12,جلسه متوقف می‌شود. اگر دست‌کم یک دقیقه گذشته باشد، همان مقدار ثبت می‌شود.,ستتوقف الجلسة. إذا مرّت دقيقة على الأقل فسيتم تسجيل هذا الوقت.,"The session will stop. If at least one minute has passed, that time is recorded."
-focus_screen_13,پایان,إنهاء,End
-focus_screen_14,توقف,إيقاف,Stop
-focus_screen_15,حذف جلسه,حذف الجلسة,Delete session
-focus_screen_16,این جلسه از گزارش حذف می‌شود.,ستُزال هذه الجلسة من تقريرك.,This session will be removed from your report.
-focus_screen_17,حذف,حذف,Delete
-focus_screen_18,گزارش تمرکز,تقرير التركيز,Focus report
-focus_screen_19,دقیقه امروز,دقيقة اليوم,minutes today
-focus_screen_20,جلسه امروز,جلسات اليوم,sessions today
-focus_screen_21,دقیقه این هفته,دقيقة هذا الأسبوع,minutes this week
-focus_screen_22,۷ روز اخیر,آخر 7 أيام,Last 7 days
-focus_screen_23,کامل,مكتملة,Completed
-focus_screen_24,نیمه‌کاره,غير مكتملة,Unfinished
-focus_screen_25, • زودتر متوقف شد, • أُوقفت مبكراً, • stopped early
-assistant_screen_01,دستیار روزیار,مساعد روزيار,RoozYar assistant
-assistant_screen_02,موتور: قواعد ساده (بدون مدل زبانی). فقط فرمان‌های مشخص را می‌فهمد؛ هر تغییری فقط با تأیید شما انجام می‌شود. دستیار با مدل زبانی محلی بعداً اضافه می‌شود.,المحرّك: قواعد بسيطة (بدون نموذج لغوي). يفهم أوامر محددة فقط، ولا يتم أي تغيير إلا بموافقتك. سيُضاف لاحقاً مساعد بنموذج لغوي محلي.,Engine: simple rules (no language model). It only understands specific commands; every change happens only with your approval. A local language-model assistant will be added later.
-assistant_screen_03,چه کاری برایت انجام بدهم؟ مثلاً:,ماذا يمكنني أن أفعل لك؟ مثلاً:,What can I do for you? For example:
-assistant_screen_04,ارسال,إرسال,Send
-assistant_screen_05,پاسخ داده شد,تمت الإجابة,Answered
-journal_screen_01,ژورنال,اليوميات,Journal
-journal_screen_02,جست‌وجو در عنوان، متن و برچسب‌ها,ابحث في العناوين والنصوص والوسوم,"Search titles, text and tags"
-journal_screen_03,نتیجه‌ای پیدا نشد.,لا توجد نتائج.,No results found.
-journal_screen_04,روز استمرار,أيام متتالية,day streak
-journal_screen_05,یادداشت,مدخلات,entries
-journal_screen_06,کلمه این هفته,كلمة هذا الأسبوع,words this week
-journal_screen_07,حذف ستاره,إزالة النجمة,Remove star
-journal_screen_08,ستاره‌دار کردن,نجمة,Star
-journal_screen_09,پیش‌نویس,مسودة,Draft
-journal_edit_screen_01,یادداشت جدید,مدخل جديد,New entry
-journal_edit_screen_02,ویرایش یادداشت,تعديل المدخل,Edit entry
-journal_edit_screen_03,ذخیره,حفظ,Save
-journal_edit_screen_04,نوشته,الكتابة,Writing
-journal_edit_screen_05,عنوان کوتاه,عنوان قصير,Short title
-journal_edit_screen_06,متن یادداشت,نص المدخل,Entry text
-journal_edit_screen_07,امروز چه گذشت؟ چه حسی داری؟,ماذا حدث اليوم؟ كيف تشعر؟,What happened today? How do you feel?
-journal_edit_screen_08,عنوان یا متن را بنویسید.,اكتب عنواناً أو نصاً.,Write a title or text.
-journal_edit_screen_09,همه چیز فقط روی گوشی شما می‌ماند.,كل شيء يبقى على هاتفك فقط.,Everything stays only on your phone.
-journal_edit_screen_10,حال‌وهوا,المزاج,Mood
-journal_edit_screen_11,برچسب‌ها,الوسوم,Tags
-journal_edit_screen_12,کار، ایده، سلامت,عمل، فكرة، صحة,"work, idea, health"
-journal_edit_screen_13,با ویرگول از هم جدا کنید.,افصل بينها بفواصل.,Separate with commas.
-journal_edit_screen_14,حذف یادداشت,حذف المدخل,Delete entry
-journal_edit_screen_15,این یادداشت برای همیشه حذف می‌شود.,سيُحذف هذا المدخل نهائياً.,This entry will be deleted permanently.
-goal_edit_screen_01,هدف جدید,هدف جديد,New goal
-goal_edit_screen_02,ویرایش هدف,تعديل الهدف,Edit goal
-goal_edit_screen_03,افزودن هدف,إضافة الهدف,Add goal
-goal_edit_screen_04,اطلاعات هدف,تفاصيل الهدف,Goal details
-goal_edit_screen_05,عنوان هدف,عنوان الهدف,Goal title
-goal_edit_screen_06,مثلاً: دفاع از پایان‌نامه,مثال: مناقشة رسالتي,e.g. Defend my thesis
-goal_edit_screen_07,چرا این هدف مهم است؟ معیار موفقیت چیست؟,لماذا هذا الهدف مهم؟ وما معنى النجاح؟,Why does this goal matter? What counts as success?
-goal_edit_screen_08,دسته و اولویت,التصنيف والأولوية,Category and priority
-goal_edit_screen_09,مهلت نهایی,الموعد النهائي,Final deadline
-goal_edit_screen_10,مایلستون‌ها را بعد از ساخت هدف، در صفحه جزئیات اضافه می‌کنید.,يمكنك إضافة مراحل في صفحة التفاصيل بعد إنشاء الهدف.,You can add milestones on the details page after creating the goal.
-goal_edit_screen_11,حذف هدف,حذف الهدف,Delete goal
-goal_edit_screen_12,این هدف و مایلستون‌هایش حذف می‌شوند. وظایف مرتبط حذف نمی‌شوند.,سيُحذف هذا الهدف ومراحله. المهام المرتبطة لا تُحذف.,This goal and its milestones will be deleted. Related tasks are not deleted.
-goals_screen_01,اهداف و مراحل,الأهداف والمراحل,Goals and milestones
-goals_screen_02,هنوز هدفی ندارید,ليس لديك أهداف بعد,You have no goals yet
-goals_screen_03,با دکمه «هدف جدید» اولین هدف را تعریف و آن را به مرحله‌های کوچک تقسیم کنید.,"استخدم زر ""هدف جديد"" لتحديد هدفك الأول وتقسيمه إلى خطوات صغيرة.","Use the ""New goal"" button to define your first goal and break it into small steps."
-goals_screen_04,در این دسته هدفی نیست.,لا توجد أهداف في هذا التصنيف.,No goals in this category.
-goals_screen_05,پیشرفت کلی اهداف فعال,التقدم العام للأهداف النشطة,Overall progress of active goals
-goals_screen_06,٪,%,%
-goals_screen_07,بدون مایلستون,بلا مراحل,No milestones
-goal_detail_screen_01,جزئیات هدف,تفاصيل الهدف,Goal details
-goal_detail_screen_02,تکمیل‌شده,مكتمل,Completed
-goal_detail_screen_03,پیشرفت,التقدم,Progress
-goal_detail_screen_04,مایلستون‌ها,المراحل,Milestones
-goal_detail_screen_05,هنوز مرحله‌ای تعریف نشده. هدف بزرگ را به مرحله‌های کوچک تقسیم کنید.,لم تُحدَّد خطوات بعد. قسّم الهدف الكبير إلى خطوات صغيرة.,No steps defined yet. Break the big goal into small steps.
-goal_detail_screen_06,لغو انجام,تراجع,Undo
-goal_detail_screen_07,انجام شد,تم,Done
-goal_detail_screen_08,حذف مرحله,حذف الخطوة,Delete step
-goal_detail_screen_09,وظایف مرتبط,المهام المرتبطة,Related tasks
-task_item_01,بازگردانی وظیفه,استعادة المهمة,Restore task
-task_item_02,تکرارشونده,متكررة,Repeating
-task_item_03,یادآوری فعال,التذكير مفعّل,Reminder on
-task_item_04,گزینه‌ها,خيارات,Options
-tasks_screen_01,وظایف,المهام,Tasks
-tasks_screen_02,جست‌وجو در عنوان و توضیحات,ابحث في العناوين والأوصاف,Search titles and descriptions
-tasks_screen_03,نتیجه‌ای پیدا نشد. جست‌وجو یا فیلتر را تغییر دهید.,لا توجد نتائج. غيّر البحث أو التصفية.,No results found. Change the search or filter.
-tasks_screen_04,حذف وظیفه,حذف المهمة,Delete task
-tasks_screen_05,پیشرفت وظایف,تقدّم المهام,Task progress
-tasks_screen_06,باز,مفتوحة,Open
-tasks_screen_07,امروز,اليوم,Today
-tasks_screen_08,عقب‌افتاده,متأخرة,Overdue
-planner_screen_01,برنامه‌ریز هوشمند,المخطِّط الذكي,Smart planner
-planner_screen_02,بازه کاری:,ساعات العمل:,Working hours:
-planner_screen_03,بازه کاری باید دست‌کم یک ساعت باشد.,يجب ألا تقل ساعات العمل عن ساعة واحدة.,Working hours must be at least one hour.
-planner_screen_04,برنامه پیشنهادی,الخطة المقترحة,Suggested plan
-planner_screen_05,کاری برای چیدن در این روز نیست.,لا شيء للجدولة في هذا اليوم.,Nothing to schedule on this day.
-planner_screen_06,زمان آزاد کافی نبود. بازه کاری را بزرگ‌تر کنید یا برآورد زمان را کوتاه‌تر.,وقت الفراغ غير كافٍ. وسّع ساعات العمل أو قلّل الأوقات المقدّرة.,Not enough free time. Widen your working hours or shorten the time estimates.
-planner_screen_07,مرحله بعدی اهداف,خطوات الأهداف التالية,Next goal steps
-planner_screen_08,نمای هفته,عرض الأسبوع,Week view
-profile_screen_01,پروفایل و تنظیمات,الملف الشخصي والإعدادات,Profile and settings
-profile_screen_02,  ویرایش مشخصات,  تعديل الملف الشخصي,  Edit profile
-profile_screen_03,آمار شما,إحصاءاتك,Your stats
-profile_screen_04,وظیفه انجام‌شده,مهام مكتملة,tasks completed
-profile_screen_05,وظیفه باز,مهام مفتوحة,open tasks
-profile_screen_06,عادت فعال,عادات نشطة,active habits
-profile_screen_07,بهترین استریک جاری,أفضل سلسلة حالية,best current streak
-profile_screen_08,هدف فعال,أهداف نشطة,active goals
-profile_screen_09,هدف تکمیل‌شده,أهداف مكتملة,completed goals
-profile_screen_10,یادداشت ژورنال,مدخلات اليوميات,journal entries
-profile_screen_11,ظاهر,المظهر,Appearance
-profile_screen_12,تم تاریک,السمة الداكنة,Dark theme
-profile_screen_13,رابط برنامه فعلاً فقط در حالت تاریک و راست‌به‌چپ ارائه می‌شود.,حالياً واجهة التطبيق متاحة بالوضع الداكن فقط.,For now the app interface is only available in dark mode.
-profile_screen_14,داده‌ها و حریم خصوصی,البيانات والخصوصية,Data and privacy
-profile_screen_15,درباره,حول التطبيق,About
-profile_edit_screen_01,ویرایش مشخصات,تعديل الملف الشخصي,Edit profile
-profile_edit_screen_02,مشخصات فردی,المعلومات الشخصية,Personal details
-profile_edit_screen_03,نام,الاسم,Name
-profile_edit_screen_04,نامی که روزیار شما را با آن صدا بزند,الاسم الذي يناديك به روزيار,The name RoozYar should call you
-profile_edit_screen_05,در خوشامدگویی صفحه خانه استفاده می‌شود.,يُستخدم في التحية على الشاشة الرئيسية.,Used in the greeting on the home screen.
-profile_edit_screen_06,درباره من,نبذة عني,About me
-profile_edit_screen_07,یک جمله کوتاه درباره خودتان,جملة قصيرة عنك,One short sentence about yourself
-profile_edit_screen_08,این متن در صفحه پروفایل نمایش داده می‌شود.,يظهر هذا النص في صفحة ملفك الشخصي.,This text is shown on your profile page.
-profile_edit_screen_09,اطلاعات تماس,معلومات الاتصال,Contact info
-profile_edit_screen_10,ایمیل,البريد الإلكتروني,Email
-profile_edit_screen_11,نمایش ایمیل در پروفایل,إظهار البريد في الملف الشخصي,Show email on profile
-profile_edit_screen_12,شماره تماس,رقم الهاتف,Phone number
-profile_edit_screen_13,نمایش تلفن در پروفایل,إظهار الهاتف في الملف الشخصي,Show phone on profile
-profile_edit_screen_14,این اطلاعات فقط روی همین گوشی ذخیره می‌شوند و جایی ارسال نمی‌شوند.,تُحفظ هذه المعلومات على هذا الهاتف فقط ولا تُرسل إلى أي مكان.,This information is stored only on this phone and is never sent anywhere.
-hub_screen_01,عادت‌ها,العادات,Habits
-hub_screen_02,خط زمانی,الخط الزمني,Timeline
-hub_screen_03,برنامه‌ریز,المخطِّط,Planner
-hub_screen_04,گزارش‌ها,التقارير,Reports
-hub_screen_05,دستاوردها,الإنجازات,Achievements
-hub_screen_06,ویجت‌ها,الودجات,Widgets
-hub_screen_07,دستیار,المساعد,Assistant
-hub_screen_08,برنامه‌ها,التطبيقات,Apps
-hub_screen_09,باز کردن,فتح,Open
-hub_screen_10,به‌زودی,قريباً,Coming soon
-report_screen_01,دقیقه تمرکز,دقائق التركيز,focus minutes
-report_screen_02,پایبندی عادت‌ها,الالتزام بالعادات,Habit adherence
-report_screen_03,نکته‌ها,رؤى,Insights
-report_screen_04,پایبندی هر عادت,الالتزام لكل عادة,Adherence per habit
-timeline_screen_01,خط زمانی زندگی,الخط الزمني للحياة,Life timeline
-timeline_screen_02,در این دسته چیزی نیست.,لا شيء في هذا التصنيف.,Nothing in this category.
-achievements_screen_01,دستاوردها و امتیاز,الإنجازات والنقاط,Achievements and points
-achievements_screen_02,امتیاز چگونه به دست می‌آید؟,كيف تُكتسب النقاط؟,How are points earned?
-achievements_screen_03,امتیاز از روی اطلاعات ذخیره‌شده محاسبه می‌شود؛ با حذف یک مورد، امتیازش هم کم می‌شود.,تُحسب النقاط من بياناتك المحفوظة؛ وحذف عنصر يخفض نقاطه أيضاً.,Points are calculated from your saved data; deleting an item also lowers its points.
-dashboard_customize_screen_01,سفارشی‌سازی صفحه خانه,تخصيص الشاشة الرئيسية,Customize home screen
-dashboard_customize_screen_02,حالت,الوضع,Mode
-dashboard_customize_screen_03, انتخاب حالت، چیدمان فعلی را با چیدمان آماده آن حالت جایگزین می‌کند., اختيار وضع يستبدل تخطيطك الحالي بالتخطيط الجاهز لذلك الوضع., Choosing a mode replaces your current layout with that mode's preset layout.
-dashboard_customize_screen_04,کارت‌ها,البطاقات,Cards
-dashboard_customize_screen_05,بالا,أعلى,Up
-dashboard_customize_screen_06,پایین,أسفل,Down
-dashboard_screen_01,همه کارت‌ها پنهان هستند. با دکمه سفارشی‌سازی بالا آن‌ها را برگردانید.,جميع البطاقات مخفية. أعدها بزر التخصيص أعلاه.,All cards are hidden. Bring them back with the customize button above.
-dashboard_screen_02,وظایف امروز,مهام اليوم,Today's tasks
-dashboard_screen_03,برای امروز وظیفه‌ای ثبت نشده است.,لا توجد مهام مجدولة لهذا اليوم.,No tasks scheduled for today.
-dashboard_screen_04,همه وظایف امروز انجام شده‌اند.,اكتملت جميع مهام اليوم.,All of today's tasks are done.
-dashboard_screen_05,رویدادهای امروز,أحداث اليوم,Today's events
-dashboard_screen_06,برای امروز رویدادی ثبت نشده است.,لا توجد أحداث مجدولة لهذا اليوم.,No events scheduled for today.
-dashboard_screen_07,تمرکز امروز,تركيز اليوم,Today's focus
-dashboard_screen_08,اهداف فعال,الأهداف النشطة,Active goals
-dashboard_screen_09,هدف فعالی ندارید.,ليس لديك أهداف نشطة.,You have no active goals.
-dashboard_screen_10,دسترسی سریع,وصول سريع,Quick access
-dashboard_screen_11,پیشرفت امروز,تقدّم اليوم,Today's progress
-dashboard_screen_12,وظیفه‌ای با مهلت امروز ندارید.,ليس لديك مهام مستحقة اليوم.,You have no tasks due today.
-dashboard_screen_13,عادت‌های امروز,عادات اليوم,Today's habits
-dashboard_screen_14,امروز عادتی برنامه‌ریزی نشده است.,لا توجد عادات مخططة لهذا اليوم.,No habits planned for today.
-calendar_screen_01,ش,س,Sa
-calendar_screen_02,ی,ح,Su
-calendar_screen_03,د,ن,Mo
-calendar_screen_04,س,ث,Tu
-calendar_screen_05,چ,ر,We
-calendar_screen_06,پ,خ,Th
-calendar_screen_07,ج,ج,Fr
-calendar_screen_08,تقویم شمسی,التقويم الجلالي,Jalali calendar
-calendar_screen_09,برای این روز برنامه‌ای ثبت نشده است.,لا شيء مجدول في هذا اليوم.,Nothing is scheduled for this day.
-calendar_screen_10,مهلت هدف,الموعد النهائي للهدف,Goal deadline
-calendar_screen_11,انجام شده,تم,Done
-calendar_screen_12,انجام نشده,لم يتم,Not done
-calendar_screen_13,تمام روز,طوال اليوم,All day
-event_edit_screen_01,رویداد جدید,حدث جديد,New event
-event_edit_screen_02,ویرایش رویداد,تعديل الحدث,Edit event
-event_edit_screen_03,افزودن رویداد,إضافة الحدث,Add event
-event_edit_screen_04,اطلاعات رویداد,تفاصيل الحدث,Event details
-event_edit_screen_05,مثلاً: جلسه با سرپرست,مثال: اجتماع مع المشرف,e.g. Meeting with supervisor
-event_edit_screen_06,مکان,المكان,Location
-event_edit_screen_07,دفتر، آنلاین، ...,المكتب، عبر الإنترنت، ...,"Office, online, ..."
-event_edit_screen_08,زمان,الوقت,Time
-event_edit_screen_09,تاریخ,التاريخ,Date
-event_edit_screen_10,ساعت شروع,وقت البدء,Start time
-event_edit_screen_11,افزودن ساعت (بدون ساعت یعنی تمام روز),إضافة وقت (بدون وقت يعني طوال اليوم),Add a time (no time means all day)
-event_edit_screen_12,ساعت پایان,وقت الانتهاء,End time
-event_edit_screen_13,افزودن ساعت پایان,إضافة وقت انتهاء,Add an end time
-event_edit_screen_14,ساعت پایان باید بعد از شروع باشد.,يجب أن يكون وقت الانتهاء بعد البدء.,The end time must be after the start.
-event_edit_screen_15,حذف رویداد,حذف الحدث,Delete event
-event_edit_screen_16,این رویداد برای همیشه حذف می‌شود.,سيُحذف هذا الحدث نهائياً.,This event will be deleted permanently.
-habit_edit_screen_01,عادت جدید,عادة جديدة,New habit
-habit_edit_screen_02,ویرایش عادت,تعديل العادة,Edit habit
-habit_edit_screen_03,افزودن عادت,إضافة العادة,Add habit
-habit_edit_screen_04,اطلاعات عادت,تفاصيل العادة,Habit details
-habit_edit_screen_05,نام عادت,اسم العادة,Habit name
-habit_edit_screen_06,مثلاً: نوشیدن آب,مثال: شرب الماء,e.g. Drink water
-habit_edit_screen_07,نام عادت را وارد کنید.,أدخل اسم العادة.,Enter a habit name.
-habit_edit_screen_08,آیکون,الأيقونة,Icon
-habit_edit_screen_09,تکرار و هدف,التكرار والهدف,Repeat and target
-habit_edit_screen_10,روزهای تکرار,أيام التكرار,Repeat days
-habit_edit_screen_11,حداقل یک روز را انتخاب کنید.,اختر يوماً واحداً على الأقل.,Select at least one day.
-habit_edit_screen_12,هدف روزانه,الهدف اليومي,Daily target
-habit_edit_screen_13,بار,مرات,times
-habit_edit_screen_14,بار در روز,مرات في اليوم,times per day
-habit_edit_screen_15,واحد,الوحدة,Unit
-habit_edit_screen_16,مثلاً: لیوان,مثال: أكواب,e.g. glasses
-habit_edit_screen_17,یادآوری روزانه,تذكير يومي,Daily reminder
-habit_edit_screen_18,افزودن یادآوری,إضافة تذكير,Add reminder
-habit_edit_screen_19,فقط در روزهای تکرار و تا وقتی هدف روز کامل نشده یادآوری می‌شود.,يصلك التذكير في أيام التكرار فقط وحتى بلوغ هدف اليوم.,You are reminded only on repeat days and until the day's target is reached.
-habit_edit_screen_20,حذف عادت,حذف العادة,Delete habit
-habit_edit_screen_21,این عادت و تمام سابقه انجام آن برای همیشه حذف می‌شود.,ستُحذف هذه العادة وكل سجلّها نهائياً.,This habit and its entire history will be deleted permanently.
-habits_screen_01,بدون استریک,بلا سلسلة,No streak
-habits_screen_02,کم کردن,إنقاص,Decrease
-jalali_formatter_01,فروردین,فروردين,Farvardin
-jalali_formatter_02,اردیبهشت,أرديبهشت,Ordibehesht
-jalali_formatter_03,خرداد,خرداد,Khordad
-jalali_formatter_04,تیر,تير,Tir
-jalali_formatter_05,مرداد,مرداد,Mordad
-jalali_formatter_06,شهریور,شهريور,Shahrivar
-jalali_formatter_07,مهر,مهر,Mehr
-jalali_formatter_08,آبان,آبان,Aban
-jalali_formatter_09,آذر,آذر,Azar
-jalali_formatter_10,دی,دي,Dey
-jalali_formatter_11,بهمن,بهمن,Bahman
-jalali_formatter_12,اسفند,إسفند,Esfand
-form_01,ضروری,مطلوب,Required
-form_02,اختیاری,اختياري,Optional
-components_01,بازگشت,رجوع,Back
-language_title,زبان,اللغة,Language
-enum_label_01,همه,الكل,All
-enum_label_02,ستاره‌دار,المميّزة بنجمة,Starred
-enum_label_03,انجام‌شده,تم,Done
-enum_label_04,فردا,غداً,Tomorrow
-enum_label_05,بعداً,لاحقاً,Later
-enum_label_06,بدون مهلت,بدون موعد,No due date
-enum_label_07,رویدادها,الأحداث,Events
-enum_label_08,اهداف,الأهداف,Goals
-enum_label_09,تحصیلی,دراسي,Academic
-enum_label_10,شغلی,مهني,Career
-enum_label_11,سلامت,صحة,Health
-enum_label_12,فردی,شخصي,Personal
-enum_label_13,عالی,ممتاز,Great
-enum_label_14,خوب,جيد,Good
-enum_label_15,معمولی,عادي,Okay
-enum_label_16,خسته,متعب,Tired
-enum_label_17,ناراحت,حزين,Sad
-enum_label_18,پرانرژی,نشيط,Energetic
-enum_label_19,کاری,عمل,Work
-enum_label_20,شخصی,شخصي,Personal
-enum_label_21,مطالعه,دراسة,Study
-enum_label_22,وظیفه,مهمة,Task
-enum_label_23,هدف,هدف,Goal
-enum_label_24,دستاورد,إنجاز,Achievement
-enum_label_25,رویداد,حدث,Event
-enum_label_26,تکرار نشود,لا يتكرر,Does not repeat
-enum_label_27,هر روز,كل يوم,Every day
-enum_label_28,هر هفته,كل أسبوع,Every week
-enum_label_29,هر ماه,كل شهر,Every month
-enum_label_30,بدون دسته,بدون تصنيف,No category
-enum_label_31,درسی,مدرسي,School
-enum_label_32,سطح و امتیاز,المستوى والنقاط,Level and points
-enum_label_33,عمومی,عام,General
-enum_label_34,کنکور,امتحان القبول الجامعي,University entrance exam
-enum_label_35,کارآموزی,تدريب,Internship
-enum_label_36,هفته,أسبوع,Week
-enum_label_37,ماه,شهر,Month
-msg_001,انصراف,إلغاء,Cancel
-msg_002,ماه قبل,الشهر السابق,Previous month
-msg_003,ماه بعد,الشهر التالي,Next month
-msg_004,تأیید,تأكيد,Confirm
-msg_005,خانه,الرئيسية,Home
-msg_006,تقویم,التقويم,Calendar
-msg_007,پروفایل,الملف الشخصي,Profile
-msg_008,یادآوری‌ها,التذكيرات,Reminders
-msg_009,یادآوری وظایف و عادت‌ها,تذكيرات المهام والعادات,Task and habit reminders
-msg_010,یادآوری وظیفه,تذكير بمهمة,Task reminder
-msg_011,یادآوری عادت,تذكير بعادة,Habit reminder
-msg_012,استراحت تمام شد,انتهت الاستراحة,Break is over
-msg_013,جلسه تمرکز تمام شد,انتهت جلسة التركيز,Focus session finished
-msg_014,وقت شروع دوباره است.,حان وقت البدء من جديد.,Time to start again.
-msg_015,آفرین! برنامه را باز کنید تا جلسه ثبت شود.,أحسنت! افتح التطبيق لتسجيل الجلسة.,Well done! Open the app to record the session.
-msg_016,این فایل پشتیبان روزیار نیست.,هذا ليس ملف نسخة احتياطية لروزيار.,This is not a RoozYar backup file.
-msg_017,نسخه فایل پشتیبان نامعتبر است.,إصدار ملف النسخة الاحتياطية غير صالح.,The backup file version is invalid.
-msg_018,این پشتیبان با نسخه جدیدتری از برنامه ساخته شده است؛ ابتدا برنامه را به‌روزرسانی کنید.,أُنشئت هذه النسخة بإصدار أحدث من التطبيق؛ حدّث التطبيق أولاً.,This backup was made by a newer version of the app; please update the app first.
-msg_019,فایل پشتیبان معتبر یا کامل نیست.,ملف النسخة الاحتياطية غير صالح أو غير مكتمل.,The backup file is invalid or incomplete.
-msg_020,فایل پشتیبان ناسازگار است (سابقه عادت بدون عادت).,ملف النسخة الاحتياطية غير متسق (سجل عادة بدون عادة).,The backup file is inconsistent (habit history without a habit).
-msg_021,فایل پشتیبان ناسازگار است (تاریخچه وظیفه بدون وظیفه).,ملف النسخة الاحتياطية غير متسق (سجل مهمة بدون مهمة).,The backup file is inconsistent (task history without a task).
-msg_022,فایل پشتیبان ناسازگار است (مایلستون بدون هدف).,ملف النسخة الاحتياطية غير متسق (مرحلة بدون هدف).,The backup file is inconsistent (milestone without a goal).
-msg_023,در این بازه فعالیتی ثبت نشده است.,لم يُسجَّل أي نشاط في هذه الفترة.,No activity was recorded in this period.
-msg_024,%1$s وظیفه بیشتر از دوره قبل انجام دادید.,أنجزت %1$s مهمة أكثر من الفترة السابقة.,You completed %1$s more tasks than the previous period.
-msg_025,%1$s وظیفه کمتر از دوره قبل انجام دادید.,أنجزت %1$s مهمة أقل من الفترة السابقة.,You completed %1$s fewer tasks than the previous period.
-msg_026,%1$s دقیقه بیشتر از دوره قبل تمرکز کردید.,ركّزت %1$s دقيقة أكثر من الفترة السابقة.,You focused %1$s more minutes than the previous period.
-msg_027,%1$s دقیقه کمتر از دوره قبل تمرکز کردید.,ركّزت %1$s دقيقة أقل من الفترة السابقة.,You focused %1$s fewer minutes than the previous period.
-msg_028,بهترین پایبندی: «%1$s» با ٪%2$s.,"أفضل التزام: ""%1$s"" بنسبة %2$s%%.","Best adherence: ""%1$s"" at %2$s%%."
-msg_029,«%1$s» نیاز به توجه بیشتری دارد (٪%2$s).,"""%1$s"" يحتاج إلى مزيد من الاهتمام (%2$s%%).","""%1$s"" needs more attention (%2$s%%)."
-msg_030,وظیفه انجام شد,أُنجزت المهمة,Task completed
-msg_031,هدف تعریف شد,أُنشئ الهدف,Goal created
-msg_032,هدف تکمیل شد,اكتمل الهدف,Goal completed
-msg_033,جلسه تمرکز,جلسة تركيز,Focus session
-msg_034,%1$s دقیقه,%1$s دقيقة,%1$s minutes
-msg_035,دستاورد جدید,إنجاز جديد,New achievement
-msg_036,در لحظه مهلت,عند الموعد,At the due time
-msg_037,۱۰ دقیقه قبل,قبل 10 دقائق,10 minutes before
-msg_038,۳۰ دقیقه قبل,قبل 30 دقيقة,30 minutes before
-msg_039,۱ ساعت قبل,قبل ساعة,1 hour before
-msg_040,۱ روز قبل,قبل يوم,1 day before
-msg_041,%1$s دقیقه قبل,قبل %1$s دقيقة,%1$s minutes before
-msg_042,وظیفه انجام‌شده %1$s (فوری %2$s) • ,المهام المنجزة %1$s (عاجلة %2$s) • ,Tasks done %1$s (urgent %2$s) • 
-msg_043,روز تکمیل عادت %1$s • یادداشت %2$s • ,أيام العادات المكتملة %1$s • مدخلات اليوميات %2$s • ,Habit days completed %1$s • journal entries %2$s • 
-msg_044,هر %1$s دقیقه تمرکز %2$s • ,كل %1$s دقيقة تركيز %2$s • ,Every %1$s focus minutes %2$s • 
-msg_045,مایلستون %1$s • هدف تکمیل‌شده %2$s. ,المراحل %1$s • الأهداف المكتملة %2$s. ,Milestones %1$s • goals completed %2$s. 
-msg_046,دستاوردها (%1$s از %2$s),الإنجازات (%1$s من %2$s),Achievements (%1$s of %2$s)
-msg_047,کسب‌شده در %1$s %2$s %3$s,تم الحصول عليه في %1$s %2$s %3$s,Earned on %1$s %2$s %3$s
-msg_048,%1$s از %2$s,%1$s من %2$s,%1$s of %2$s
-msg_049,سطح %1$s,المستوى %1$s,Level %1$s
-msg_050,%1$s امتیاز,%1$s نقطة,%1$s points
-msg_051,%1$s امتیاز تا سطح %2$s,%1$s نقطة للوصول إلى المستوى %2$s,%1$s points to level %2$s
-msg_052,خواندن دستاوردها ممکن نشد.,تعذّر تحميل الإنجازات.,Could not load achievements.
-msg_053,فرمان را بنویسید…,اكتب أمراً…,Type a command…
-msg_054,لغو,إلغاء,Cancel
-msg_055,مشکلی پیش آمد و درخواست انجام نشد.,حدث خطأ ولم يتم تنفيذ الطلب.,Something went wrong and the request was not carried out.
-msg_056,اجرای عملیات ناموفق بود. چیزی تغییر نکرده است یا باید دستی بررسی شود.,فشلت العملية. لم يتغير شيء، أو يلزم فحص يدوي.,"The operation failed. Nothing was changed, or it needs a manual check."
-msg_057,لغو شد؛ تغییری اعمال نشد.,أُلغي؛ لم يتم أي تغيير.,Cancelled; nothing was changed.
-msg_058,می‌خواهم این کار را انجام بدهم:,أريد القيام بما يلي:,I want to do this:
-msg_059,ثبت وظیفه «%1$s»,"إنشاء المهمة ""%1$s""","Create task ""%1$s"""
-msg_060, با مهلت %1$s, بموعد %1$s, due %1$s
-msg_061, بدون مهلت, بدون موعد, with no due date
-msg_062,ثبت یادداشت: «%1$s»,"حفظ ملاحظة اليوميات: ""%1$s""","Save journal note: ""%1$s"""
-msg_063,وظیفه باز با عنوان شبیه «%1$s» پیدا نشد.,"لم يتم العثور على مهمة مفتوحة بعنوان قريب من ""%1$s"".","No open task with a title similar to ""%1$s"" was found."
-msg_064,انتقال «%1$s» به %2$s,"نقل ""%1$s"" إلى %2$s","Move ""%1$s"" to %2$s"
-msg_065,علامت‌زدن «%1$s» به‌عنوان انجام‌شده,"وضع علامة ""منجزة"" على ""%1$s""","Mark ""%1$s"" as done"
-msg_066,امروز وظیفه‌ای ثبت نشده است.,لا توجد مهام مجدولة اليوم.,No tasks are scheduled for today.
-msg_067,وظیفه عقب‌افتاده‌ای ندارید.,ليس لديك مهام متأخرة.,You have no overdue tasks.
-msg_068, — %1$s روز مانده, — بقي %1$s يوم, — %1$s days left
-msg_069, — %1$s روز گذشته از مهلت, — تأخرت %1$s يوم, — %1$s days past due
-msg_070,• %1$s: ٪%2$s%3$s,• %1$s: %2$s%%%3$s,• %1$s: %2$s%%%3$s
-msg_071,• پایبندی عادت‌ها: %1$s,• الالتزام بالعادات: %1$s,• Habit adherence: %1$s
-msg_072,وظیفه «%1$s» ثبت شد.,"أُنشئت المهمة ""%1$s"".","Task ""%1$s"" created."
-msg_073,ثبت وظیفه تأیید نشد؛ لطفاً لیست وظایف را بررسی کنید.,لم تُؤكَّد المهمة؛ يرجى مراجعة قائمة المهام.,The task was not confirmed; please check your task list.
-msg_074,یادداشت ثبت شد.,تم حفظ الملاحظة.,Note saved.
-msg_075,ثبت یادداشت تأیید نشد.,لم تُؤكَّد الملاحظة.,The note was not confirmed.
-msg_076,«%1$s» به %2$s منتقل شد.,"نُقلت ""%1$s"" إلى %2$s.","""%1$s"" was moved to %2$s."
-msg_077,انتقال تأیید نشد.,لم يُؤكَّد النقل.,The move was not confirmed.
-msg_078,«%1$s» انجام‌شده ثبت شد.,"سُجّلت ""%1$s"" كمنجزة.","""%1$s"" was marked as done."
-msg_079,تغییر وضعیت تأیید نشد.,لم يُؤكَّد تغيير الحالة.,The status change was not confirmed.
-msg_080, (با تأیید شما), (بموافقتك), (with your approval)
-msg_081,امروز چه کارهایی دارم؟,ما المهام التي لدي اليوم؟,What do I have to do today?
-msg_082,کارهای عقب‌افتاده‌ام را نشان بده,اعرض مهامي المتأخرة,Show my overdue tasks
-msg_083,یک وظیفه جدید ثبت کن: خرید نان برای فردا,أنشئ مهمة جديدة: شراء الخبز لغد,Create a new task: buy bread for tomorrow
-msg_084,ارسال گزارش را برای فردا منتقل کن,انقل إرسال التقرير إلى الغد,Move sending the report to tomorrow
-msg_085,وضعیت اهدافم را بررسی کن,تحقق من حالة أهدافي,Check the status of my goals
-msg_086,گزارش هفته را آماده کن,جهّز تقريري الأسبوعي,Prepare my weekly report
-msg_087,پشتیبان‌گیری,النسخ الاحتياطي,Backup
-msg_088,همه اطلاعات فقط روی همین گوشی است. برای جلوگیری از از دست رفتن داده‌ها (مثلاً با حذف برنامه) یک فایل پشتیبان بگیرید. فایل رمزنگاری نمی‌شود.,جميع البيانات على هذا الهاتف فقط. لتجنب فقدانها (مثلاً عند حذف التطبيق) أنشئ ملف نسخة احتياطية. الملف غير مشفّر.,"All data is only on this phone. To avoid losing it (for example if the app is uninstalled), make a backup file. The file is not encrypted."
-msg_089,تهیه پشتیبان,إنشاء نسخة احتياطية,Create backup
-msg_090,بازیابی از فایل,الاستعادة من ملف,Restore from file
-msg_091,بازیابی اطلاعات,استعادة البيانات,Restore data
-msg_092,%1$s وظیفه، %2$s عادت، %3$s هدف، ,%1$s مهمة، %2$s عادة، %3$s هدف، ,"%1$s tasks, %2$s habits, %3$s goals, "
-msg_093,جایگزین کن,استبدال,Replace
-msg_094,نسخه پشتیبان ذخیره شد. این فایل رمزنگاری نشده است؛ آن را جای امن نگه دارید.,تم حفظ النسخة الاحتياطية. هذا الملف غير مشفّر؛ احتفظ به في مكان آمن.,Backup saved. This file is not encrypted; keep it somewhere safe.
-msg_095,ذخیره نسخه پشتیبان انجام نشد.,فشل حفظ النسخة الاحتياطية.,Saving the backup failed.
-msg_096,فایل بیش از حد بزرگ است.,الملف كبير جداً.,The file is too large.
-msg_097,خواندن فایل ممکن نشد.,تعذّرت قراءة الملف.,Could not read the file.
-msg_098,اطلاعات با موفقیت بازیابی شد.,تمت استعادة البيانات بنجاح.,Data restored successfully.
-msg_099,بازیابی انجام نشد. اطلاعات فعلی دست‌نخورده مانده است.,فشلت الاستعادة. بياناتك الحالية لم تتغير.,Restore failed. Your current data is untouched.
-msg_100,برنامه‌های %1$s %2$s %3$s,التطبيقات %1$s %2$s %3$s,Apps %1$s %2$s %3$s
-msg_101,%1$s مورد,%1$s عنصر,%1$s items
-msg_102,%1$s تا %2$s,من %1$s إلى %2$s,%1$s to %2$s
-msg_103,خواندن تقویم ممکن نشد.,تعذّر تحميل التقويم.,Could not load the calendar.
-msg_104,این رویداد پیدا نشد.,لم يتم العثور على هذا الحدث.,This event was not found.
-msg_105,خواندن رویداد ممکن نشد.,تعذّر تحميل الحدث.,Could not load the event.
-msg_106,ذخیره‌سازی انجام نشد.,فشل الحفظ.,Saving failed.
-msg_107,حذف انجام نشد.,فشل الحذف.,Deleting failed.
-msg_108,پیشرفت، رویدادها، وظایف، عادت‌ها و اهداف.,التقدم والأحداث والمهام والعادات والأهداف.,"Progress, events, tasks, habits and goals."
-msg_109,تمرکز و وظایف درسی در بالا، سپس اهداف، عادت‌ها و سطح.,التركيز والمهام الدراسية في الأعلى، ثم الأهداف والعادات والمستوى.,"Focus and study tasks at the top, then goals, habits and level."
-msg_110,رویدادها و وظایف کاری در بالا، سپس پیشرفت، اهداف و تمرکز.,الأحداث ومهام العمل في الأعلى، ثم التقدم والأهداف والتركيز.,"Events and work tasks at the top, then progress, goals and focus."
-msg_111,بازنشانی به چیدمان آماده «%1$s»,"إعادة الضبط إلى التخطيط الجاهز ""%1$s""","Reset to the ""%1$s"" preset layout"
-msg_112,سلام,مرحباً,Hello
-msg_113,سلام %1$s,مرحباً %1$s,Hello %1$s
-msg_114,همه وظایف,كل المهام,All tasks
-msg_115,شروع تمرکز,ابدأ التركيز,Start focus
-msg_116,همه اهداف,كل الأهداف,All goals
-msg_117,%1$s از %2$s وظیفه انجام شده است,أُنجزت %1$s من %2$s مهمة,%1$s of %2$s tasks done
-msg_118,%1$s وظیفه عقب‌افتاده,%1$s مهام متأخرة,%1$s overdue tasks
-msg_119,خواندن اطلاعات ممکن نشد.,تعذّر تحميل البيانات.,Could not load data.
-msg_120,بدون وظیفه,بدون مهمة,No task
-msg_121,بدون هدف,بدون هدف,No goal
-msg_122,استراحت %1$s دقیقه,استراحة %1$s دقيقة,%1$s-minute break
-msg_123,خواندن اطلاعات تمرکز ممکن نشد.,تعذّر تحميل بيانات التركيز.,Could not load focus data.
-msg_124,مهلت: %1$s,الموعد: %1$s,Due: %1$s
-msg_125,مرحله جدید,خطوة جديدة,New step
-msg_126,افزودن مرحله,إضافة خطوة,Add step
-msg_127,بازگشایی هدف,إعادة فتح الهدف,Reopen goal
-msg_128,تکمیل هدف,إكمال الهدف,Complete goal
-msg_129,خواندن هدف ممکن نشد.,تعذّر تحميل الهدف.,Could not load the goal.
-msg_130,این هدف پیدا نشد.,لم يتم العثور على هذا الهدف.,This goal was not found.
-msg_131,%1$s روز مانده,بقي %1$s يوم,%1$s days left
-msg_132,مهلت امروز است,الموعد اليوم,Due today
-msg_133,%1$s روز گذشته,تأخر %1$s يوم,%1$s days overdue
-msg_134,تکمیل‌شده (%1$s),مكتمل (%1$s),Completed (%1$s)
-msg_135,%1$s هدف فعال • %2$s تکمیل‌شده,%1$s أهداف نشطة • %2$s مكتملة,%1$s active goals • %2$s completed
-msg_136,%1$s از %2$s مایلستون,%1$s من %2$s مراحل,%1$s of %2$s milestones
-msg_137,خواندن اهداف ممکن نشد.,تعذّر تحميل الأهداف.,Could not load goals.
-msg_138,این عادت پیدا نشد.,لم يتم العثور على هذه العادة.,This habit was not found.
-msg_139,خواندن عادت ممکن نشد.,تعذّر تحميل العادة.,Could not load the habit.
-msg_140,هنوز عادتی ندارید,ليس لديك عادات بعد,You have no habits yet
-msg_141,با دکمه «عادت جدید» اولین عادت را بسازید.,"استخدم زر ""عادة جديدة"" لإنشاء عادتك الأولى.","Use the ""New habit"" button to create your first habit."
-msg_142,%1$s از %2$s عادت انجام شده,أُنجزت %1$s من %2$s عادة,%1$s of %2$s habits done
-msg_143,%1$s روز پیاپی,%1$s أيام متتالية,%1$s days in a row
-msg_144,امروز نیست,ليست اليوم,Not today
-msg_145,افزودن,إضافة,Add
-msg_146,پایبندی ۳۰ روز اخیر: ٪%1$s,الالتزام خلال آخر 30 يوماً: %1$s%%,Adherence over the last 30 days: %1$s%%
-msg_147,خواندن عادت‌ها ممکن نشد.,تعذّر تحميل العادات.,Could not load habits.
-msg_148,%1$s واژه • %2$s دقیقه مطالعه,%1$s كلمة • %2$s دقيقة قراءة,%1$s words • %2$s min read
-msg_149,بدون حال‌وهوا,بدون مزاج,No mood
-msg_150,این یادداشت پیدا نشد.,لم يتم العثور على هذا المدخل.,This entry was not found.
-msg_151,، ,، ,", "
-msg_152,خواندن یادداشت ممکن نشد.,تعذّر تحميل المدخل.,Could not load the entry.
-msg_153,هنوز یادداشتی ندارید,ليس لديك مدخلات بعد,You have no entries yet
-msg_154,با دکمه «یادداشت جدید» اولین یادداشت را بنویسید. همه چیز فقط روی گوشی شما می‌ماند.,"استخدم زر ""مدخل جديد"" لكتابة أول مدخل. كل شيء يبقى على هاتفك فقط.","Use the ""New entry"" button to write your first entry. Everything stays only on your phone."
-msg_155,بدون عنوان,بدون عنوان,Untitled
-msg_156,%1$s کلمه • %2$s دقیقه مطالعه,%1$s كلمة • %2$s دقيقة قراءة,%1$s words • %2$s min read
-msg_157,خواندن یادداشت‌ها ممکن نشد.,تعذّر تحميل المدخلات.,Could not load entries.
-msg_158,%1$s ساعت,%1$s ساعة,%1$s hours
-msg_159,%1$s ساعت و %2$s دقیقه,%1$s ساعة و%2$s دقيقة,%1$s hours and %2$s minutes
-msg_160,از %1$s,من %1$s,From %1$s
-msg_161,تا %1$s,حتى %1$s,Until %1$s
-msg_162,زمان آزاد باقی‌مانده: %1$s,الوقت الحر المتبقي: %1$s,Free time left: %1$s
-msg_163,جا نشد (%1$s),لم يتسع (%1$s),Did not fit (%1$s)
-msg_164,عقب‌افتاده‌ها (%1$s),متأخرة (%1$s),Overdue (%1$s)
-msg_165,انتقال به امروز,نقل إلى اليوم,Move to today
-msg_166,انتقال به فردا,نقل إلى الغد,Move to tomorrow
-msg_167,افزودن به وظایف,إضافة إلى المهام,Add to tasks
-msg_168,وظیفه با ساعت ثابت,مهمة بوقت ثابت,Fixed-time task
-msg_169,پیشنهاد,اقتراح,Suggestion
-msg_170,%1$s وظیفه (%2$s) • %3$s رویداد,%1$s مهام (%2$s) • %3$s أحداث,%1$s tasks (%2$s) • %3$s events
-msg_171,ساخت برنامه ممکن نشد.,تعذّر إنشاء الخطة.,Could not build the plan.
-msg_172,؟,؟,?
-msg_173,کاربر روزیار,مستخدم روزيار,RoozYar user
-msg_174,نسخه %1$s,الإصدار %1$s,Version %1$s
-msg_175,خواندن اطلاعات پروفایل ممکن نشد.,تعذّر تحميل بيانات الملف الشخصي.,Could not load profile data.
-msg_176,مقایسه با %1$s,مقارنة مع %1$s,Compared with %1$s
-msg_177,دیروز,أمس,Yesterday
-msg_178,هفته قبل,الأسبوع الماضي,Last week
-msg_179,۳۰ روز قبل,قبل 30 يوماً,30 days ago
-msg_180,بدون تغییر,بلا تغيير,No change
-msg_181,ساخت گزارش ممکن نشد.,تعذّر إنشاء التقرير.,Could not build the report.
-msg_182,بدون یادآوری,بدون تذكير,No reminder
-msg_183,نامشخص,غير معروف,Unknown
-msg_184,این وظیفه پیدا نشد.,لم يتم العثور على هذه المهمة.,This task was not found.
-msg_185,خواندن وظیفه ممکن نشد.,تعذّر تحميل المهمة.,Could not load the task.
-msg_186,ویرایش,تعديل,Edit
-msg_187,فوری,عاجل,Urgent
-msg_188,مهم,مهم,Important
-msg_189,عادی,عادي,Normal
-msg_190,%1$s، %2$s,%1$s، %2$s,"%1$s, %2$s"
-msg_191,هنوز وظیفه‌ای ندارید,ليس لديك مهام بعد,You have no tasks yet
-msg_192,با دکمه «وظیفه جدید» اولین وظیفه را ثبت کنید.,"استخدم زر ""مهمة جديدة"" لإضافة مهمتك الأولى.","Use the ""New task"" button to add your first task."
-msg_193,همه دسته‌ها,كل التصنيفات,All categories
-msg_194,«%1$s» برای همیشه حذف می‌شود.,"سيتم حذف ""%1$s"" نهائياً.","""%1$s"" will be deleted permanently."
-msg_195,%1$s از %2$s وظیفه انجام شده,أُنجزت %1$s من %2$s مهمة,%1$s of %2$s tasks done
-msg_196,خواندن وظایف ممکن نشد.,تعذّر تحميل المهام.,Could not load tasks.
-msg_197,هنوز چیزی ثبت نشده,لم يُسجَّل شيء بعد,Nothing recorded yet
-msg_198,وظایف انجام‌شده، یادداشت‌ها، جلسه‌های تمرکز، اهداف و دستاوردهای شما اینجا به ترتیب زمان نمایش داده می‌شوند.,تظهر هنا مهامك المنجزة وملاحظاتك وجلسات التركيز والأهداف والإنجازات بترتيب زمني.,"Your completed tasks, notes, focus sessions, goals and achievements appear here in time order."
-msg_199,%1$s، %2$s %3$s %4$s,%1$s، %2$s %3$s %4$s,"%1$s, %2$s %3$s %4$s"
-msg_200,خواندن خط زمانی ممکن نشد.,تعذّر تحميل الخط الزمني.,Could not load the timeline.
-msg_201,خواندن اطلاعات ممکن نشد,تعذّر تحميل البيانات,Could not load data
-msg_202,روزیار • %1$s,روزيار • %1$s,RoozYar • %1$s
-msg_203,و %1$s مورد دیگر,و%1$s أخرى,and %1$s more
-msg_204,امروز وظیفه‌ای ندارید,ليس لديك مهام اليوم,You have no tasks today
-msg_205,وظایف امروز: %1$s از %2$s,مهام اليوم: %1$s من %2$s,Today's tasks: %1$s of %2$s
-msg_206,عادت‌ها: %1$s از %2$s,العادات: %1$s من %2$s,Habits: %1$s of %2$s
-ach_first_task_title,اولین قدم,الخطوة الأولى,First step
-ach_first_task_desc,اولین وظیفه را انجام دهید,أنجز مهمتك الأولى,Complete your first task
-ach_tasks_10_title,ده وظیفه,عشر مهام,Ten tasks
-ach_tasks_10_desc,۱۰ وظیفه انجام دهید,أنجز 10 مهام,Complete 10 tasks
-ach_tasks_50_title,پنجاه وظیفه,خمسون مهمة,Fifty tasks
-ach_tasks_50_desc,۵۰ وظیفه انجام دهید,أنجز 50 مهمة,Complete 50 tasks
-ach_tasks_100_title,صد وظیفه,مئة مهمة,One hundred tasks
-ach_tasks_100_desc,۱۰۰ وظیفه انجام دهید,أنجز 100 مهمة,Complete 100 tasks
-ach_habit_streak_7_title,یک هفته پیوسته,أسبوع متواصل,A week in a row
-ach_habit_streak_7_desc,یک عادت را ۷ روز پیاپی انجام دهید,أنجز عادة 7 أيام متتالية,Complete a habit 7 days in a row
-ach_habit_streak_30_title,یک ماه پیوسته,شهر متواصل,A month in a row
-ach_habit_streak_30_desc,یک عادت را ۳۰ روز پیاپی انجام دهید,أنجز عادة 30 يوماً متتالية,Complete a habit 30 days in a row
-ach_habit_days_30_title,سی روز عادت,ثلاثون يوم عادة,Thirty habit days
-ach_habit_days_30_desc,در مجموع ۳۰ بار هدف روزانه یک عادت را کامل کنید,حقّق الهدف اليومي لعادة 30 مرة في المجموع,Reach a habit's daily target 30 times in total
-ach_journal_1_title,اولین یادداشت,أول مدخل,First entry
-ach_journal_1_desc,اولین یادداشت ژورنال را بنویسید,اكتب أول مدخل في اليوميات,Write your first journal entry
-ach_journal_10_title,ده یادداشت,عشرة مدخلات,Ten entries
-ach_journal_10_desc,۱۰ یادداشت بنویسید,اكتب 10 مدخلات,Write 10 entries
-ach_journal_30_title,سی یادداشت,ثلاثون مدخلاً,Thirty entries
-ach_journal_30_desc,۳۰ یادداشت بنویسید,اكتب 30 مدخلاً,Write 30 entries
-ach_focus_60_title,یک ساعت تمرکز,ساعة من التركيز,One hour of focus
-ach_focus_60_desc,در مجموع ۶۰ دقیقه تمرکز کنید,ركّز 60 دقيقة في المجموع,Focus for 60 minutes in total
-ach_focus_600_title,ده ساعت تمرکز,عشر ساعات من التركيز,Ten hours of focus
-ach_focus_600_desc,در مجموع ۶۰۰ دقیقه تمرکز کنید,ركّز 600 دقيقة في المجموع,Focus for 600 minutes in total
-ach_focus_3000_title,پنجاه ساعت تمرکز,خمسون ساعة من التركيز,Fifty hours of focus
-ach_focus_3000_desc,در مجموع ۳۰۰۰ دقیقه تمرکز کنید,ركّز 3000 دقيقة في المجموع,Focus for 3000 minutes in total
-ach_milestones_5_title,مرحله به مرحله,خطوة بخطوة,Step by step
-ach_milestones_5_desc,۵ مایلستون را کامل کنید,أكمل 5 مراحل,Complete 5 milestones
-ach_goal_1_title,هدف محقق‌شده,هدف محقَّق,Goal achieved
-ach_goal_1_desc,اولین هدف را تکمیل کنید,أكمل هدفك الأول,Complete your first goal
-ach_goals_5_title,پنج هدف,خمسة أهداف,Five goals
-ach_goals_5_desc,۵ هدف را تکمیل کنید,أكمل 5 أهداف,Complete 5 goals
-weekday_sat,شنبه,السبت,Saturday
-weekday_sun,یکشنبه,الأحد,Sunday
-weekday_mon,دوشنبه,الاثنين,Monday
-weekday_tue,سه‌شنبه,الثلاثاء,Tuesday
-weekday_wed,چهارشنبه,الأربعاء,Wednesday
-weekday_thu,پنجشنبه,الخميس,Thursday
-weekday_fri,جمعه,الجمعة,Friday
-date_separator,،,،,","
-calendar_title,نوع تقویم,نوع التقويم,Calendar type
-calendar_auto,خودکار (بر اساس زبان),تلقائي (حسب اللغة),Automatic (by language)
-calendar_jalali,شمسی (جلالی),الهجري الشمسي (الجلالي),Solar Hijri (Jalali)
-calendar_gregorian,میلادی,ميلادي,Gregorian
-calendar_hijri,هجری قمری,هجري قمري,Hijri (lunar)
-lang_more,دانلود زبان‌های بیشتر…,تنزيل المزيد من اللغات…,Download more languages…
-lang_download_title,زبان‌های قابل دانلود,اللغات المتاحة للتنزيل,Available languages
-lang_download,دانلود,تنزيل,Download
-lang_delete,حذف,حذف,Remove
-lang_installed,نصب‌شده,مثبّتة,Installed
-lang_failed,دانلود ناموفق بود. اتصال اینترنت را بررسی کنید.,فشل التنزيل. تحقق من الاتصال بالإنترنت.,Download failed. Check your internet connection.
-lang_loading,در حال دریافت فهرست…,جارٍ تحميل القائمة…,Loading the list…
-lang_none,زبان دیگری برای دانلود وجود ندارد.,لا توجد لغات أخرى للتنزيل.,No other languages are available to download.
-lang_close,بستن,إغلاق,Close
-lang_note,فقط متن‌های زبان دانلود می‌شود؛ اطلاعات شما هرگز ارسال نمی‌شود.,يتم تنزيل نصوص اللغة فقط؛ لا تُرسل بياناتك أبداً.,Only the language texts are downloaded; your data is never sent.
+key,fa,ar,en,tr,es
+app_name,روزیار,RoozYar,RoozYar,RoozYar,RoozYar
+widget_label,روزیار — امروز,روزيار — اليوم,RoozYar — Today,RoozYar — Bugün,RoozYar — Hoy
+widget_description,وظایف امروز و پیشرفت عادت‌ها,مهام اليوم وتقدّم العادات,Today's tasks and habit progress,Bugünün görevleri ve alışkanlık ilerlemesi,Tareas de hoy y progreso de hábitos
+task_edit_01,وظیفه جدید,مهمة جديدة,New task,Yeni görev,Nueva tarea
+task_edit_02,ویرایش وظیفه,تعديل المهمة,Edit task,Görevi düzenle,Editar tarea
+task_edit_03,افزودن وظیفه,إضافة المهمة,Add task,Görev ekle,Añadir tarea
+task_edit_04,ذخیره تغییرات,حفظ التغييرات,Save changes,Değişiklikleri kaydet,Guardar cambios
+task_edit_05,اطلاعات وظیفه,تفاصيل المهمة,Task details,Görev ayrıntıları,Detalles de la tarea
+task_edit_06,عنوان,العنوان,Title,Başlık,Título
+task_edit_07,مثلاً: ارسال گزارش هفتگی,مثال: إرسال التقرير الأسبوعي,e.g. Send the weekly report,örn. Haftalık raporu gönder,p. ej. Enviar el informe semanal
+task_edit_08,عنوان را وارد کنید.,أدخل عنواناً.,Enter a title.,Bir başlık girin.,Introduce un título.
+task_edit_09,توضیحات,الوصف,Description,Açıklama,Descripción
+task_edit_10,جزئیات یا یادداشت کوتاه,تفاصيل أو ملاحظة قصيرة,Details or a short note,Ayrıntılar veya kısa bir not,Detalles o una nota breve
+task_edit_11,اولویت و دسته,الأولوية والتصنيف,Priority and category,Öncelik ve kategori,Prioridad y categoría
+task_edit_12,اولویت,الأولوية,Priority,Öncelik,Prioridad
+task_edit_13,دسته,التصنيف,Category,Kategori,Categoría
+task_edit_14,زمان‌بندی,الجدولة,Scheduling,Zamanlama,Programación
+task_edit_15,مهلت,تاريخ الاستحقاق,Due date,Son tarih,Fecha límite
+task_edit_16,انتخاب تاریخ,اختر تاريخاً,Pick a date,Tarih seç,Elegir fecha
+task_edit_17,ساعت,الوقت,Time,Saat,Hora
+task_edit_18,افزودن ساعت,إضافة وقت,Add a time,Saat ekle,Añadir hora
+task_edit_19,تکرار,التكرار,Repeat,Tekrar,Repetir
+task_edit_20,یادآوری,التذكير,Reminder,Hatırlatıcı,Recordatorio
+task_edit_21,بدون ساعت، یادآوری نسبت به ساعت ۹ صبح همان روز است. ,بدون وقت، يُضبط التذكير نسبةً إلى الساعة 9 صباحاً من ذلك اليوم. ,"Without a time, the reminder is set relative to 9 AM that day. ",Saat belirtilmezse hatırlatıcı o günün 09:00'una göre ayarlanır. ,"Sin hora, el recordatorio se fija respecto a las 9:00 de ese día. "
+task_edit_22,یادآوری‌ها ممکن است کمی با تأخیر برسند.,قد تصل التذكيرات متأخرة قليلاً.,Reminders may arrive slightly late.,Hatırlatıcılar biraz gecikebilir.,Los recordatorios pueden llegar con un ligero retraso.
+task_edit_23,برآورد زمان,الوقت المقدّر,Time estimate,Süre tahmini,Tiempo estimado
+task_edit_24,برنامه‌ریز از این عدد برای چیدن وظیفه در زمان‌های آزاد استفاده می‌کند.,يستخدم المخطِّط هذا الرقم لوضع المهمة في وقت فراغك.,The planner uses this number to fit the task into your free time.,Planlayıcı bu sayıyı görevi boş zamanınıza yerleştirmek için kullanır.,El planificador usa este número para encajar la tarea en tu tiempo libre.
+task_edit_25,هدف مرتبط,الهدف المرتبط,Related goal,İlgili hedef,Objetivo relacionado
+focus_screen_01,تمرکز,التركيز,Focus,Odak,Concentración
+focus_screen_02,در حال تمرکز,قيد التركيز,Focusing,Odaklanılıyor,Concentrado
+focus_screen_03,استراحت,استراحة,Break,Mola,Descanso
+focus_screen_04,توقف جلسه,إيقاف الجلسة,Stop session,Oturumu durdur,Detener sesión
+focus_screen_05,پایان استراحت,إنهاء الاستراحة,End break,Molayı bitir,Terminar descanso
+focus_screen_06,مدت جلسه,مدة الجلسة,Session length,Oturum süresi,Duración de la sesión
+focus_screen_07,وظیفه مرتبط (اختیاری),المهمة المرتبطة (اختياري),Related task (optional),İlgili görev (isteğe bağlı),Tarea relacionada (opcional)
+focus_screen_08,هدف مرتبط (اختیاری),الهدف المرتبط (اختياري),Related goal (optional),İlgili hedef (isteğe bağlı),Objetivo relacionado (opcional)
+focus_screen_09,  شروع تمرکز,  ابدأ التركيز,  Start focus,  Odaklanmaya başla,  Empezar a concentrarme
+focus_screen_10,جلسه‌های اخیر,الجلسات الأخيرة,Recent sessions,Son oturumlar,Sesiones recientes
+focus_screen_11,استراحت پایان یابد؟,إنهاء الاستراحة؟,End the break?,Mola bitirilsin mi?,¿Terminar el descanso?
+focus_screen_12,جلسه متوقف می‌شود. اگر دست‌کم یک دقیقه گذشته باشد، همان مقدار ثبت می‌شود.,ستتوقف الجلسة. إذا مرّت دقيقة على الأقل فسيتم تسجيل هذا الوقت.,"The session will stop. If at least one minute has passed, that time is recorded.",Oturum duracak. En az bir dakika geçtiyse bu süre kaydedilir.,"La sesión se detendrá. Si ha pasado al menos un minuto, ese tiempo se registra."
+focus_screen_13,پایان,إنهاء,End,Bitir,Terminar
+focus_screen_14,توقف,إيقاف,Stop,Durdur,Detener
+focus_screen_15,حذف جلسه,حذف الجلسة,Delete session,Oturumu sil,Eliminar sesión
+focus_screen_16,این جلسه از گزارش حذف می‌شود.,ستُزال هذه الجلسة من تقريرك.,This session will be removed from your report.,Bu oturum raporunuzdan kaldırılacak.,Esta sesión se quitará de tu informe.
+focus_screen_17,حذف,حذف,Delete,Sil,Eliminar
+focus_screen_18,گزارش تمرکز,تقرير التركيز,Focus report,Odak raporu,Informe de concentración
+focus_screen_19,دقیقه امروز,دقيقة اليوم,minutes today,dakika bugün,minutos hoy
+focus_screen_20,جلسه امروز,جلسات اليوم,sessions today,oturum bugün,sesiones hoy
+focus_screen_21,دقیقه این هفته,دقيقة هذا الأسبوع,minutes this week,dakika bu hafta,minutos esta semana
+focus_screen_22,۷ روز اخیر,آخر 7 أيام,Last 7 days,Son 7 gün,Últimos 7 días
+focus_screen_23,کامل,مكتملة,Completed,Tamamlandı,Completada
+focus_screen_24,نیمه‌کاره,غير مكتملة,Unfinished,Tamamlanmadı,Sin terminar
+focus_screen_25, • زودتر متوقف شد, • أُوقفت مبكراً, • stopped early, • erken durduruldu, • detenida antes
+assistant_screen_01,دستیار روزیار,مساعد روزيار,RoozYar assistant,RoozYar asistanı,Asistente de RoozYar
+assistant_screen_02,موتور: قواعد ساده (بدون مدل زبانی). فقط فرمان‌های مشخص را می‌فهمد؛ هر تغییری فقط با تأیید شما انجام می‌شود. دستیار با مدل زبانی محلی بعداً اضافه می‌شود.,المحرّك: قواعد بسيطة (بدون نموذج لغوي). يفهم أوامر محددة فقط، ولا يتم أي تغيير إلا بموافقتك. سيُضاف لاحقاً مساعد بنموذج لغوي محلي.,Engine: simple rules (no language model). It only understands specific commands; every change happens only with your approval. A local language-model assistant will be added later.,Motor: basit kurallar (dil modeli yok). Yalnızca belirli komutları anlar; her değişiklik yalnızca sizin onayınızla yapılır. Yerel bir dil modeli asistanı daha sonra eklenecek.,Motor: reglas sencillas (sin modelo de lenguaje). Solo entiende comandos concretos; cada cambio se hace únicamente con tu aprobación. Más adelante se añadirá un asistente con modelo de lenguaje local.
+assistant_screen_03,چه کاری برایت انجام بدهم؟ مثلاً:,ماذا يمكنني أن أفعل لك؟ مثلاً:,What can I do for you? For example:,Sizin için ne yapabilirim? Örneğin:,¿Qué puedo hacer por ti? Por ejemplo:
+assistant_screen_04,ارسال,إرسال,Send,Gönder,Enviar
+assistant_screen_05,پاسخ داده شد,تمت الإجابة,Answered,Yanıtlandı,Respondido
+journal_screen_01,ژورنال,اليوميات,Journal,Günlük,Diario
+journal_screen_02,جست‌وجو در عنوان، متن و برچسب‌ها,ابحث في العناوين والنصوص والوسوم,"Search titles, text and tags","Başlık, metin ve etiketlerde ara","Buscar en títulos, texto y etiquetas"
+journal_screen_03,نتیجه‌ای پیدا نشد.,لا توجد نتائج.,No results found.,Sonuç bulunamadı.,No se encontraron resultados.
+journal_screen_04,روز استمرار,أيام متتالية,day streak,gün üst üste,días seguidos
+journal_screen_05,یادداشت,مدخلات,entries,kayıt,entradas
+journal_screen_06,کلمه این هفته,كلمة هذا الأسبوع,words this week,kelime bu hafta,palabras esta semana
+journal_screen_07,حذف ستاره,إزالة النجمة,Remove star,Yıldızı kaldır,Quitar estrella
+journal_screen_08,ستاره‌دار کردن,نجمة,Star,Yıldızla,Destacar
+journal_screen_09,پیش‌نویس,مسودة,Draft,Taslak,Borrador
+journal_edit_screen_01,یادداشت جدید,مدخل جديد,New entry,Yeni kayıt,Nueva entrada
+journal_edit_screen_02,ویرایش یادداشت,تعديل المدخل,Edit entry,Kaydı düzenle,Editar entrada
+journal_edit_screen_03,ذخیره,حفظ,Save,Kaydet,Guardar
+journal_edit_screen_04,نوشته,الكتابة,Writing,Yazı,Escritura
+journal_edit_screen_05,عنوان کوتاه,عنوان قصير,Short title,Kısa başlık,Título corto
+journal_edit_screen_06,متن یادداشت,نص المدخل,Entry text,Kayıt metni,Texto de la entrada
+journal_edit_screen_07,امروز چه گذشت؟ چه حسی داری؟,ماذا حدث اليوم؟ كيف تشعر؟,What happened today? How do you feel?,Bugün ne oldu? Nasıl hissediyorsun?,¿Qué pasó hoy? ¿Cómo te sientes?
+journal_edit_screen_08,عنوان یا متن را بنویسید.,اكتب عنواناً أو نصاً.,Write a title or text.,Bir başlık veya metin yazın.,Escribe un título o un texto.
+journal_edit_screen_09,همه چیز فقط روی گوشی شما می‌ماند.,كل شيء يبقى على هاتفك فقط.,Everything stays only on your phone.,Her şey yalnızca telefonunuzda kalır.,Todo se queda solo en tu teléfono.
+journal_edit_screen_10,حال‌وهوا,المزاج,Mood,Ruh hali,Estado de ánimo
+journal_edit_screen_11,برچسب‌ها,الوسوم,Tags,Etiketler,Etiquetas
+journal_edit_screen_12,کار، ایده، سلامت,عمل، فكرة، صحة,"work, idea, health","iş, fikir, sağlık","trabajo, idea, salud"
+journal_edit_screen_13,با ویرگول از هم جدا کنید.,افصل بينها بفواصل.,Separate with commas.,Virgülle ayırın.,Sepáralas con comas.
+journal_edit_screen_14,حذف یادداشت,حذف المدخل,Delete entry,Kaydı sil,Eliminar entrada
+journal_edit_screen_15,این یادداشت برای همیشه حذف می‌شود.,سيُحذف هذا المدخل نهائياً.,This entry will be deleted permanently.,Bu kayıt kalıcı olarak silinecek.,Esta entrada se eliminará de forma permanente.
+goal_edit_screen_01,هدف جدید,هدف جديد,New goal,Yeni hedef,Nuevo objetivo
+goal_edit_screen_02,ویرایش هدف,تعديل الهدف,Edit goal,Hedefi düzenle,Editar objetivo
+goal_edit_screen_03,افزودن هدف,إضافة الهدف,Add goal,Hedef ekle,Añadir objetivo
+goal_edit_screen_04,اطلاعات هدف,تفاصيل الهدف,Goal details,Hedef ayrıntıları,Detalles del objetivo
+goal_edit_screen_05,عنوان هدف,عنوان الهدف,Goal title,Hedef başlığı,Título del objetivo
+goal_edit_screen_06,مثلاً: دفاع از پایان‌نامه,مثال: مناقشة رسالتي,e.g. Defend my thesis,örn. Tezimi savunmak,p. ej. Defender mi tesis
+goal_edit_screen_07,چرا این هدف مهم است؟ معیار موفقیت چیست؟,لماذا هذا الهدف مهم؟ وما معنى النجاح؟,Why does this goal matter? What counts as success?,Bu hedef neden önemli? Başarı neyi ifade ediyor?,¿Por qué es importante este objetivo? ¿Qué significa tener éxito?
+goal_edit_screen_08,دسته و اولویت,التصنيف والأولوية,Category and priority,Kategori ve öncelik,Categoría y prioridad
+goal_edit_screen_09,مهلت نهایی,الموعد النهائي,Final deadline,Son tarih,Fecha límite final
+goal_edit_screen_10,مایلستون‌ها را بعد از ساخت هدف، در صفحه جزئیات اضافه می‌کنید.,يمكنك إضافة مراحل في صفحة التفاصيل بعد إنشاء الهدف.,You can add milestones on the details page after creating the goal.,Hedefi oluşturduktan sonra ayrıntılar sayfasında aşamalar ekleyebilirsiniz.,Puedes añadir hitos en la página de detalles después de crear el objetivo.
+goal_edit_screen_11,حذف هدف,حذف الهدف,Delete goal,Hedefi sil,Eliminar objetivo
+goal_edit_screen_12,این هدف و مایلستون‌هایش حذف می‌شوند. وظایف مرتبط حذف نمی‌شوند.,سيُحذف هذا الهدف ومراحله. المهام المرتبطة لا تُحذف.,This goal and its milestones will be deleted. Related tasks are not deleted.,Bu hedef ve aşamaları silinecek. İlgili görevler silinmez.,Este objetivo y sus hitos se eliminarán. Las tareas relacionadas no se eliminan.
+goals_screen_01,اهداف و مراحل,الأهداف والمراحل,Goals and milestones,Hedefler ve aşamalar,Objetivos e hitos
+goals_screen_02,هنوز هدفی ندارید,ليس لديك أهداف بعد,You have no goals yet,Henüz hedefiniz yok,Aún no tienes objetivos
+goals_screen_03,با دکمه «هدف جدید» اولین هدف را تعریف و آن را به مرحله‌های کوچک تقسیم کنید.,"استخدم زر ""هدف جديد"" لتحديد هدفك الأول وتقسيمه إلى خطوات صغيرة.","Use the ""New goal"" button to define your first goal and break it into small steps.","İlk hedefinizi belirlemek ve küçük adımlara bölmek için ""Yeni hedef"" düğmesini kullanın.","Usa el botón ""Nuevo objetivo"" para definir tu primer objetivo y dividirlo en pasos pequeños."
+goals_screen_04,در این دسته هدفی نیست.,لا توجد أهداف في هذا التصنيف.,No goals in this category.,Bu kategoride hedef yok.,No hay objetivos en esta categoría.
+goals_screen_05,پیشرفت کلی اهداف فعال,التقدم العام للأهداف النشطة,Overall progress of active goals,Aktif hedeflerin genel ilerlemesi,Progreso general de los objetivos activos
+goals_screen_06,٪,%,%,%,%
+goals_screen_07,بدون مایلستون,بلا مراحل,No milestones,Aşama yok,Sin hitos
+goal_detail_screen_01,جزئیات هدف,تفاصيل الهدف,Goal details,Hedef ayrıntıları,Detalles del objetivo
+goal_detail_screen_02,تکمیل‌شده,مكتمل,Completed,Tamamlandı,Completado
+goal_detail_screen_03,پیشرفت,التقدم,Progress,İlerleme,Progreso
+goal_detail_screen_04,مایلستون‌ها,المراحل,Milestones,Aşamalar,Hitos
+goal_detail_screen_05,هنوز مرحله‌ای تعریف نشده. هدف بزرگ را به مرحله‌های کوچک تقسیم کنید.,لم تُحدَّد خطوات بعد. قسّم الهدف الكبير إلى خطوات صغيرة.,No steps defined yet. Break the big goal into small steps.,Henüz adım tanımlanmadı. Büyük hedefi küçük adımlara bölün.,Aún no hay pasos definidos. Divide el objetivo grande en pasos pequeños.
+goal_detail_screen_06,لغو انجام,تراجع,Undo,Geri al,Deshacer
+goal_detail_screen_07,انجام شد,تم,Done,Bitti,Hecho
+goal_detail_screen_08,حذف مرحله,حذف الخطوة,Delete step,Adımı sil,Eliminar paso
+goal_detail_screen_09,وظایف مرتبط,المهام المرتبطة,Related tasks,İlgili görevler,Tareas relacionadas
+task_item_01,بازگردانی وظیفه,استعادة المهمة,Restore task,Görevi geri yükle,Restaurar tarea
+task_item_02,تکرارشونده,متكررة,Repeating,Tekrarlanıyor,Repetitiva
+task_item_03,یادآوری فعال,التذكير مفعّل,Reminder on,Hatırlatıcı açık,Recordatorio activado
+task_item_04,گزینه‌ها,خيارات,Options,Seçenekler,Opciones
+tasks_screen_01,وظایف,المهام,Tasks,Görevler,Tareas
+tasks_screen_02,جست‌وجو در عنوان و توضیحات,ابحث في العناوين والأوصاف,Search titles and descriptions,Başlık ve açıklamalarda ara,Buscar en títulos y descripciones
+tasks_screen_03,نتیجه‌ای پیدا نشد. جست‌وجو یا فیلتر را تغییر دهید.,لا توجد نتائج. غيّر البحث أو التصفية.,No results found. Change the search or filter.,Sonuç bulunamadı. Aramayı veya filtreyi değiştirin.,No se encontraron resultados. Cambia la búsqueda o el filtro.
+tasks_screen_04,حذف وظیفه,حذف المهمة,Delete task,Görevi sil,Eliminar tarea
+tasks_screen_05,پیشرفت وظایف,تقدّم المهام,Task progress,Görev ilerlemesi,Progreso de tareas
+tasks_screen_06,باز,مفتوحة,Open,Açık,Abiertas
+tasks_screen_07,امروز,اليوم,Today,Bugün,Hoy
+tasks_screen_08,عقب‌افتاده,متأخرة,Overdue,Gecikmiş,Atrasadas
+planner_screen_01,برنامه‌ریز هوشمند,المخطِّط الذكي,Smart planner,Akıllı planlayıcı,Planificador inteligente
+planner_screen_02,بازه کاری:,ساعات العمل:,Working hours:,Çalışma saatleri:,Horario de trabajo:
+planner_screen_03,بازه کاری باید دست‌کم یک ساعت باشد.,يجب ألا تقل ساعات العمل عن ساعة واحدة.,Working hours must be at least one hour.,Çalışma saatleri en az bir saat olmalıdır.,El horario de trabajo debe ser de al menos una hora.
+planner_screen_04,برنامه پیشنهادی,الخطة المقترحة,Suggested plan,Önerilen plan,Plan sugerido
+planner_screen_05,کاری برای چیدن در این روز نیست.,لا شيء للجدولة في هذا اليوم.,Nothing to schedule on this day.,Bu gün için planlanacak bir şey yok.,No hay nada que programar este día.
+planner_screen_06,زمان آزاد کافی نبود. بازه کاری را بزرگ‌تر کنید یا برآورد زمان را کوتاه‌تر.,وقت الفراغ غير كافٍ. وسّع ساعات العمل أو قلّل الأوقات المقدّرة.,Not enough free time. Widen your working hours or shorten the time estimates.,Boş zaman yetersiz. Çalışma saatlerini genişletin veya süre tahminlerini kısaltın.,No hay suficiente tiempo libre. Amplía tu horario de trabajo o reduce los tiempos estimados.
+planner_screen_07,مرحله بعدی اهداف,خطوات الأهداف التالية,Next goal steps,Sonraki hedef adımları,Próximos pasos de objetivos
+planner_screen_08,نمای هفته,عرض الأسبوع,Week view,Hafta görünümü,Vista semanal
+profile_screen_01,پروفایل و تنظیمات,الملف الشخصي والإعدادات,Profile and settings,Profil ve ayarlar,Perfil y ajustes
+profile_screen_02,  ویرایش مشخصات,  تعديل الملف الشخصي,  Edit profile,  Profili düzenle,  Editar perfil
+profile_screen_03,آمار شما,إحصاءاتك,Your stats,İstatistikleriniz,Tus estadísticas
+profile_screen_04,وظیفه انجام‌شده,مهام مكتملة,tasks completed,tamamlanan görev,tareas completadas
+profile_screen_05,وظیفه باز,مهام مفتوحة,open tasks,açık görev,tareas abiertas
+profile_screen_06,عادت فعال,عادات نشطة,active habits,aktif alışkanlık,hábitos activos
+profile_screen_07,بهترین استریک جاری,أفضل سلسلة حالية,best current streak,en iyi mevcut seri,mejor racha actual
+profile_screen_08,هدف فعال,أهداف نشطة,active goals,aktif hedef,objetivos activos
+profile_screen_09,هدف تکمیل‌شده,أهداف مكتملة,completed goals,tamamlanan hedef,objetivos completados
+profile_screen_10,یادداشت ژورنال,مدخلات اليوميات,journal entries,günlük kaydı,entradas del diario
+profile_screen_11,ظاهر,المظهر,Appearance,Görünüm,Apariencia
+profile_screen_12,تم تاریک,السمة الداكنة,Dark theme,Koyu tema,Tema oscuro
+profile_screen_13,رابط برنامه فعلاً فقط در حالت تاریک و راست‌به‌چپ ارائه می‌شود.,حالياً واجهة التطبيق متاحة بالوضع الداكن فقط.,For now the app interface is only available in dark mode.,Şimdilik uygulama arayüzü yalnızca koyu modda kullanılabilir.,Por ahora la interfaz de la aplicación solo está disponible en modo oscuro.
+profile_screen_14,داده‌ها و حریم خصوصی,البيانات والخصوصية,Data and privacy,Veri ve gizlilik,Datos y privacidad
+profile_screen_15,درباره,حول التطبيق,About,Hakkında,Acerca de
+profile_edit_screen_01,ویرایش مشخصات,تعديل الملف الشخصي,Edit profile,Profili düzenle,Editar perfil
+profile_edit_screen_02,مشخصات فردی,المعلومات الشخصية,Personal details,Kişisel bilgiler,Datos personales
+profile_edit_screen_03,نام,الاسم,Name,Ad,Nombre
+profile_edit_screen_04,نامی که روزیار شما را با آن صدا بزند,الاسم الذي يناديك به روزيار,The name RoozYar should call you,RoozYar'ın size seslenmesini istediğiniz ad,El nombre con el que RoozYar debe llamarte
+profile_edit_screen_05,در خوشامدگویی صفحه خانه استفاده می‌شود.,يُستخدم في التحية على الشاشة الرئيسية.,Used in the greeting on the home screen.,Ana ekrandaki karşılamada kullanılır.,Se usa en el saludo de la pantalla de inicio.
+profile_edit_screen_06,درباره من,نبذة عني,About me,Hakkımda,Sobre mí
+profile_edit_screen_07,یک جمله کوتاه درباره خودتان,جملة قصيرة عنك,One short sentence about yourself,Kendiniz hakkında tek kısa cümle,Una frase corta sobre ti
+profile_edit_screen_08,این متن در صفحه پروفایل نمایش داده می‌شود.,يظهر هذا النص في صفحة ملفك الشخصي.,This text is shown on your profile page.,Bu metin profil sayfanızda gösterilir.,Este texto se muestra en tu página de perfil.
+profile_edit_screen_09,اطلاعات تماس,معلومات الاتصال,Contact info,İletişim bilgileri,Datos de contacto
+profile_edit_screen_10,ایمیل,البريد الإلكتروني,Email,E-posta,Correo electrónico
+profile_edit_screen_11,نمایش ایمیل در پروفایل,إظهار البريد في الملف الشخصي,Show email on profile,E-postayı profilde göster,Mostrar el correo en el perfil
+profile_edit_screen_12,شماره تماس,رقم الهاتف,Phone number,Telefon numarası,Número de teléfono
+profile_edit_screen_13,نمایش تلفن در پروفایل,إظهار الهاتف في الملف الشخصي,Show phone on profile,Telefonu profilde göster,Mostrar el teléfono en el perfil
+profile_edit_screen_14,این اطلاعات فقط روی همین گوشی ذخیره می‌شوند و جایی ارسال نمی‌شوند.,تُحفظ هذه المعلومات على هذا الهاتف فقط ولا تُرسل إلى أي مكان.,This information is stored only on this phone and is never sent anywhere.,Bu bilgiler yalnızca bu telefonda saklanır ve hiçbir yere gönderilmez.,Esta información se guarda solo en este teléfono y no se envía a ningún sitio.
+hub_screen_01,عادت‌ها,العادات,Habits,Alışkanlıklar,Hábitos
+hub_screen_02,خط زمانی,الخط الزمني,Timeline,Zaman çizelgesi,Cronología
+hub_screen_03,برنامه‌ریز,المخطِّط,Planner,Planlayıcı,Planificador
+hub_screen_04,گزارش‌ها,التقارير,Reports,Raporlar,Informes
+hub_screen_05,دستاوردها,الإنجازات,Achievements,Başarılar,Logros
+hub_screen_06,ویجت‌ها,الودجات,Widgets,Widget'lar,Widgets
+hub_screen_07,دستیار,المساعد,Assistant,Asistan,Asistente
+hub_screen_08,برنامه‌ها,التطبيقات,Apps,Uygulamalar,Aplicaciones
+hub_screen_09,باز کردن,فتح,Open,Aç,Abrir
+hub_screen_10,به‌زودی,قريباً,Coming soon,Yakında,Próximamente
+report_screen_01,دقیقه تمرکز,دقائق التركيز,focus minutes,odak dakikası,minutos de concentración
+report_screen_02,پایبندی عادت‌ها,الالتزام بالعادات,Habit adherence,Alışkanlık uyumu,Cumplimiento de hábitos
+report_screen_03,نکته‌ها,رؤى,Insights,Öngörüler,Observaciones
+report_screen_04,پایبندی هر عادت,الالتزام لكل عادة,Adherence per habit,Alışkanlık başına uyum,Cumplimiento por hábito
+timeline_screen_01,خط زمانی زندگی,الخط الزمني للحياة,Life timeline,Yaşam zaman çizelgesi,Cronología de vida
+timeline_screen_02,در این دسته چیزی نیست.,لا شيء في هذا التصنيف.,Nothing in this category.,Bu kategoride bir şey yok.,No hay nada en esta categoría.
+achievements_screen_01,دستاوردها و امتیاز,الإنجازات والنقاط,Achievements and points,Başarılar ve puanlar,Logros y puntos
+achievements_screen_02,امتیاز چگونه به دست می‌آید؟,كيف تُكتسب النقاط؟,How are points earned?,Puanlar nasıl kazanılır?,¿Cómo se ganan los puntos?
+achievements_screen_03,امتیاز از روی اطلاعات ذخیره‌شده محاسبه می‌شود؛ با حذف یک مورد، امتیازش هم کم می‌شود.,تُحسب النقاط من بياناتك المحفوظة؛ وحذف عنصر يخفض نقاطه أيضاً.,Points are calculated from your saved data; deleting an item also lowers its points.,Puanlar kayıtlı verilerinizden hesaplanır; bir öğeyi silmek puanını da düşürür.,Los puntos se calculan a partir de tus datos guardados; eliminar un elemento también reduce sus puntos.
+dashboard_customize_screen_01,سفارشی‌سازی صفحه خانه,تخصيص الشاشة الرئيسية,Customize home screen,Ana ekranı özelleştir,Personalizar pantalla de inicio
+dashboard_customize_screen_02,حالت,الوضع,Mode,Mod,Modo
+dashboard_customize_screen_03, انتخاب حالت، چیدمان فعلی را با چیدمان آماده آن حالت جایگزین می‌کند., اختيار وضع يستبدل تخطيطك الحالي بالتخطيط الجاهز لذلك الوضع., Choosing a mode replaces your current layout with that mode's preset layout., Bir mod seçmek mevcut düzeninizi o modun hazır düzeniyle değiştirir., Elegir un modo reemplaza tu diseño actual por el diseño predefinido de ese modo.
+dashboard_customize_screen_04,کارت‌ها,البطاقات,Cards,Kartlar,Tarjetas
+dashboard_customize_screen_05,بالا,أعلى,Up,Yukarı,Subir
+dashboard_customize_screen_06,پایین,أسفل,Down,Aşağı,Bajar
+dashboard_screen_01,همه کارت‌ها پنهان هستند. با دکمه سفارشی‌سازی بالا آن‌ها را برگردانید.,جميع البطاقات مخفية. أعدها بزر التخصيص أعلاه.,All cards are hidden. Bring them back with the customize button above.,Tüm kartlar gizli. Yukarıdaki özelleştir düğmesiyle geri getirin.,Todas las tarjetas están ocultas. Recupéralas con el botón de personalizar de arriba.
+dashboard_screen_02,وظایف امروز,مهام اليوم,Today's tasks,Bugünün görevleri,Tareas de hoy
+dashboard_screen_03,برای امروز وظیفه‌ای ثبت نشده است.,لا توجد مهام مجدولة لهذا اليوم.,No tasks scheduled for today.,Bugün için planlanmış görev yok.,No hay tareas programadas para hoy.
+dashboard_screen_04,همه وظایف امروز انجام شده‌اند.,اكتملت جميع مهام اليوم.,All of today's tasks are done.,Bugünün tüm görevleri tamamlandı.,Todas las tareas de hoy están hechas.
+dashboard_screen_05,رویدادهای امروز,أحداث اليوم,Today's events,Bugünün etkinlikleri,Eventos de hoy
+dashboard_screen_06,برای امروز رویدادی ثبت نشده است.,لا توجد أحداث مجدولة لهذا اليوم.,No events scheduled for today.,Bugün için planlanmış etkinlik yok.,No hay eventos programados para hoy.
+dashboard_screen_07,تمرکز امروز,تركيز اليوم,Today's focus,Bugünün odağı,Concentración de hoy
+dashboard_screen_08,اهداف فعال,الأهداف النشطة,Active goals,Aktif hedefler,Objetivos activos
+dashboard_screen_09,هدف فعالی ندارید.,ليس لديك أهداف نشطة.,You have no active goals.,Aktif hedefiniz yok.,No tienes objetivos activos.
+dashboard_screen_10,دسترسی سریع,وصول سريع,Quick access,Hızlı erişim,Acceso rápido
+dashboard_screen_11,پیشرفت امروز,تقدّم اليوم,Today's progress,Bugünün ilerlemesi,Progreso de hoy
+dashboard_screen_12,وظیفه‌ای با مهلت امروز ندارید.,ليس لديك مهام مستحقة اليوم.,You have no tasks due today.,Bugün son tarihi olan göreviniz yok.,No tienes tareas con vencimiento hoy.
+dashboard_screen_13,عادت‌های امروز,عادات اليوم,Today's habits,Bugünün alışkanlıkları,Hábitos de hoy
+dashboard_screen_14,امروز عادتی برنامه‌ریزی نشده است.,لا توجد عادات مخططة لهذا اليوم.,No habits planned for today.,Bugün için planlanmış alışkanlık yok.,No hay hábitos planeados para hoy.
+calendar_screen_01,ش,س,Sa,Ct,Sá
+calendar_screen_02,ی,ح,Su,Pz,Do
+calendar_screen_03,د,ن,Mo,Pt,Lu
+calendar_screen_04,س,ث,Tu,Sa,Ma
+calendar_screen_05,چ,ر,We,Ça,Mi
+calendar_screen_06,پ,خ,Th,Pe,Ju
+calendar_screen_07,ج,ج,Fr,Cu,Vi
+calendar_screen_08,تقویم شمسی,التقويم الجلالي,Jalali calendar,Celali takvimi,Calendario yalali
+calendar_screen_09,برای این روز برنامه‌ای ثبت نشده است.,لا شيء مجدول في هذا اليوم.,Nothing is scheduled for this day.,Bu gün için planlanmış bir şey yok.,No hay nada programado para este día.
+calendar_screen_10,مهلت هدف,الموعد النهائي للهدف,Goal deadline,Hedef son tarihi,Fecha límite del objetivo
+calendar_screen_11,انجام شده,تم,Done,Yapıldı,Hecho
+calendar_screen_12,انجام نشده,لم يتم,Not done,Yapılmadı,No hecho
+calendar_screen_13,تمام روز,طوال اليوم,All day,Tüm gün,Todo el día
+event_edit_screen_01,رویداد جدید,حدث جديد,New event,Yeni etkinlik,Nuevo evento
+event_edit_screen_02,ویرایش رویداد,تعديل الحدث,Edit event,Etkinliği düzenle,Editar evento
+event_edit_screen_03,افزودن رویداد,إضافة الحدث,Add event,Etkinlik ekle,Añadir evento
+event_edit_screen_04,اطلاعات رویداد,تفاصيل الحدث,Event details,Etkinlik ayrıntıları,Detalles del evento
+event_edit_screen_05,مثلاً: جلسه با سرپرست,مثال: اجتماع مع المشرف,e.g. Meeting with supervisor,örn. Danışmanla görüşme,p. ej. Reunión con el tutor
+event_edit_screen_06,مکان,المكان,Location,Konum,Lugar
+event_edit_screen_07,دفتر، آنلاین، ...,المكتب، عبر الإنترنت، ...,"Office, online, ...","Ofis, çevrimiçi, ...","Oficina, en línea, ..."
+event_edit_screen_08,زمان,الوقت,Time,Saat,Hora
+event_edit_screen_09,تاریخ,التاريخ,Date,Tarih,Fecha
+event_edit_screen_10,ساعت شروع,وقت البدء,Start time,Başlangıç saati,Hora de inicio
+event_edit_screen_11,افزودن ساعت (بدون ساعت یعنی تمام روز),إضافة وقت (بدون وقت يعني طوال اليوم),Add a time (no time means all day),Saat ekle (saat yoksa tüm gün demektir),Añadir hora (sin hora significa todo el día)
+event_edit_screen_12,ساعت پایان,وقت الانتهاء,End time,Bitiş saati,Hora de fin
+event_edit_screen_13,افزودن ساعت پایان,إضافة وقت انتهاء,Add an end time,Bitiş saati ekle,Añadir hora de fin
+event_edit_screen_14,ساعت پایان باید بعد از شروع باشد.,يجب أن يكون وقت الانتهاء بعد البدء.,The end time must be after the start.,Bitiş saati başlangıçtan sonra olmalıdır.,La hora de fin debe ser posterior al inicio.
+event_edit_screen_15,حذف رویداد,حذف الحدث,Delete event,Etkinliği sil,Eliminar evento
+event_edit_screen_16,این رویداد برای همیشه حذف می‌شود.,سيُحذف هذا الحدث نهائياً.,This event will be deleted permanently.,Bu etkinlik kalıcı olarak silinecek.,Este evento se eliminará de forma permanente.
+habit_edit_screen_01,عادت جدید,عادة جديدة,New habit,Yeni alışkanlık,Nuevo hábito
+habit_edit_screen_02,ویرایش عادت,تعديل العادة,Edit habit,Alışkanlığı düzenle,Editar hábito
+habit_edit_screen_03,افزودن عادت,إضافة العادة,Add habit,Alışkanlık ekle,Añadir hábito
+habit_edit_screen_04,اطلاعات عادت,تفاصيل العادة,Habit details,Alışkanlık ayrıntıları,Detalles del hábito
+habit_edit_screen_05,نام عادت,اسم العادة,Habit name,Alışkanlık adı,Nombre del hábito
+habit_edit_screen_06,مثلاً: نوشیدن آب,مثال: شرب الماء,e.g. Drink water,örn. Su iç,p. ej. Beber agua
+habit_edit_screen_07,نام عادت را وارد کنید.,أدخل اسم العادة.,Enter a habit name.,Bir alışkanlık adı girin.,Introduce un nombre para el hábito.
+habit_edit_screen_08,آیکون,الأيقونة,Icon,Simge,Icono
+habit_edit_screen_09,تکرار و هدف,التكرار والهدف,Repeat and target,Tekrar ve hedef,Repetición y meta
+habit_edit_screen_10,روزهای تکرار,أيام التكرار,Repeat days,Tekrar günleri,Días de repetición
+habit_edit_screen_11,حداقل یک روز را انتخاب کنید.,اختر يوماً واحداً على الأقل.,Select at least one day.,En az bir gün seçin.,Selecciona al menos un día.
+habit_edit_screen_12,هدف روزانه,الهدف اليومي,Daily target,Günlük hedef,Meta diaria
+habit_edit_screen_13,بار,مرات,times,kez,veces
+habit_edit_screen_14,بار در روز,مرات في اليوم,times per day,günde kez,veces al día
+habit_edit_screen_15,واحد,الوحدة,Unit,Birim,Unidad
+habit_edit_screen_16,مثلاً: لیوان,مثال: أكواب,e.g. glasses,örn. bardak,p. ej. vasos
+habit_edit_screen_17,یادآوری روزانه,تذكير يومي,Daily reminder,Günlük hatırlatıcı,Recordatorio diario
+habit_edit_screen_18,افزودن یادآوری,إضافة تذكير,Add reminder,Hatırlatıcı ekle,Añadir recordatorio
+habit_edit_screen_19,فقط در روزهای تکرار و تا وقتی هدف روز کامل نشده یادآوری می‌شود.,يصلك التذكير في أيام التكرار فقط وحتى بلوغ هدف اليوم.,You are reminded only on repeat days and until the day's target is reached.,Yalnızca tekrar günlerinde ve günlük hedefe ulaşılana kadar hatırlatılırsınız.,Solo se te recuerda en los días de repetición y hasta alcanzar la meta del día.
+habit_edit_screen_20,حذف عادت,حذف العادة,Delete habit,Alışkanlığı sil,Eliminar hábito
+habit_edit_screen_21,این عادت و تمام سابقه انجام آن برای همیشه حذف می‌شود.,ستُحذف هذه العادة وكل سجلّها نهائياً.,This habit and its entire history will be deleted permanently.,Bu alışkanlık ve tüm geçmişi kalıcı olarak silinecek.,Este hábito y todo su historial se eliminarán de forma permanente.
+habits_screen_01,بدون استریک,بلا سلسلة,No streak,Seri yok,Sin racha
+habits_screen_02,کم کردن,إنقاص,Decrease,Azalt,Disminuir
+jalali_formatter_01,فروردین,فروردين,Farvardin,Ferverdin,Farvardin
+jalali_formatter_02,اردیبهشت,أرديبهشت,Ordibehesht,Ordibeheşt,Ordibehesht
+jalali_formatter_03,خرداد,خرداد,Khordad,Hordad,Khordad
+jalali_formatter_04,تیر,تير,Tir,Tir,Tir
+jalali_formatter_05,مرداد,مرداد,Mordad,Mordad,Mordad
+jalali_formatter_06,شهریور,شهريور,Shahrivar,Şehriver,Shahrivar
+jalali_formatter_07,مهر,مهر,Mehr,Mehr,Mehr
+jalali_formatter_08,آبان,آبان,Aban,Aban,Aban
+jalali_formatter_09,آذر,آذر,Azar,Azer,Azar
+jalali_formatter_10,دی,دي,Dey,Dey,Dey
+jalali_formatter_11,بهمن,بهمن,Bahman,Behmen,Bahman
+jalali_formatter_12,اسفند,إسفند,Esfand,İsfend,Esfand
+form_01,ضروری,مطلوب,Required,Zorunlu,Obligatorio
+form_02,اختیاری,اختياري,Optional,İsteğe bağlı,Opcional
+components_01,بازگشت,رجوع,Back,Geri,Atrás
+language_title,زبان,اللغة,Language,Dil,Idioma
+enum_label_01,همه,الكل,All,Tümü,Todo
+enum_label_02,ستاره‌دار,المميّزة بنجمة,Starred,Yıldızlı,Destacadas
+enum_label_03,انجام‌شده,تم,Done,Yapıldı,Hecho
+enum_label_04,فردا,غداً,Tomorrow,Yarın,Mañana
+enum_label_05,بعداً,لاحقاً,Later,Sonra,Más tarde
+enum_label_06,بدون مهلت,بدون موعد,No due date,Son tarih yok,Sin fecha límite
+enum_label_07,رویدادها,الأحداث,Events,Etkinlikler,Eventos
+enum_label_08,اهداف,الأهداف,Goals,Hedefler,Objetivos
+enum_label_09,تحصیلی,دراسي,Academic,Akademik,Académico
+enum_label_10,شغلی,مهني,Career,Kariyer,Profesional
+enum_label_11,سلامت,صحة,Health,Sağlık,Salud
+enum_label_12,فردی,شخصي,Personal,Kişisel,Personal
+enum_label_13,عالی,ممتاز,Great,Harika,Genial
+enum_label_14,خوب,جيد,Good,İyi,Bien
+enum_label_15,معمولی,عادي,Okay,Fena değil,Normal
+enum_label_16,خسته,متعب,Tired,Yorgun,Cansado
+enum_label_17,ناراحت,حزين,Sad,Üzgün,Triste
+enum_label_18,پرانرژی,نشيط,Energetic,Enerjik,Enérgico
+enum_label_19,کاری,عمل,Work,İş,Trabajo
+enum_label_20,شخصی,شخصي,Personal,Kişisel,Personal
+enum_label_21,مطالعه,دراسة,Study,Ders,Estudio
+enum_label_22,وظیفه,مهمة,Task,Görev,Tarea
+enum_label_23,هدف,هدف,Goal,Hedef,Objetivo
+enum_label_24,دستاورد,إنجاز,Achievement,Başarı,Logro
+enum_label_25,رویداد,حدث,Event,Etkinlik,Evento
+enum_label_26,تکرار نشود,لا يتكرر,Does not repeat,Tekrarlanmaz,No se repite
+enum_label_27,هر روز,كل يوم,Every day,Her gün,Cada día
+enum_label_28,هر هفته,كل أسبوع,Every week,Her hafta,Cada semana
+enum_label_29,هر ماه,كل شهر,Every month,Her ay,Cada mes
+enum_label_30,بدون دسته,بدون تصنيف,No category,Kategorisiz,Sin categoría
+enum_label_31,درسی,مدرسي,School,Okul,Escuela
+enum_label_32,سطح و امتیاز,المستوى والنقاط,Level and points,Seviye ve puan,Nivel y puntos
+enum_label_33,عمومی,عام,General,Genel,General
+enum_label_34,کنکور,امتحان القبول الجامعي,University entrance exam,Üniversite giriş sınavı,Examen de acceso a la universidad
+enum_label_35,کارآموزی,تدريب,Internship,Staj,Prácticas
+enum_label_36,هفته,أسبوع,Week,Hafta,Semana
+enum_label_37,ماه,شهر,Month,Ay,Mes
+msg_001,انصراف,إلغاء,Cancel,İptal,Cancelar
+msg_002,ماه قبل,الشهر السابق,Previous month,Önceki ay,Mes anterior
+msg_003,ماه بعد,الشهر التالي,Next month,Sonraki ay,Mes siguiente
+msg_004,تأیید,تأكيد,Confirm,Onayla,Confirmar
+msg_005,خانه,الرئيسية,Home,Ana sayfa,Inicio
+msg_006,تقویم,التقويم,Calendar,Takvim,Calendario
+msg_007,پروفایل,الملف الشخصي,Profile,Profil,Perfil
+msg_008,یادآوری‌ها,التذكيرات,Reminders,Hatırlatıcılar,Recordatorios
+msg_009,یادآوری وظایف و عادت‌ها,تذكيرات المهام والعادات,Task and habit reminders,Görev ve alışkanlık hatırlatıcıları,Recordatorios de tareas y hábitos
+msg_010,یادآوری وظیفه,تذكير بمهمة,Task reminder,Görev hatırlatıcısı,Recordatorio de tarea
+msg_011,یادآوری عادت,تذكير بعادة,Habit reminder,Alışkanlık hatırlatıcısı,Recordatorio de hábito
+msg_012,استراحت تمام شد,انتهت الاستراحة,Break is over,Mola bitti,Terminó el descanso
+msg_013,جلسه تمرکز تمام شد,انتهت جلسة التركيز,Focus session finished,Odak oturumu bitti,Terminó la sesión de concentración
+msg_014,وقت شروع دوباره است.,حان وقت البدء من جديد.,Time to start again.,Yeniden başlama zamanı.,Es hora de empezar de nuevo.
+msg_015,آفرین! برنامه را باز کنید تا جلسه ثبت شود.,أحسنت! افتح التطبيق لتسجيل الجلسة.,Well done! Open the app to record the session.,Aferin! Oturumu kaydetmek için uygulamayı açın.,¡Bien hecho! Abre la aplicación para registrar la sesión.
+msg_016,این فایل پشتیبان روزیار نیست.,هذا ليس ملف نسخة احتياطية لروزيار.,This is not a RoozYar backup file.,Bu bir RoozYar yedek dosyası değil.,Este no es un archivo de copia de seguridad de RoozYar.
+msg_017,نسخه فایل پشتیبان نامعتبر است.,إصدار ملف النسخة الاحتياطية غير صالح.,The backup file version is invalid.,Yedek dosyasının sürümü geçersiz.,La versión del archivo de copia de seguridad no es válida.
+msg_018,این پشتیبان با نسخه جدیدتری از برنامه ساخته شده است؛ ابتدا برنامه را به‌روزرسانی کنید.,أُنشئت هذه النسخة بإصدار أحدث من التطبيق؛ حدّث التطبيق أولاً.,This backup was made by a newer version of the app; please update the app first.,Bu yedek uygulamanın daha yeni bir sürümüyle alınmış; lütfen önce uygulamayı güncelleyin.,Esta copia fue creada con una versión más reciente de la aplicación; actualiza la aplicación primero.
+msg_019,فایل پشتیبان معتبر یا کامل نیست.,ملف النسخة الاحتياطية غير صالح أو غير مكتمل.,The backup file is invalid or incomplete.,Yedek dosyası geçersiz veya eksik.,El archivo de copia de seguridad no es válido o está incompleto.
+msg_020,فایل پشتیبان ناسازگار است (سابقه عادت بدون عادت).,ملف النسخة الاحتياطية غير متسق (سجل عادة بدون عادة).,The backup file is inconsistent (habit history without a habit).,Yedek dosyası tutarsız (alışkanlığı olmayan alışkanlık geçmişi).,El archivo de copia de seguridad es incoherente (historial de un hábito sin hábito).
+msg_021,فایل پشتیبان ناسازگار است (تاریخچه وظیفه بدون وظیفه).,ملف النسخة الاحتياطية غير متسق (سجل مهمة بدون مهمة).,The backup file is inconsistent (task history without a task).,Yedek dosyası tutarsız (görevi olmayan görev geçmişi).,El archivo de copia de seguridad es incoherente (historial de una tarea sin tarea).
+msg_022,فایل پشتیبان ناسازگار است (مایلستون بدون هدف).,ملف النسخة الاحتياطية غير متسق (مرحلة بدون هدف).,The backup file is inconsistent (milestone without a goal).,Yedek dosyası tutarsız (hedefi olmayan aşama).,El archivo de copia de seguridad es incoherente (hito sin objetivo).
+msg_023,در این بازه فعالیتی ثبت نشده است.,لم يُسجَّل أي نشاط في هذه الفترة.,No activity was recorded in this period.,Bu dönemde etkinlik kaydedilmedi.,No se registró actividad en este período.
+msg_024,%1$s وظیفه بیشتر از دوره قبل انجام دادید.,أنجزت %1$s مهمة أكثر من الفترة السابقة.,You completed %1$s more tasks than the previous period.,Önceki döneme göre %1$s görev daha fazla tamamladınız.,Completaste %1$s tareas más que en el período anterior.
+msg_025,%1$s وظیفه کمتر از دوره قبل انجام دادید.,أنجزت %1$s مهمة أقل من الفترة السابقة.,You completed %1$s fewer tasks than the previous period.,Önceki döneme göre %1$s görev daha az tamamladınız.,Completaste %1$s tareas menos que en el período anterior.
+msg_026,%1$s دقیقه بیشتر از دوره قبل تمرکز کردید.,ركّزت %1$s دقيقة أكثر من الفترة السابقة.,You focused %1$s more minutes than the previous period.,Önceki döneme göre %1$s dakika daha fazla odaklandınız.,Te concentraste %1$s minutos más que en el período anterior.
+msg_027,%1$s دقیقه کمتر از دوره قبل تمرکز کردید.,ركّزت %1$s دقيقة أقل من الفترة السابقة.,You focused %1$s fewer minutes than the previous period.,Önceki döneme göre %1$s dakika daha az odaklandınız.,Te concentraste %1$s minutos menos que en el período anterior.
+msg_028,بهترین پایبندی: «%1$s» با ٪%2$s.,"أفضل التزام: ""%1$s"" بنسبة %2$s%%.","Best adherence: ""%1$s"" at %2$s%%.","En iyi uyum: ""%1$s"", %%%2$s.","Mejor cumplimiento: ""%1$s"" con %2$s%%."
+msg_029,«%1$s» نیاز به توجه بیشتری دارد (٪%2$s).,"""%1$s"" يحتاج إلى مزيد من الاهتمام (%2$s%%).","""%1$s"" needs more attention (%2$s%%).","""%1$s"" daha fazla ilgi gerektiriyor (%%%2$s).","""%1$s"" necesita más atención (%2$s%%)."
+msg_030,وظیفه انجام شد,أُنجزت المهمة,Task completed,Görev tamamlandı,Tarea completada
+msg_031,هدف تعریف شد,أُنشئ الهدف,Goal created,Hedef oluşturuldu,Objetivo creado
+msg_032,هدف تکمیل شد,اكتمل الهدف,Goal completed,Hedef tamamlandı,Objetivo completado
+msg_033,جلسه تمرکز,جلسة تركيز,Focus session,Odak oturumu,Sesión de concentración
+msg_034,%1$s دقیقه,%1$s دقيقة,%1$s minutes,%1$s dakika,%1$s minutos
+msg_035,دستاورد جدید,إنجاز جديد,New achievement,Yeni başarı,Nuevo logro
+msg_036,در لحظه مهلت,عند الموعد,At the due time,Son tarihte,A la hora límite
+msg_037,۱۰ دقیقه قبل,قبل 10 دقائق,10 minutes before,10 dakika önce,10 minutos antes
+msg_038,۳۰ دقیقه قبل,قبل 30 دقيقة,30 minutes before,30 dakika önce,30 minutos antes
+msg_039,۱ ساعت قبل,قبل ساعة,1 hour before,1 saat önce,1 hora antes
+msg_040,۱ روز قبل,قبل يوم,1 day before,1 gün önce,1 día antes
+msg_041,%1$s دقیقه قبل,قبل %1$s دقيقة,%1$s minutes before,%1$s dakika önce,%1$s minutos antes
+msg_042,وظیفه انجام‌شده %1$s (فوری %2$s) • ,المهام المنجزة %1$s (عاجلة %2$s) • ,Tasks done %1$s (urgent %2$s) • ,Tamamlanan görevler %1$s (acil %2$s) • ,Tareas hechas %1$s (urgentes %2$s) • 
+msg_043,روز تکمیل عادت %1$s • یادداشت %2$s • ,أيام العادات المكتملة %1$s • مدخلات اليوميات %2$s • ,Habit days completed %1$s • journal entries %2$s • ,Tamamlanan alışkanlık günleri %1$s • günlük kayıtları %2$s • ,Días de hábito completados %1$s • entradas del diario %2$s • 
+msg_044,هر %1$s دقیقه تمرکز %2$s • ,كل %1$s دقيقة تركيز %2$s • ,Every %1$s focus minutes %2$s • ,Her %1$s odak dakikası %2$s • ,Cada %1$s minutos de concentración %2$s • 
+msg_045,مایلستون %1$s • هدف تکمیل‌شده %2$s. ,المراحل %1$s • الأهداف المكتملة %2$s. ,Milestones %1$s • goals completed %2$s. ,Aşamalar %1$s • tamamlanan hedefler %2$s. ,Hitos %1$s • objetivos completados %2$s. 
+msg_046,دستاوردها (%1$s از %2$s),الإنجازات (%1$s من %2$s),Achievements (%1$s of %2$s),Başarılar (%1$s / %2$s),Logros (%1$s de %2$s)
+msg_047,کسب‌شده در %1$s %2$s %3$s,تم الحصول عليه في %1$s %2$s %3$s,Earned on %1$s %2$s %3$s,%1$s %2$s %3$s tarihinde kazanıldı,Conseguido el %1$s de %2$s de %3$s
+msg_048,%1$s از %2$s,%1$s من %2$s,%1$s of %2$s,%1$s / %2$s,%1$s de %2$s
+msg_049,سطح %1$s,المستوى %1$s,Level %1$s,Seviye %1$s,Nivel %1$s
+msg_050,%1$s امتیاز,%1$s نقطة,%1$s points,%1$s puan,%1$s puntos
+msg_051,%1$s امتیاز تا سطح %2$s,%1$s نقطة للوصول إلى المستوى %2$s,%1$s points to level %2$s,%2$s. seviyeye %1$s puan,%1$s puntos para el nivel %2$s
+msg_052,خواندن دستاوردها ممکن نشد.,تعذّر تحميل الإنجازات.,Could not load achievements.,Başarılar yüklenemedi.,No se pudieron cargar los logros.
+msg_053,فرمان را بنویسید…,اكتب أمراً…,Type a command…,Bir komut yazın…,Escribe un comando…
+msg_054,لغو,إلغاء,Cancel,İptal,Cancelar
+msg_055,مشکلی پیش آمد و درخواست انجام نشد.,حدث خطأ ولم يتم تنفيذ الطلب.,Something went wrong and the request was not carried out.,Bir şeyler ters gitti ve istek gerçekleştirilmedi.,Algo salió mal y la solicitud no se llevó a cabo.
+msg_056,اجرای عملیات ناموفق بود. چیزی تغییر نکرده است یا باید دستی بررسی شود.,فشلت العملية. لم يتغير شيء، أو يلزم فحص يدوي.,"The operation failed. Nothing was changed, or it needs a manual check.",İşlem başarısız oldu. Hiçbir şey değişmedi ya da elle kontrol gerekiyor.,La operación falló. No se cambió nada o requiere una revisión manual.
+msg_057,لغو شد؛ تغییری اعمال نشد.,أُلغي؛ لم يتم أي تغيير.,Cancelled; nothing was changed.,İptal edildi; hiçbir şey değişmedi.,Cancelado; no se cambió nada.
+msg_058,می‌خواهم این کار را انجام بدهم:,أريد القيام بما يلي:,I want to do this:,Şunu yapmak istiyorum:,Quiero hacer esto:
+msg_059,ثبت وظیفه «%1$s»,"إنشاء المهمة ""%1$s""","Create task ""%1$s""","""%1$s"" görevini oluştur","Crear la tarea ""%1$s"""
+msg_060, با مهلت %1$s, بموعد %1$s, due %1$s, son tarih %1$s, con vencimiento %1$s
+msg_061, بدون مهلت, بدون موعد, with no due date, son tarihsiz, sin fecha límite
+msg_062,ثبت یادداشت: «%1$s»,"حفظ ملاحظة اليوميات: ""%1$s""","Save journal note: ""%1$s""","Günlük notunu kaydet: ""%1$s""","Guardar nota del diario: ""%1$s"""
+msg_063,وظیفه باز با عنوان شبیه «%1$s» پیدا نشد.,"لم يتم العثور على مهمة مفتوحة بعنوان قريب من ""%1$s"".","No open task with a title similar to ""%1$s"" was found.","""%1$s"" başlığına benzer açık görev bulunamadı.","No se encontró ninguna tarea abierta con un título parecido a ""%1$s""."
+msg_064,انتقال «%1$s» به %2$s,"نقل ""%1$s"" إلى %2$s","Move ""%1$s"" to %2$s","""%1$s"" görevini %2$s tarihine taşı","Mover ""%1$s"" a %2$s"
+msg_065,علامت‌زدن «%1$s» به‌عنوان انجام‌شده,"وضع علامة ""منجزة"" على ""%1$s""","Mark ""%1$s"" as done","""%1$s"" görevini tamamlandı olarak işaretle","Marcar ""%1$s"" como hecha"
+msg_066,امروز وظیفه‌ای ثبت نشده است.,لا توجد مهام مجدولة اليوم.,No tasks are scheduled for today.,Bugün için planlanmış görev yok.,No hay tareas programadas para hoy.
+msg_067,وظیفه عقب‌افتاده‌ای ندارید.,ليس لديك مهام متأخرة.,You have no overdue tasks.,Gecikmiş göreviniz yok.,No tienes tareas atrasadas.
+msg_068, — %1$s روز مانده, — بقي %1$s يوم, — %1$s days left, — %1$s gün kaldı, — quedan %1$s días
+msg_069, — %1$s روز گذشته از مهلت, — تأخرت %1$s يوم, — %1$s days past due, — %1$s gün gecikti, — %1$s días de retraso
+msg_070,• %1$s: ٪%2$s%3$s,• %1$s: %2$s%%%3$s,• %1$s: %2$s%%%3$s,• %1$s: %%%2$s%3$s,• %1$s: %2$s%%%3$s
+msg_071,• پایبندی عادت‌ها: %1$s,• الالتزام بالعادات: %1$s,• Habit adherence: %1$s,• Alışkanlık uyumu: %1$s,• Cumplimiento de hábitos: %1$s
+msg_072,وظیفه «%1$s» ثبت شد.,"أُنشئت المهمة ""%1$s"".","Task ""%1$s"" created.","""%1$s"" görevi oluşturuldu.","Se creó la tarea ""%1$s""."
+msg_073,ثبت وظیفه تأیید نشد؛ لطفاً لیست وظایف را بررسی کنید.,لم تُؤكَّد المهمة؛ يرجى مراجعة قائمة المهام.,The task was not confirmed; please check your task list.,Görev onaylanmadı; lütfen görev listenizi kontrol edin.,La tarea no fue confirmada; revisa tu lista de tareas.
+msg_074,یادداشت ثبت شد.,تم حفظ الملاحظة.,Note saved.,Not kaydedildi.,Nota guardada.
+msg_075,ثبت یادداشت تأیید نشد.,لم تُؤكَّد الملاحظة.,The note was not confirmed.,Not onaylanmadı.,La nota no fue confirmada.
+msg_076,«%1$s» به %2$s منتقل شد.,"نُقلت ""%1$s"" إلى %2$s.","""%1$s"" was moved to %2$s.","""%1$s"" görevi %2$s tarihine taşındı.","""%1$s"" se movió a %2$s."
+msg_077,انتقال تأیید نشد.,لم يُؤكَّد النقل.,The move was not confirmed.,Taşıma onaylanmadı.,El cambio de fecha no fue confirmado.
+msg_078,«%1$s» انجام‌شده ثبت شد.,"سُجّلت ""%1$s"" كمنجزة.","""%1$s"" was marked as done.","""%1$s"" tamamlandı olarak işaretlendi.","""%1$s"" se marcó como hecha."
+msg_079,تغییر وضعیت تأیید نشد.,لم يُؤكَّد تغيير الحالة.,The status change was not confirmed.,Durum değişikliği onaylanmadı.,El cambio de estado no fue confirmado.
+msg_080, (با تأیید شما), (بموافقتك), (with your approval), (onayınızla), (con tu aprobación)
+msg_081,امروز چه کارهایی دارم؟,ما المهام التي لدي اليوم؟,What do I have to do today?,Bugün ne yapmam gerekiyor?,¿Qué tengo que hacer hoy?
+msg_082,کارهای عقب‌افتاده‌ام را نشان بده,اعرض مهامي المتأخرة,Show my overdue tasks,Gecikmiş görevlerimi göster,Muestra mis tareas atrasadas
+msg_083,یک وظیفه جدید ثبت کن: خرید نان برای فردا,أنشئ مهمة جديدة: شراء الخبز لغد,Create a new task: buy bread for tomorrow,Yeni görev oluştur: yarın için ekmek al,Crea una tarea nueva: comprar pan para mañana
+msg_084,ارسال گزارش را برای فردا منتقل کن,انقل إرسال التقرير إلى الغد,Move sending the report to tomorrow,Raporu göndermeyi yarına taşı,Pasa el envío del informe a mañana
+msg_085,وضعیت اهدافم را بررسی کن,تحقق من حالة أهدافي,Check the status of my goals,Hedeflerimin durumunu kontrol et,Revisa el estado de mis objetivos
+msg_086,گزارش هفته را آماده کن,جهّز تقريري الأسبوعي,Prepare my weekly report,Haftalık raporumu hazırla,Prepara mi informe semanal
+msg_087,پشتیبان‌گیری,النسخ الاحتياطي,Backup,Yedekleme,Copia de seguridad
+msg_088,همه اطلاعات فقط روی همین گوشی است. برای جلوگیری از از دست رفتن داده‌ها (مثلاً با حذف برنامه) یک فایل پشتیبان بگیرید. فایل رمزنگاری نمی‌شود.,جميع البيانات على هذا الهاتف فقط. لتجنب فقدانها (مثلاً عند حذف التطبيق) أنشئ ملف نسخة احتياطية. الملف غير مشفّر.,"All data is only on this phone. To avoid losing it (for example if the app is uninstalled), make a backup file. The file is not encrypted.",Tüm veriler yalnızca bu telefondadır. Kaybetmemek için (örneğin uygulama silinirse) bir yedek dosyası oluşturun. Dosya şifrelenmez.,"Todos los datos están solo en este teléfono. Para no perderlos (por ejemplo, si se desinstala la aplicación), crea un archivo de copia de seguridad. El archivo no está cifrado."
+msg_089,تهیه پشتیبان,إنشاء نسخة احتياطية,Create backup,Yedek oluştur,Crear copia de seguridad
+msg_090,بازیابی از فایل,الاستعادة من ملف,Restore from file,Dosyadan geri yükle,Restaurar desde archivo
+msg_091,بازیابی اطلاعات,استعادة البيانات,Restore data,Verileri geri yükle,Restaurar datos
+msg_092,%1$s وظیفه، %2$s عادت، %3$s هدف، ,%1$s مهمة، %2$s عادة، %3$s هدف، ,"%1$s tasks, %2$s habits, %3$s goals, ","%1$s görev, %2$s alışkanlık, %3$s hedef, ","%1$s tareas, %2$s hábitos, %3$s objetivos, "
+msg_093,جایگزین کن,استبدال,Replace,Değiştir,Reemplazar
+msg_094,نسخه پشتیبان ذخیره شد. این فایل رمزنگاری نشده است؛ آن را جای امن نگه دارید.,تم حفظ النسخة الاحتياطية. هذا الملف غير مشفّر؛ احتفظ به في مكان آمن.,Backup saved. This file is not encrypted; keep it somewhere safe.,Yedek kaydedildi. Bu dosya şifrelenmemiştir; güvenli bir yerde saklayın.,Copia guardada. Este archivo no está cifrado; guárdalo en un lugar seguro.
+msg_095,ذخیره نسخه پشتیبان انجام نشد.,فشل حفظ النسخة الاحتياطية.,Saving the backup failed.,Yedek kaydedilemedi.,No se pudo guardar la copia de seguridad.
+msg_096,فایل بیش از حد بزرگ است.,الملف كبير جداً.,The file is too large.,Dosya çok büyük.,El archivo es demasiado grande.
+msg_097,خواندن فایل ممکن نشد.,تعذّرت قراءة الملف.,Could not read the file.,Dosya okunamadı.,No se pudo leer el archivo.
+msg_098,اطلاعات با موفقیت بازیابی شد.,تمت استعادة البيانات بنجاح.,Data restored successfully.,Veriler başarıyla geri yüklendi.,Datos restaurados correctamente.
+msg_099,بازیابی انجام نشد. اطلاعات فعلی دست‌نخورده مانده است.,فشلت الاستعادة. بياناتك الحالية لم تتغير.,Restore failed. Your current data is untouched.,Geri yükleme başarısız oldu. Mevcut verilerinize dokunulmadı.,La restauración falló. Tus datos actuales no se han tocado.
+msg_100,برنامه‌های %1$s %2$s %3$s,التطبيقات %1$s %2$s %3$s,Apps %1$s %2$s %3$s,Uygulamalar %1$s %2$s %3$s,Aplicaciones %1$s %2$s %3$s
+msg_101,%1$s مورد,%1$s عنصر,%1$s items,%1$s öğe,%1$s elementos
+msg_102,%1$s تا %2$s,من %1$s إلى %2$s,%1$s to %2$s,%1$s - %2$s,%1$s a %2$s
+msg_103,خواندن تقویم ممکن نشد.,تعذّر تحميل التقويم.,Could not load the calendar.,Takvim yüklenemedi.,No se pudo cargar el calendario.
+msg_104,این رویداد پیدا نشد.,لم يتم العثور على هذا الحدث.,This event was not found.,Bu etkinlik bulunamadı.,No se encontró este evento.
+msg_105,خواندن رویداد ممکن نشد.,تعذّر تحميل الحدث.,Could not load the event.,Etkinlik yüklenemedi.,No se pudo cargar el evento.
+msg_106,ذخیره‌سازی انجام نشد.,فشل الحفظ.,Saving failed.,Kaydetme başarısız oldu.,Error al guardar.
+msg_107,حذف انجام نشد.,فشل الحذف.,Deleting failed.,Silme başarısız oldu.,Error al eliminar.
+msg_108,پیشرفت، رویدادها، وظایف، عادت‌ها و اهداف.,التقدم والأحداث والمهام والعادات والأهداف.,"Progress, events, tasks, habits and goals.","İlerleme, etkinlikler, görevler, alışkanlıklar ve hedefler.","Progreso, eventos, tareas, hábitos y objetivos."
+msg_109,تمرکز و وظایف درسی در بالا، سپس اهداف، عادت‌ها و سطح.,التركيز والمهام الدراسية في الأعلى، ثم الأهداف والعادات والمستوى.,"Focus and study tasks at the top, then goals, habits and level.","Üstte odak ve ders görevleri, ardından hedefler, alışkanlıklar ve seviye.","Concentración y tareas de estudio arriba, luego objetivos, hábitos y nivel."
+msg_110,رویدادها و وظایف کاری در بالا، سپس پیشرفت، اهداف و تمرکز.,الأحداث ومهام العمل في الأعلى، ثم التقدم والأهداف والتركيز.,"Events and work tasks at the top, then progress, goals and focus.","Üstte etkinlikler ve iş görevleri, ardından ilerleme, hedefler ve odak.","Eventos y tareas de trabajo arriba, luego progreso, objetivos y concentración."
+msg_111,بازنشانی به چیدمان آماده «%1$s»,"إعادة الضبط إلى التخطيط الجاهز ""%1$s""","Reset to the ""%1$s"" preset layout","""%1$s"" hazır düzenine sıfırla","Restablecer al diseño predefinido ""%1$s"""
+msg_112,سلام,مرحباً,Hello,Merhaba,Hola
+msg_113,سلام %1$s,مرحباً %1$s,Hello %1$s,Merhaba %1$s,"Hola, %1$s"
+msg_114,همه وظایف,كل المهام,All tasks,Tüm görevler,Todas las tareas
+msg_115,شروع تمرکز,ابدأ التركيز,Start focus,Odaklanmaya başla,Empezar a concentrarme
+msg_116,همه اهداف,كل الأهداف,All goals,Tüm hedefler,Todos los objetivos
+msg_117,%1$s از %2$s وظیفه انجام شده است,أُنجزت %1$s من %2$s مهمة,%1$s of %2$s tasks done,%2$s görevden %1$s tanesi tamamlandı,%1$s de %2$s tareas hechas
+msg_118,%1$s وظیفه عقب‌افتاده,%1$s مهام متأخرة,%1$s overdue tasks,%1$s gecikmiş görev,%1$s tareas atrasadas
+msg_119,خواندن اطلاعات ممکن نشد.,تعذّر تحميل البيانات.,Could not load data.,Veriler yüklenemedi.,No se pudieron cargar los datos.
+msg_120,بدون وظیفه,بدون مهمة,No task,Görev yok,Sin tarea
+msg_121,بدون هدف,بدون هدف,No goal,Hedef yok,Sin objetivo
+msg_122,استراحت %1$s دقیقه,استراحة %1$s دقيقة,%1$s-minute break,%1$s dakikalık mola,Descanso de %1$s minutos
+msg_123,خواندن اطلاعات تمرکز ممکن نشد.,تعذّر تحميل بيانات التركيز.,Could not load focus data.,Odak verileri yüklenemedi.,No se pudieron cargar los datos de concentración.
+msg_124,مهلت: %1$s,الموعد: %1$s,Due: %1$s,Son tarih: %1$s,Vence: %1$s
+msg_125,مرحله جدید,خطوة جديدة,New step,Yeni adım,Nuevo paso
+msg_126,افزودن مرحله,إضافة خطوة,Add step,Adım ekle,Añadir paso
+msg_127,بازگشایی هدف,إعادة فتح الهدف,Reopen goal,Hedefi yeniden aç,Reabrir objetivo
+msg_128,تکمیل هدف,إكمال الهدف,Complete goal,Hedefi tamamla,Completar objetivo
+msg_129,خواندن هدف ممکن نشد.,تعذّر تحميل الهدف.,Could not load the goal.,Hedef yüklenemedi.,No se pudo cargar el objetivo.
+msg_130,این هدف پیدا نشد.,لم يتم العثور على هذا الهدف.,This goal was not found.,Bu hedef bulunamadı.,No se encontró este objetivo.
+msg_131,%1$s روز مانده,بقي %1$s يوم,%1$s days left,%1$s gün kaldı,quedan %1$s días
+msg_132,مهلت امروز است,الموعد اليوم,Due today,Son tarih bugün,Vence hoy
+msg_133,%1$s روز گذشته,تأخر %1$s يوم,%1$s days overdue,%1$s gün gecikti,%1$s días de retraso
+msg_134,تکمیل‌شده (%1$s),مكتمل (%1$s),Completed (%1$s),Tamamlanan (%1$s),Completados (%1$s)
+msg_135,%1$s هدف فعال • %2$s تکمیل‌شده,%1$s أهداف نشطة • %2$s مكتملة,%1$s active goals • %2$s completed,%1$s aktif hedef • %2$s tamamlandı,%1$s objetivos activos • %2$s completados
+msg_136,%1$s از %2$s مایلستون,%1$s من %2$s مراحل,%1$s of %2$s milestones,%2$s aşamadan %1$s tanesi,%1$s de %2$s hitos
+msg_137,خواندن اهداف ممکن نشد.,تعذّر تحميل الأهداف.,Could not load goals.,Hedefler yüklenemedi.,No se pudieron cargar los objetivos.
+msg_138,این عادت پیدا نشد.,لم يتم العثور على هذه العادة.,This habit was not found.,Bu alışkanlık bulunamadı.,No se encontró este hábito.
+msg_139,خواندن عادت ممکن نشد.,تعذّر تحميل العادة.,Could not load the habit.,Alışkanlık yüklenemedi.,No se pudo cargar el hábito.
+msg_140,هنوز عادتی ندارید,ليس لديك عادات بعد,You have no habits yet,Henüz alışkanlığınız yok,Aún no tienes hábitos
+msg_141,با دکمه «عادت جدید» اولین عادت را بسازید.,"استخدم زر ""عادة جديدة"" لإنشاء عادتك الأولى.","Use the ""New habit"" button to create your first habit.","İlk alışkanlığınızı oluşturmak için ""Yeni alışkanlık"" düğmesini kullanın.","Usa el botón ""Nuevo hábito"" para crear tu primer hábito."
+msg_142,%1$s از %2$s عادت انجام شده,أُنجزت %1$s من %2$s عادة,%1$s of %2$s habits done,%2$s alışkanlıktan %1$s tanesi tamamlandı,%1$s de %2$s hábitos hechos
+msg_143,%1$s روز پیاپی,%1$s أيام متتالية,%1$s days in a row,%1$s gün üst üste,%1$s días seguidos
+msg_144,امروز نیست,ليست اليوم,Not today,Bugün değil,Hoy no
+msg_145,افزودن,إضافة,Add,Ekle,Añadir
+msg_146,پایبندی ۳۰ روز اخیر: ٪%1$s,الالتزام خلال آخر 30 يوماً: %1$s%%,Adherence over the last 30 days: %1$s%%,Son 30 gündeki uyum: %%%1$s,Cumplimiento en los últimos 30 días: %1$s%%
+msg_147,خواندن عادت‌ها ممکن نشد.,تعذّر تحميل العادات.,Could not load habits.,Alışkanlıklar yüklenemedi.,No se pudieron cargar los hábitos.
+msg_148,%1$s واژه • %2$s دقیقه مطالعه,%1$s كلمة • %2$s دقيقة قراءة,%1$s words • %2$s min read,%1$s kelime • %2$s dk okuma,%1$s palabras • %2$s min de lectura
+msg_149,بدون حال‌وهوا,بدون مزاج,No mood,Ruh hali yok,Sin estado de ánimo
+msg_150,این یادداشت پیدا نشد.,لم يتم العثور على هذا المدخل.,This entry was not found.,Bu kayıt bulunamadı.,No se encontró esta entrada.
+msg_151,، ,، ,", ",", ",", "
+msg_152,خواندن یادداشت ممکن نشد.,تعذّر تحميل المدخل.,Could not load the entry.,Kayıt yüklenemedi.,No se pudo cargar la entrada.
+msg_153,هنوز یادداشتی ندارید,ليس لديك مدخلات بعد,You have no entries yet,Henüz kaydınız yok,Aún no tienes entradas
+msg_154,با دکمه «یادداشت جدید» اولین یادداشت را بنویسید. همه چیز فقط روی گوشی شما می‌ماند.,"استخدم زر ""مدخل جديد"" لكتابة أول مدخل. كل شيء يبقى على هاتفك فقط.","Use the ""New entry"" button to write your first entry. Everything stays only on your phone.","İlk kaydınızı yazmak için ""Yeni kayıt"" düğmesini kullanın. Her şey yalnızca telefonunuzda kalır.","Usa el botón ""Nueva entrada"" para escribir tu primera entrada. Todo se queda solo en tu teléfono."
+msg_155,بدون عنوان,بدون عنوان,Untitled,Başlıksız,Sin título
+msg_156,%1$s کلمه • %2$s دقیقه مطالعه,%1$s كلمة • %2$s دقيقة قراءة,%1$s words • %2$s min read,%1$s kelime • %2$s dk okuma,%1$s palabras • %2$s min de lectura
+msg_157,خواندن یادداشت‌ها ممکن نشد.,تعذّر تحميل المدخلات.,Could not load entries.,Kayıtlar yüklenemedi.,No se pudieron cargar las entradas.
+msg_158,%1$s ساعت,%1$s ساعة,%1$s hours,%1$s saat,%1$s horas
+msg_159,%1$s ساعت و %2$s دقیقه,%1$s ساعة و%2$s دقيقة,%1$s hours and %2$s minutes,%1$s saat %2$s dakika,%1$s horas y %2$s minutos
+msg_160,از %1$s,من %1$s,From %1$s,%1$s itibarıyla,Desde %1$s
+msg_161,تا %1$s,حتى %1$s,Until %1$s,%1$s'e kadar,Hasta %1$s
+msg_162,زمان آزاد باقی‌مانده: %1$s,الوقت الحر المتبقي: %1$s,Free time left: %1$s,Kalan boş zaman: %1$s,Tiempo libre restante: %1$s
+msg_163,جا نشد (%1$s),لم يتسع (%1$s),Did not fit (%1$s),Sığmadı (%1$s),No cupo (%1$s)
+msg_164,عقب‌افتاده‌ها (%1$s),متأخرة (%1$s),Overdue (%1$s),Gecikmiş (%1$s),Atrasadas (%1$s)
+msg_165,انتقال به امروز,نقل إلى اليوم,Move to today,Bugüne taşı,Mover a hoy
+msg_166,انتقال به فردا,نقل إلى الغد,Move to tomorrow,Yarına taşı,Mover a mañana
+msg_167,افزودن به وظایف,إضافة إلى المهام,Add to tasks,Görevlere ekle,Añadir a tareas
+msg_168,وظیفه با ساعت ثابت,مهمة بوقت ثابت,Fixed-time task,Sabit saatli görev,Tarea con hora fija
+msg_169,پیشنهاد,اقتراح,Suggestion,Öneri,Sugerencia
+msg_170,%1$s وظیفه (%2$s) • %3$s رویداد,%1$s مهام (%2$s) • %3$s أحداث,%1$s tasks (%2$s) • %3$s events,%1$s görev (%2$s) • %3$s etkinlik,%1$s tareas (%2$s) • %3$s eventos
+msg_171,ساخت برنامه ممکن نشد.,تعذّر إنشاء الخطة.,Could not build the plan.,Plan oluşturulamadı.,No se pudo crear el plan.
+msg_172,؟,؟,?,?,?
+msg_173,کاربر روزیار,مستخدم روزيار,RoozYar user,RoozYar kullanıcısı,Usuario de RoozYar
+msg_174,نسخه %1$s,الإصدار %1$s,Version %1$s,Sürüm %1$s,Versión %1$s
+msg_175,خواندن اطلاعات پروفایل ممکن نشد.,تعذّر تحميل بيانات الملف الشخصي.,Could not load profile data.,Profil verileri yüklenemedi.,No se pudieron cargar los datos del perfil.
+msg_176,مقایسه با %1$s,مقارنة مع %1$s,Compared with %1$s,%1$s ile karşılaştırma,Comparado con %1$s
+msg_177,دیروز,أمس,Yesterday,Dün,Ayer
+msg_178,هفته قبل,الأسبوع الماضي,Last week,Geçen hafta,La semana pasada
+msg_179,۳۰ روز قبل,قبل 30 يوماً,30 days ago,30 gün önce,Hace 30 días
+msg_180,بدون تغییر,بلا تغيير,No change,Değişiklik yok,Sin cambios
+msg_181,ساخت گزارش ممکن نشد.,تعذّر إنشاء التقرير.,Could not build the report.,Rapor oluşturulamadı.,No se pudo crear el informe.
+msg_182,بدون یادآوری,بدون تذكير,No reminder,Hatırlatıcı yok,Sin recordatorio
+msg_183,نامشخص,غير معروف,Unknown,Bilinmiyor,Desconocido
+msg_184,این وظیفه پیدا نشد.,لم يتم العثور على هذه المهمة.,This task was not found.,Bu görev bulunamadı.,No se encontró esta tarea.
+msg_185,خواندن وظیفه ممکن نشد.,تعذّر تحميل المهمة.,Could not load the task.,Görev yüklenemedi.,No se pudo cargar la tarea.
+msg_186,ویرایش,تعديل,Edit,Düzenle,Editar
+msg_187,فوری,عاجل,Urgent,Acil,Urgente
+msg_188,مهم,مهم,Important,Önemli,Importante
+msg_189,عادی,عادي,Normal,Normal,Normal
+msg_190,%1$s، %2$s,%1$s، %2$s,"%1$s, %2$s","%1$s, %2$s","%1$s, %2$s"
+msg_191,هنوز وظیفه‌ای ندارید,ليس لديك مهام بعد,You have no tasks yet,Henüz göreviniz yok,Aún no tienes tareas
+msg_192,با دکمه «وظیفه جدید» اولین وظیفه را ثبت کنید.,"استخدم زر ""مهمة جديدة"" لإضافة مهمتك الأولى.","Use the ""New task"" button to add your first task.","İlk görevinizi eklemek için ""Yeni görev"" düğmesini kullanın.","Usa el botón ""Nueva tarea"" para añadir tu primera tarea."
+msg_193,همه دسته‌ها,كل التصنيفات,All categories,Tüm kategoriler,Todas las categorías
+msg_194,«%1$s» برای همیشه حذف می‌شود.,"سيتم حذف ""%1$s"" نهائياً.","""%1$s"" will be deleted permanently.","""%1$s"" kalıcı olarak silinecek.","""%1$s"" se eliminará de forma permanente."
+msg_195,%1$s از %2$s وظیفه انجام شده,أُنجزت %1$s من %2$s مهمة,%1$s of %2$s tasks done,%2$s görevden %1$s tanesi tamamlandı,%1$s de %2$s tareas hechas
+msg_196,خواندن وظایف ممکن نشد.,تعذّر تحميل المهام.,Could not load tasks.,Görevler yüklenemedi.,No se pudieron cargar las tareas.
+msg_197,هنوز چیزی ثبت نشده,لم يُسجَّل شيء بعد,Nothing recorded yet,Henüz bir şey kaydedilmedi,Aún no hay nada registrado
+msg_198,وظایف انجام‌شده، یادداشت‌ها، جلسه‌های تمرکز، اهداف و دستاوردهای شما اینجا به ترتیب زمان نمایش داده می‌شوند.,تظهر هنا مهامك المنجزة وملاحظاتك وجلسات التركيز والأهداف والإنجازات بترتيب زمني.,"Your completed tasks, notes, focus sessions, goals and achievements appear here in time order.","Tamamladığınız görevler, notlar, odak oturumları, hedefler ve başarılar burada zaman sırasıyla görünür.","Aquí aparecen en orden cronológico tus tareas completadas, notas, sesiones de concentración, objetivos y logros."
+msg_199,%1$s، %2$s %3$s %4$s,%1$s، %2$s %3$s %4$s,"%1$s, %2$s %3$s %4$s","%1$s, %2$s %3$s %4$s","%1$s, %2$s %3$s %4$s"
+msg_200,خواندن خط زمانی ممکن نشد.,تعذّر تحميل الخط الزمني.,Could not load the timeline.,Zaman çizelgesi yüklenemedi.,No se pudo cargar la cronología.
+msg_201,خواندن اطلاعات ممکن نشد,تعذّر تحميل البيانات,Could not load data,Veriler yüklenemedi,No se pudieron cargar los datos
+msg_202,روزیار • %1$s,روزيار • %1$s,RoozYar • %1$s,RoozYar • %1$s,RoozYar • %1$s
+msg_203,و %1$s مورد دیگر,و%1$s أخرى,and %1$s more,ve %1$s tane daha,y %1$s más
+msg_204,امروز وظیفه‌ای ندارید,ليس لديك مهام اليوم,You have no tasks today,Bugün göreviniz yok,No tienes tareas hoy
+msg_205,وظایف امروز: %1$s از %2$s,مهام اليوم: %1$s من %2$s,Today's tasks: %1$s of %2$s,Bugünün görevleri: %2$s içinde %1$s,Tareas de hoy: %1$s de %2$s
+msg_206,عادت‌ها: %1$s از %2$s,العادات: %1$s من %2$s,Habits: %1$s of %2$s,Alışkanlıklar: %2$s içinde %1$s,Hábitos: %1$s de %2$s
+ach_first_task_title,اولین قدم,الخطوة الأولى,First step,İlk adım,Primer paso
+ach_first_task_desc,اولین وظیفه را انجام دهید,أنجز مهمتك الأولى,Complete your first task,İlk görevinizi tamamlayın,Completa tu primera tarea
+ach_tasks_10_title,ده وظیفه,عشر مهام,Ten tasks,On görev,Diez tareas
+ach_tasks_10_desc,۱۰ وظیفه انجام دهید,أنجز 10 مهام,Complete 10 tasks,10 görev tamamlayın,Completa 10 tareas
+ach_tasks_50_title,پنجاه وظیفه,خمسون مهمة,Fifty tasks,Elli görev,Cincuenta tareas
+ach_tasks_50_desc,۵۰ وظیفه انجام دهید,أنجز 50 مهمة,Complete 50 tasks,50 görev tamamlayın,Completa 50 tareas
+ach_tasks_100_title,صد وظیفه,مئة مهمة,One hundred tasks,Yüz görev,Cien tareas
+ach_tasks_100_desc,۱۰۰ وظیفه انجام دهید,أنجز 100 مهمة,Complete 100 tasks,100 görev tamamlayın,Completa 100 tareas
+ach_habit_streak_7_title,یک هفته پیوسته,أسبوع متواصل,A week in a row,Üst üste bir hafta,Una semana seguida
+ach_habit_streak_7_desc,یک عادت را ۷ روز پیاپی انجام دهید,أنجز عادة 7 أيام متتالية,Complete a habit 7 days in a row,Bir alışkanlığı 7 gün üst üste yapın,Cumple un hábito 7 días seguidos
+ach_habit_streak_30_title,یک ماه پیوسته,شهر متواصل,A month in a row,Üst üste bir ay,Un mes seguido
+ach_habit_streak_30_desc,یک عادت را ۳۰ روز پیاپی انجام دهید,أنجز عادة 30 يوماً متتالية,Complete a habit 30 days in a row,Bir alışkanlığı 30 gün üst üste yapın,Cumple un hábito 30 días seguidos
+ach_habit_days_30_title,سی روز عادت,ثلاثون يوم عادة,Thirty habit days,Otuz alışkanlık günü,Treinta días de hábito
+ach_habit_days_30_desc,در مجموع ۳۰ بار هدف روزانه یک عادت را کامل کنید,حقّق الهدف اليومي لعادة 30 مرة في المجموع,Reach a habit's daily target 30 times in total,Bir alışkanlığın günlük hedefine toplamda 30 kez ulaşın,Alcanza la meta diaria de un hábito 30 veces en total
+ach_journal_1_title,اولین یادداشت,أول مدخل,First entry,İlk kayıt,Primera entrada
+ach_journal_1_desc,اولین یادداشت ژورنال را بنویسید,اكتب أول مدخل في اليوميات,Write your first journal entry,İlk günlük kaydınızı yazın,Escribe tu primera entrada del diario
+ach_journal_10_title,ده یادداشت,عشرة مدخلات,Ten entries,On kayıt,Diez entradas
+ach_journal_10_desc,۱۰ یادداشت بنویسید,اكتب 10 مدخلات,Write 10 entries,10 kayıt yazın,Escribe 10 entradas
+ach_journal_30_title,سی یادداشت,ثلاثون مدخلاً,Thirty entries,Otuz kayıt,Treinta entradas
+ach_journal_30_desc,۳۰ یادداشت بنویسید,اكتب 30 مدخلاً,Write 30 entries,30 kayıt yazın,Escribe 30 entradas
+ach_focus_60_title,یک ساعت تمرکز,ساعة من التركيز,One hour of focus,Bir saat odak,Una hora de concentración
+ach_focus_60_desc,در مجموع ۶۰ دقیقه تمرکز کنید,ركّز 60 دقيقة في المجموع,Focus for 60 minutes in total,Toplamda 60 dakika odaklanın,Concéntrate 60 minutos en total
+ach_focus_600_title,ده ساعت تمرکز,عشر ساعات من التركيز,Ten hours of focus,On saat odak,Diez horas de concentración
+ach_focus_600_desc,در مجموع ۶۰۰ دقیقه تمرکز کنید,ركّز 600 دقيقة في المجموع,Focus for 600 minutes in total,Toplamda 600 dakika odaklanın,Concéntrate 600 minutos en total
+ach_focus_3000_title,پنجاه ساعت تمرکز,خمسون ساعة من التركيز,Fifty hours of focus,Elli saat odak,Cincuenta horas de concentración
+ach_focus_3000_desc,در مجموع ۳۰۰۰ دقیقه تمرکز کنید,ركّز 3000 دقيقة في المجموع,Focus for 3000 minutes in total,Toplamda 3000 dakika odaklanın,Concéntrate 3000 minutos en total
+ach_milestones_5_title,مرحله به مرحله,خطوة بخطوة,Step by step,Adım adım,Paso a paso
+ach_milestones_5_desc,۵ مایلستون را کامل کنید,أكمل 5 مراحل,Complete 5 milestones,5 aşama tamamlayın,Completa 5 hitos
+ach_goal_1_title,هدف محقق‌شده,هدف محقَّق,Goal achieved,Hedefe ulaşıldı,Objetivo logrado
+ach_goal_1_desc,اولین هدف را تکمیل کنید,أكمل هدفك الأول,Complete your first goal,İlk hedefinizi tamamlayın,Completa tu primer objetivo
+ach_goals_5_title,پنج هدف,خمسة أهداف,Five goals,Beş hedef,Cinco objetivos
+ach_goals_5_desc,۵ هدف را تکمیل کنید,أكمل 5 أهداف,Complete 5 goals,5 hedef tamamlayın,Completa 5 objetivos
+weekday_sat,شنبه,السبت,Saturday,Cumartesi,Sábado
+weekday_sun,یکشنبه,الأحد,Sunday,Pazar,Domingo
+weekday_mon,دوشنبه,الاثنين,Monday,Pazartesi,Lunes
+weekday_tue,سه‌شنبه,الثلاثاء,Tuesday,Salı,Martes
+weekday_wed,چهارشنبه,الأربعاء,Wednesday,Çarşamba,Miércoles
+weekday_thu,پنجشنبه,الخميس,Thursday,Perşembe,Jueves
+weekday_fri,جمعه,الجمعة,Friday,Cuma,Viernes
+date_separator,،,،,",",",",","
+calendar_title,نوع تقویم,نوع التقويم,Calendar type,Takvim türü,Tipo de calendario
+calendar_auto,خودکار (بر اساس زبان),تلقائي (حسب اللغة),Automatic (by language),Otomatik (dile göre),Automático (según el idioma)
+calendar_jalali,شمسی (جلالی),الهجري الشمسي (الجلالي),Solar Hijri (Jalali),Güneş Hicri (Celali),Hégira solar (yalali)
+calendar_gregorian,میلادی,ميلادي,Gregorian,Miladi,Gregoriano
+calendar_hijri,هجری قمری,هجري قمري,Hijri (lunar),Hicri (ay),Hégira (lunar)
+lang_more,دانلود زبان‌های بیشتر…,تنزيل المزيد من اللغات…,Download more languages…,Daha fazla dil indir…,Descargar más idiomas…
+lang_download_title,زبان‌های قابل دانلود,اللغات المتاحة للتنزيل,Available languages,Kullanılabilir diller,Idiomas disponibles
+lang_download,دانلود,تنزيل,Download,İndir,Descargar
+lang_delete,حذف,حذف,Remove,Kaldır,Quitar
+lang_installed,نصب‌شده,مثبّتة,Installed,Yüklü,Instalado
+lang_failed,دانلود ناموفق بود. اتصال اینترنت را بررسی کنید.,فشل التنزيل. تحقق من الاتصال بالإنترنت.,Download failed. Check your internet connection.,İndirme başarısız oldu. İnternet bağlantınızı kontrol edin.,La descarga falló. Comprueba tu conexión a internet.
+lang_loading,در حال دریافت فهرست…,جارٍ تحميل القائمة…,Loading the list…,Liste yükleniyor…,Cargando la lista…
+lang_none,زبان دیگری برای دانلود وجود ندارد.,لا توجد لغات أخرى للتنزيل.,No other languages are available to download.,İndirilebilecek başka dil yok.,No hay otros idiomas disponibles para descargar.
+lang_close,بستن,إغلاق,Close,Kapat,Cerrar
+lang_note,فقط متن‌های زبان دانلود می‌شود؛ اطلاعات شما هرگز ارسال نمی‌شود.,يتم تنزيل نصوص اللغة فقط؛ لا تُرسل بياناتك أبداً.,Only the language texts are downloaded; your data is never sent.,Yalnızca dil metinleri indirilir; verileriniz asla gönderilmez.,Solo se descargan los textos del idioma; tus datos nunca se envían.
