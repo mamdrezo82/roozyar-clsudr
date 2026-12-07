@@ -57,7 +57,7 @@ jobs:
           curl -s -m 20 "$URL/health" >> $OUT; echo >> $OUT
           echo "--- /v1/plan" >> $OUT
           TODAY=$(date -u +%F)
-          curl -s -m 60 -w "\nHTTP %{http_code}\n" "$URL/v1/plan" -H 'content-type: application/json' \
+          curl -s -m 150 -w "\nHTTP %{http_code} in %{time_total}s\n" "$URL/v1/plan" -H 'content-type: application/json' \
             -d "{\"installId\":\"3f0c2a52-8d1e-4b7a-9c1f-0a1b2c3d4e5f\",\"locale\":\"fa\",\"today\":\"$TODAY\",\"message\":\"من کنکوری هستم و هدفم قبولی در رشته پزشکی است. هر روز حدود ۴ ساعت وقت آزاد دارم.\"}" >> $OUT || true
 
       - name: Record the result in the repo
