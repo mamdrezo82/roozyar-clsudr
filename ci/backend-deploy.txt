@@ -1,8 +1,8 @@
-commit: 217d3fae779c9f360d29940c03761287c7f153fb
-Mon Dec  7 12:23:03 UTC 2026
+commit: cb550d95f3d52da5028df35a359668c4f22e05e0
+Mon Dec  7 12:26:21 UTC 2026
 url: https://roozyar-api.gmrp28311.workers.dev
 --- /health
 {"ok":true}
 --- /v1/plan
-{"error":"model_unavailable"}
+{"error":"model_unavailable","detail":"model_no_json"}
 HTTP 502
