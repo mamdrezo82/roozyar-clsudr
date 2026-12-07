@@ -74,7 +74,7 @@ export default {
       return json(200, { plan });
     } catch (e) {
       // details stay out of the response unless DEBUG_ERRORS is on
-      const detail = env.DEBUG_ERRORS === 'true' ? String((e as Error)?.message ?? e).slice(0, 400) : undefined;
+      const detail = env.DEBUG_ERRORS === 'true' ? String((e as Error)?.message ?? e).slice(0, 900) : undefined;
       return json(502, { error: 'model_unavailable', detail });
     }
   },

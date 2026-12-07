@@ -38,5 +38,10 @@ export async function proposePlanWorkersAi(a: WorkersAiArgs): Promise<unknown> {
     max_tokens: 3000,
     response_format: { type: 'json_schema', json_schema: { name: 'plan', schema: PLAN_TOOL.input_schema } },
   });
-  return extractJson(result);
+  try {
+    return extractJson(result);
+  } catch (e) {
+    // The shape of the result is included so it can be fixed; the caller only shows it when DEBUG_ERRORS is on.
+    throw new Error(`${(e as Error).message}: ${JSON.stringify(result).slice(0, 700)}`);
+  }
 }
