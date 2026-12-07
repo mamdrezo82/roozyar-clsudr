@@ -46,3 +46,4 @@ curl -s https://<آدرس>/v1/plan -H 'content-type: application/json' -d '{"ins
 
 ## پرداخت
 اشتراک و تأیید خرید جدا و بعداً اضافه می‌شود (Google Play Billing / بازار / مایکت با تأیید رسید سمت سرور).
+
