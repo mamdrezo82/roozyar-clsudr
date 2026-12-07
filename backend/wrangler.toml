@@ -20,7 +20,6 @@ DAILY_PER_IP = "30"
 DAILY_GLOBAL = "2000"
 # "off" while developing. "enforce" requires Play Integrity verification (not implemented yet: see README).
 INTEGRITY_MODE = "off"
-DEBUG_ERRORS = "true"   # temporary: remove after the first successful run
 
 # Only if you ever switch to PROVIDER = "anthropic" (and MODEL = "claude-haiku-5-5"):
 #   npx wrangler secret put ANTHROPIC_API_KEY

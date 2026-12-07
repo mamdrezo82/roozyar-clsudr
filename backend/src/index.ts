@@ -67,7 +67,13 @@ export default {
         raw = await proposePlan({ apiKey: env.ANTHROPIC_API_KEY, model: env.MODEL ?? 'claude-haiku-5-5', locale, today, timezone, message });
       } else {
         if (!env.AI) return json(503, { error: 'not_configured' });
-        raw = await proposePlanWorkersAi({ ai: env.AI, model: env.MODEL ?? '@cf/openai/gpt-oss-120b', locale, today, timezone, message });
+        const args = { ai: env.AI, model: env.MODEL ?? '@cf/openai/gpt-oss-120b', locale, today, timezone, message };
+        try {
+          raw = await proposePlanWorkersAi(args);
+        } catch (e) {
+          if (!String((e as Error)?.message).startsWith('model_no_json')) throw e;
+          raw = await proposePlanWorkersAi(args);          // open models sometimes answer without JSON: one retry
+        }
       }
       const plan = sanitizePlan(raw, today);
       if (!plan.goals.length && !plan.habits.length && !plan.tasks.length) return json(502, { error: 'empty_plan' });

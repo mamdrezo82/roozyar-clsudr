@@ -62,6 +62,13 @@ describe('Workers AI provider', () => {
     expect((await res.json() as any).plan.tasks[0].title).toBe('Study');
   });
 
+  it('retries once when the first answer has no JSON', async () => {
+    const run = vi.fn().mockResolvedValueOnce({ response: 'no json here' }).mockResolvedValueOnce({ response: plan });
+    const res = await worker.fetch(post(good), env({ PROVIDER: 'workers-ai', AI: { run } }));
+    expect(res.status).toBe(200);
+    expect(run).toHaveBeenCalledTimes(2);
+  });
+
   it('returns 502 on unusable output and 503 when the AI binding is missing', async () => {
     expect((await worker.fetch(post(good), env({ PROVIDER: 'workers-ai', AI: ai({ response: 'sorry, no' }) }))).status).toBe(502);
     expect((await worker.fetch(post(good), env({ PROVIDER: 'workers-ai' }))).status).toBe(503);
