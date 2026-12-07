@@ -1,0 +1,74 @@
+name: Backend (Cloudflare Worker)
+
+on:
+  push:
+    paths: ['backend/**', '.github/workflows/backend.yml']
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - name: Typecheck and tests
+        run: |
+          npx tsc --noEmit
+          npx vitest run
+
+      - name: Deploy and smoke test (only when the Cloudflare secrets exist)
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' && github.ref == 'refs/heads/main' }}
+        run: |
+          set -o pipefail
+          mkdir -p ../ci
+          OUT=../ci/backend-deploy.txt
+          { echo "commit: ${GITHUB_SHA}"; date -u; } > $OUT
+
+          # 1) find or create the KV namespace used for rate limits, and put its id into wrangler.toml
+          ID=$(npx wrangler kv namespace list 2>/dev/null | python3 -c "import sys,json; l=json.load(sys.stdin); print(next((x['id'] for x in l if x['title'].endswith('LIMITS')),''))" || true)
+          if [ -z "$ID" ]; then
+            npx wrangler kv namespace create LIMITS 2>&1 | tee kv.log
+            ID=$(grep -oE '[0-9a-f]{32}' kv.log | head -1)
+          fi
+          [ -n "$ID" ] || { echo "KV namespace id not found" | tee -a $OUT; exit 1; }
+          sed -i "s/REPLACE_WITH_KV_ID/$ID/" wrangler.toml
+
+          # 2) deploy
+          npx wrangler deploy 2>&1 | tee deploy.log
+          URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "url: $URL" >> $OUT
+          [ -n "$URL" ] || { echo "no workers.dev url in deploy output" >> $OUT; tail -20 deploy.log >> $OUT; exit 1; }
+
+          # 3) smoke test
+          echo "--- /health" >> $OUT
+          curl -s -m 20 "$URL/health" >> $OUT; echo >> $OUT
+          echo "--- /v1/plan" >> $OUT
+          TODAY=$(date -u +%F)
+          curl -s -m 60 -w "\nHTTP %{http_code}\n" "$URL/v1/plan" -H 'content-type: application/json' \
+            -d "{\"installId\":\"3f0c2a52-8d1e-4b7a-9c1f-0a1b2c3d4e5f\",\"locale\":\"fa\",\"today\":\"$TODAY\",\"message\":\"من کنکوری هستم و هدفم قبولی در رشته پزشکی است. هر روز حدود ۴ ساعت وقت آزاد دارم.\"}" >> $OUT || true
+
+      - name: Record the result in the repo
+        if: ${{ always() && env.CLOUDFLARE_API_TOKEN != '' && github.ref == 'refs/heads/main' }}
+        working-directory: .
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f ci/backend-deploy.txt || true
+          git diff --cached --quiet || (git commit -m "chore: record backend deploy result [skip ci]" && git pull --rebase -q && git push) || true
+
+      - name: Reminder when secrets are missing
+        if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
+        run: echo "CLOUDFLARE_API_TOKEN is not set, so only typecheck and tests ran."
