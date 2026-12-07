@@ -15,7 +15,7 @@ object LangPacks {
     private const val MAX_BYTES = 2_000_000
     private const val NAME_KEY = "_name"
     private val CODE = Regex("[a-z]{2,3}")
-    private val FORMAT_SPEC = Regex("%(?:\\d\\$s|%)")
+    private val FORMAT_SPEC = Regex("%(?:\\d\\$" + "s|%)")
 
     data class Remote(val code: String, val name: String)
 
