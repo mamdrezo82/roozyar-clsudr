@@ -1,8 +1,8 @@
-commit: 7ae2df8b6fc9658cc3a0fa3b8d4d8b6fbf59250a
-Mon Dec  7 12:38:07 UTC 2026
+commit: e58123d6bf70979b3a8226187a8aacfc38b6c44c
+Mon Dec  7 12:41:33 UTC 2026
 url: https://roozyar-api.gmrp28311.workers.dev
 --- /health
 {"ok":true}
 --- /v1/plan
-{"error":"model_unavailable"}
-HTTP 502 in 42.596285s
+{"error":"model_unavailable","detail":"model_no_json: {\"id\":\"chatcmpl-b45df9ae-ab75-412a-a056-a6fc01e38498\",\"object\":\"chat.completion\",\"created\":1796647341,\"model\":\"@cf/openai/gpt-oss-120b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"summary\\\": \\\"برنامهٔ ۲ هفته‌ای برای آماده‌سازی کنکور پزشکی با ۴ ساعت مطالعهٔ هدفمند در روز، تمرین تست، آزمون شبیه‌سازی و حفظ سلامت.\\\",\\n  \\\"goals\\\": [\\n    {\\n      \\\"title\\\": \\\"قبولی در رشته پزشکی\\\",\\n      \\\"description\\\": \\\"به دست آوردن نمرهٔ لازم برای پذیرش در رشته پزشکی در کنکور سراسری.\\\"\\n    ,\\n      \\\"category\\\": \\\"ACADEMIC\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"تقویت مهارت‌های مطالعه و زمان‌بندی\\\",\\n      \\\"description\\\": \\\"بهبود تکنیک‌های حل مسئله، مرور منظم و مدیریت زمان در طول دو"}
+HTTP 502 in 84.788865s
