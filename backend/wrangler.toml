@@ -1,0 +1,19 @@
+name = "roozyar-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Rate-limit counters. Create with:  npx wrangler kv namespace create LIMITS
+# and paste the printed id below.
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "REPLACE_WITH_KV_ID"
+
+[vars]
+MODEL = "claude-haiku-5-5"
+DAILY_PER_INSTALL = "10"
+DAILY_PER_IP = "30"
+DAILY_GLOBAL = "2000"
+# "off" while developing. "enforce" requires Play Integrity verification (not implemented yet: see README).
+INTEGRITY_MODE = "off"
+
+# Secret (never put it in this file):  npx wrangler secret put ANTHROPIC_API_KEY
