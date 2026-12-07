@@ -67,7 +67,8 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -f ci/backend-deploy.txt || true
-          git diff --cached --quiet || (git commit -m "chore: record backend deploy result [skip ci]" && git pull --rebase -q && git push) || true
+          git checkout -- backend/wrangler.toml || true
+          git diff --cached --quiet || (git commit -m "chore: record backend deploy result [skip ci]" && git pull --rebase --autostash -q && git push) || echo "could not push the deploy result"
 
       - name: Reminder when secrets are missing
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
