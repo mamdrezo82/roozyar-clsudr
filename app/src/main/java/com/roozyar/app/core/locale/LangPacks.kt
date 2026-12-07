@@ -106,6 +106,7 @@ object LangPacks {
     internal fun sameFormat(expected: String, actual: String): Boolean {
         fun specs(s: String) = FORMAT_SPEC.findAll(s).map { it.value }.filter { it != "%%" }.sorted().toList()
         if (specs(expected) != specs(actual)) return false
-        return actual.replace(FORMAT_SPEC, "").none { it == '%' }
+        // A text that is never formatted (no placeholders) may contain a plain '%'.
+        return specs(expected).isEmpty() || actual.replace(FORMAT_SPEC, "").none { it == '%' }
     }
 }
