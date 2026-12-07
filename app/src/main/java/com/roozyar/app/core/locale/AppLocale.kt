@@ -8,11 +8,15 @@ import java.util.Locale
 data class AppLanguage(val code: String, val nativeName: String)
 
 object AppLocale {
-    val supported = listOf(
+    /** Languages built into the app (a values-<code> folder exists). */
+    val bundled = listOf(
         AppLanguage("fa", "فارسی"),
         AppLanguage("en", "English"),
         AppLanguage("ar", "العربية"),
     )
+
+    /** Bundled languages plus the ones the user downloaded. */
+    fun available(context: Context): List<AppLanguage> = bundled + LangPacks.installed(context)
 
     private const val PREFS = "roozyar_locale"
     private const val KEY = "language"
@@ -35,12 +39,32 @@ object AppLocale {
 
     fun saved(context: Context): String {
         val code = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-        return if (supported.any { it.code == code }) code!! else DEFAULT
+        return if (code != null && (bundled.any { it.code == code } || LangPacks.isInstalled(context, code))) code else DEFAULT
     }
 
     fun save(context: Context, code: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, code).apply()
         currentCode = code
+        invalidate()
+    }
+
+    @Volatile private var appCache: Pair<String, Context>? = null
+
+    fun invalidate() { appCache = null }
+
+    /** Cached [wrap] for the application context; used by code that has no Activity. */
+    fun wrapApp(base: Context): Context {
+        val code = saved(base)
+        appCache?.let { if (it.first == code) return it.second }
+        return wrap(base).also { appCache = code to it }
+    }
+
+    internal fun bundledContext(base: Context, code: String): Context {
+        val locale = Locale.forLanguageTag(code)
+        val config = Configuration(base.resources.configuration)
+        config.setLocale(locale)
+        config.setLayoutDirection(locale)
+        return base.createConfigurationContext(config)
     }
 
     /** Wraps a context so resources and layout direction follow the chosen language. */
@@ -50,9 +74,12 @@ object AppLocale {
         loadCalendar(base)
         val locale = Locale.forLanguageTag(code)
         Locale.setDefault(locale)
-        val config = Configuration(base.resources.configuration)
-        config.setLocale(locale)
-        config.setLayoutDirection(locale)
-        return base.createConfigurationContext(config)
+        val localized = bundledContext(base, code)
+        if (bundled.any { it.code == code }) return localized
+        val pack = LangPacks.load(base, code) ?: return bundledContext(base, "en")
+        val resources = PackResources(localized.resources, pack, bundledContext(base, "en").resources, locale)
+        return object : android.content.ContextWrapper(localized) {
+            override fun getResources(): android.content.res.Resources = resources
+        }
     }
 }

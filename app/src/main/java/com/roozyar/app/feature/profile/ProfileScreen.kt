@@ -111,7 +111,7 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                 Text(stringResource(R.string.language_title), style = MaterialTheme.typography.titleMedium)
                 val langContext = LocalContext.current
                 val currentLang = com.roozyar.app.core.locale.AppLocale.saved(langContext)
-                com.roozyar.app.core.locale.AppLocale.supported.forEach { lang ->
+                com.roozyar.app.core.locale.AppLocale.available(langContext).forEach { lang ->
                     androidx.compose.material3.TextButton(onClick = {
                         if (lang.code != currentLang) {
                             com.roozyar.app.core.locale.AppLocale.save(langContext, lang.code)
@@ -121,6 +121,12 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                         Text(lang.nativeName + if (lang.code == currentLang) "  ✓" else "")
                     }
                 }
+
+                var showLangPacks by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+                androidx.compose.material3.TextButton(onClick = { showLangPacks = true }) {
+                    Text(stringResource(R.string.lang_more))
+                }
+                if (showLangPacks) LanguagePacksDialog(onDismiss = { showLangPacks = false })
 
                 Text(stringResource(R.string.calendar_title), style = MaterialTheme.typography.titleMedium)
                 val calChoice = com.roozyar.app.core.locale.AppLocale.calendarChoice

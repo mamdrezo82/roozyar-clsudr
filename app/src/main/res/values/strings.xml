@@ -553,4 +553,14 @@
     <string name="calendar_jalali">شمسی (جلالی)</string>
     <string name="calendar_gregorian">میلادی</string>
     <string name="calendar_hijri">هجری قمری</string>
+    <string name="lang_more">دانلود زبان‌های بیشتر…</string>
+    <string name="lang_download_title">زبان‌های قابل دانلود</string>
+    <string name="lang_download">دانلود</string>
+    <string name="lang_delete">حذف</string>
+    <string name="lang_installed">نصب‌شده</string>
+    <string name="lang_failed">دانلود ناموفق بود. اتصال اینترنت را بررسی کنید.</string>
+    <string name="lang_loading">در حال دریافت فهرست…</string>
+    <string name="lang_none">زبان دیگری برای دانلود وجود ندارد.</string>
+    <string name="lang_close">بستن</string>
+    <string name="lang_note">فقط متن‌های زبان دانلود می‌شود؛ اطلاعات شما هرگز ارسال نمی‌شود.</string>
 </resources>

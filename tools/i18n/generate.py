@@ -13,6 +13,9 @@ CSV = os.path.join(ROOT, 'tools', 'i18n', 'translations.csv')
 RES = os.path.join(ROOT, 'app', 'src', 'main', 'res')
 PACKS = os.path.join(ROOT, 'lang-packs')
 DEFAULT = 'fa'   # lives in res/values (the fallback language)
+BUNDLED = ['fa', 'en', 'ar']   # built into the app; every other column is download-only
+NAMES = {'fa': 'فارسی', 'en': 'English', 'ar': 'العربية', 'tr': 'Türkçe', 'es': 'Español', 'ur': 'اردو',
+         'fr': 'Français', 'de': 'Deutsch', 'ru': 'Русский', 'hi': 'हिन्दी'}
 
 
 def xml_dir(code):
@@ -70,11 +73,15 @@ def do_generate():
             out.append(f'    <string name="{r["key"]}">{escape(v)}</string>')
             pack[r['key']] = v
         out.append('</resources>')
-        os.makedirs(xml_dir(code), exist_ok=True)
-        open(os.path.join(xml_dir(code), 'strings.xml'), 'w', encoding='utf8').write('\n'.join(out) + '\n')
+        if code in BUNDLED:
+            os.makedirs(xml_dir(code), exist_ok=True)
+            open(os.path.join(xml_dir(code), 'strings.xml'), 'w', encoding='utf8').write('\n'.join(out) + '\n')
+        pack['_name'] = NAMES.get(code, code)
         os.makedirs(PACKS, exist_ok=True)
         json.dump(pack, open(os.path.join(PACKS, f'{code}.json'), 'w', encoding='utf8'),
                   ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump({'languages': [{'code': c, 'name': NAMES.get(c, c)} for c in langs if c not in BUNDLED]},
+              open(os.path.join(PACKS, 'index.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print('generated', len(rows), 'keys for', langs)
     for p in problems:
         print('WARNING', p)

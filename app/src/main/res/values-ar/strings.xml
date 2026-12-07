@@ -553,4 +553,14 @@
     <string name="calendar_jalali">الهجري الشمسي (الجلالي)</string>
     <string name="calendar_gregorian">ميلادي</string>
     <string name="calendar_hijri">هجري قمري</string>
+    <string name="lang_more">تنزيل المزيد من اللغات…</string>
+    <string name="lang_download_title">اللغات المتاحة للتنزيل</string>
+    <string name="lang_download">تنزيل</string>
+    <string name="lang_delete">حذف</string>
+    <string name="lang_installed">مثبّتة</string>
+    <string name="lang_failed">فشل التنزيل. تحقق من الاتصال بالإنترنت.</string>
+    <string name="lang_loading">جارٍ تحميل القائمة…</string>
+    <string name="lang_none">لا توجد لغات أخرى للتنزيل.</string>
+    <string name="lang_close">إغلاق</string>
+    <string name="lang_note">يتم تنزيل نصوص اللغة فقط؛ لا تُرسل بياناتك أبداً.</string>
 </resources>

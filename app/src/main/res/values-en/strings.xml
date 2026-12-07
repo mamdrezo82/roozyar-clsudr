@@ -553,4 +553,14 @@
     <string name="calendar_jalali">Solar Hijri (Jalali)</string>
     <string name="calendar_gregorian">Gregorian</string>
     <string name="calendar_hijri">Hijri (lunar)</string>
+    <string name="lang_more">Download more languages…</string>
+    <string name="lang_download_title">Available languages</string>
+    <string name="lang_download">Download</string>
+    <string name="lang_delete">Remove</string>
+    <string name="lang_installed">Installed</string>
+    <string name="lang_failed">Download failed. Check your internet connection.</string>
+    <string name="lang_loading">Loading the list…</string>
+    <string name="lang_none">No other languages are available to download.</string>
+    <string name="lang_close">Close</string>
+    <string name="lang_note">Only the language texts are downloaded; your data is never sent.</string>
 </resources>

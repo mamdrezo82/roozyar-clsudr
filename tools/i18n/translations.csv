@@ -553,3 +553,13 @@ calendar_auto,خودکار (بر اساس زبان),تلقائي (حسب الل�
 calendar_jalali,شمسی (جلالی),الهجري الشمسي (الجلالي),Solar Hijri (Jalali)
 calendar_gregorian,میلادی,ميلادي,Gregorian
 calendar_hijri,هجری قمری,هجري قمري,Hijri (lunar)
+lang_more,دانلود زبان‌های بیشتر…,تنزيل المزيد من اللغات…,Download more languages…
+lang_download_title,زبان‌های قابل دانلود,اللغات المتاحة للتنزيل,Available languages
+lang_download,دانلود,تنزيل,Download
+lang_delete,حذف,حذف,Remove
+lang_installed,نصب‌شده,مثبّتة,Installed
+lang_failed,دانلود ناموفق بود. اتصال اینترنت را بررسی کنید.,فشل التنزيل. تحقق من الاتصال بالإنترنت.,Download failed. Check your internet connection.
+lang_loading,در حال دریافت فهرست…,جارٍ تحميل القائمة…,Loading the list…
+lang_none,زبان دیگری برای دانلود وجود ندارد.,لا توجد لغات أخرى للتنزيل.,No other languages are available to download.
+lang_close,بستن,إغلاق,Close
+lang_note,فقط متن‌های زبان دانلود می‌شود؛ اطلاعات شما هرگز ارسال نمی‌شود.,يتم تنزيل نصوص اللغة فقط؛ لا تُرسل بياناتك أبداً.,Only the language texts are downloaded; your data is never sent.

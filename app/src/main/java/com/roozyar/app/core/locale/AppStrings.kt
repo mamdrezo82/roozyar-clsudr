@@ -21,7 +21,7 @@ object AppStrings {
     fun get(@StringRes id: Int, vararg args: Any): String {
         resolver?.let { return it(id, args) }
         val base = appContext ?: return JvmFallback.get(id, args)
-        val ctx = AppLocale.wrap(base)
+        val ctx = AppLocale.wrapApp(base)
         return if (args.isEmpty()) ctx.getString(id) else ctx.getString(id, *args)
     }
 }
