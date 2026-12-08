@@ -75,6 +75,7 @@ object Routes {
     const val TIMELINE = "timeline"
     const val PLANNER = "planner"
     const val ASSISTANT = "assistant"
+    const val AI_PLAN = "ai_plan"
     const val REPORT = "report"
     const val DASHBOARD_CUSTOMIZE = "dashboard_customize"
     const val PROFILE_EDIT = "profile_edit"
@@ -115,7 +116,7 @@ private val topLevelDestinations = listOf(
 )
 
 /** Screens opened from the Hub keep the Hub tab highlighted. */
-private val hubChildren = setOf(Routes.TASKS, Routes.HABITS, Routes.JOURNAL, Routes.FOCUS, Routes.ACHIEVEMENTS, Routes.TIMELINE, Routes.REPORT, Routes.PLANNER, Routes.ASSISTANT)
+private val hubChildren = setOf(Routes.TASKS, Routes.HABITS, Routes.JOURNAL, Routes.FOCUS, Routes.ACHIEVEMENTS, Routes.TIMELINE, Routes.REPORT, Routes.PLANNER, Routes.ASSISTANT, Routes.AI_PLAN)
 
 /** Full-screen forms hide the bottom bar. */
 private val formPrefixes = listOf("task_edit", "habit_edit", "goal_edit", "journal_edit", "event_edit", "profile_edit")
@@ -280,7 +281,10 @@ fun RoozYarRoot() {
                 )
             }
             composable(Routes.ASSISTANT) {
-                AssistantScreen(onBack = { navController.popBackStack() })
+                AssistantScreen(onBack = { navController.popBackStack() }, onOpenAiPlan = { navController.navigate(Routes.AI_PLAN) })
+            }
+            composable(Routes.AI_PLAN) {
+                com.roozyar.app.feature.ai.AiPlanScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.PLANNER) {
                 PlannerScreen(onBack = { navController.popBackStack() }, onEditTask = { navController.navigate(Routes.taskEdit(it)) })

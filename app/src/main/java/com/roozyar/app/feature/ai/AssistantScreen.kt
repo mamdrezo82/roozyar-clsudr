@@ -45,7 +45,7 @@ import com.roozyar.app.core.design.RoozYarCard
 import com.roozyar.app.core.design.RoozYarTopBar
 
 @Composable
-fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltViewModel()) {
+fun AssistantScreen(onBack: () -> Unit, onOpenAiPlan: () -> Unit = {}, viewModel: AssistantViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scheme = MaterialTheme.colorScheme
     val listState = rememberLazyListState()
@@ -68,6 +68,10 @@ fun AssistantScreen(onBack: () -> Unit, viewModel: AssistantViewModel = hiltView
                 color = scheme.secondary,
             )
         }
+        androidx.compose.material3.FilledTonalButton(
+            onClick = onOpenAiPlan,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        ) { Text(stringResource(R.string.ai_plan_title)) }
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
