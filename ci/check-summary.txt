@@ -1,4 +1,4 @@
-commit: d6ad20da8367a0508bd8aa2730915653afb62f8e
+commit: 3495184b7096cd42b49d8b2c4620bcf7889e0ff0
 release build (R8): OK
 ---- lint
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/build.gradle.kts:19: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
@@ -64,8 +64,8 @@ release build (R8): OK
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:32: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/AppLocale.kt:46: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/data/ai/CloudPlanClient.kt:40: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
-/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/data/ai/CloudPlanClient.kt:44: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/privacy/CloudConsent.kt:14: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+/home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/data/ai/CloudPlanClient.kt:45: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
 0 errors, 65 warnings
    ```
 
