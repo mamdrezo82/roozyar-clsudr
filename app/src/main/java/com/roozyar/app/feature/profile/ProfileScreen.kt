@@ -109,6 +109,27 @@ fun ProfileScreen(onEdit: () -> Unit, onOpenAchievements: () -> Unit, viewModel:
                 Text(stringResource(R.string.profile_screen_14), style = MaterialTheme.typography.titleMedium)
                 BackupSection()
 
+                Text(stringResource(R.string.privacy_ai_title), style = MaterialTheme.typography.titleMedium)
+                val privacyContext = LocalContext.current
+                var aiConsent by androidx.compose.runtime.remember {
+                    androidx.compose.runtime.mutableStateOf(com.roozyar.app.core.privacy.CloudConsent.isGranted(privacyContext))
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.privacy_ai_switch), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    androidx.compose.material3.Switch(
+                        checked = aiConsent,
+                        onCheckedChange = {
+                            aiConsent = it
+                            com.roozyar.app.core.privacy.CloudConsent.set(privacyContext, it)
+                        },
+                    )
+                }
+                Text(
+                    stringResource(R.string.privacy_ai_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
                 Text(stringResource(R.string.language_title), style = MaterialTheme.typography.titleMedium)
                 val langContext = LocalContext.current
                 val currentLang = com.roozyar.app.core.locale.AppLocale.saved(langContext)

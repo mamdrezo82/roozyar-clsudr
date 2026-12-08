@@ -46,7 +46,7 @@ class AiPlanViewModel @Inject constructor(
     fun submit() {
         val s = _ui.value
         if (!s.canSubmit) return
-        if (!s.consent) { _ui.update { it.copy(askConsent = true) }; return }
+        if (!client.hasConsent()) { _ui.update { it.copy(consent = false, askConsent = true) }; return }
         _ui.update { it.copy(loading = true, error = null, plan = null) }
         viewModelScope.launch {
             when (val r = client.requestPlan(s.input)) {

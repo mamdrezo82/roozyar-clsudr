@@ -588,4 +588,7 @@
     <string name="ai_plan_err_offline">لا يوجد اتصال بالإنترنت.</string>
     <string name="ai_plan_err_invalid">لم تكن استجابة الخدمة صالحة. عدّل طلبك قليلاً وحاول مجدداً.</string>
     <string name="ai_plan_err_create">فشل إنشاء العناصر.</string>
+    <string name="privacy_ai_title">الذكاء الاصطناعي والإنترنت</string>
+    <string name="privacy_ai_switch">السماح بإرسال طلبات التخطيط بالذكاء الاصطناعي عبر الإنترنت</string>
+    <string name="privacy_ai_desc">يُرسل فقط النص الذي تكتبه لكل طلب (مع اللغة وتاريخ اليوم). لا يُرسل شيء ما دام هذا الخيار متوقفاً. تنزيل اللغات يجلب ملف الترجمة فقط ولا يرسل شيئاً منك.</string>
 </resources>

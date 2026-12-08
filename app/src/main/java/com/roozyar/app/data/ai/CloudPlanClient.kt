@@ -2,6 +2,7 @@ package com.roozyar.app.data.ai
 
 import android.content.Context
 import com.roozyar.app.core.locale.AppLocale
+import com.roozyar.app.core.privacy.CloudConsent
 import com.roozyar.app.domain.ai.cloud.ProposedPlan
 import com.roozyar.app.domain.ai.cloud.parseProposedPlan
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -36,8 +37,8 @@ class CloudPlanClient @Inject constructor(
 
     private val prefs get() = context.getSharedPreferences("roozyar_cloud", Context.MODE_PRIVATE)
 
-    fun hasConsent(): Boolean = prefs.getBoolean("ai_plan_consent", false)
-    fun setConsent(value: Boolean) = prefs.edit().putBoolean("ai_plan_consent", value).apply()
+    fun hasConsent(): Boolean = CloudConsent.isGranted(context)
+    fun setConsent(value: Boolean) = CloudConsent.set(context, value)
 
     /** A random id (not linked to any account) that lets the server count requests per install. */
     private fun installId(): String =
