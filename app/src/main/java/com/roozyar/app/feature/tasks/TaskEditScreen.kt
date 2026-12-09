@@ -1,5 +1,7 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.compose.material3.Icon
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.outlined.Close
 
