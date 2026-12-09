@@ -1,4 +1,4 @@
-commit: 3495184b7096cd42b49d8b2c4620bcf7889e0ff0
+commit: 5d73b3518f3bece1894c382cf9a6ce428afb63ed
 release build (R8): OK
 ---- lint
 /home/runner/work/roozyar-clsudr/roozyar-clsudr/app/build.gradle.kts:19: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
