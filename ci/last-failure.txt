@@ -1,8 +1,7 @@
-commit: 1c423d301d04a75ae01d7e57d3607b190219bcbc
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/core/locale/LangPacks.kt:18:48 Unresolved reference 's'.
-e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/profile/ProfileScreen.kt:125:35 Type 'MutableState<Boolean>' has no method 'setValue(Nothing?, KMutableProperty0<*>, Boolean)', so it cannot serve as a delegate for var (read-write property).
+commit: 501637d64c0b75d8894b3922db96e2765a39e91f
 > Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/roozyar-clsudr/roozyar-clsudr/app/src/main/java/com/roozyar/app/feature/tasks/TaskEditScreen.kt:197:25 Unresolved reference 'Icon'.
 * What went wrong:
 Execution failed for task ':app:compileDebugKotlin'.
 org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
-BUILD FAILED in 54s
+BUILD FAILED in 46s
