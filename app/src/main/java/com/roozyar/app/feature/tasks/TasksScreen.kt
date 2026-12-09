@@ -142,6 +142,7 @@ fun TasksScreen(
                                 onToggle = { viewModel.onToggle(task) },
                                 onClick = { onEditTask(task.id) },
                                 onDelete = { viewModel.onDeleteRequest(task) },
+                                subtaskProgress = state.subtasks[task.id],
                             )
                         }
                     }

@@ -17,6 +17,7 @@ interface BackupDao {
     @Query("SELECT * FROM user_profile") suspend fun profiles(): List<UserProfileEntity>
     @Query("SELECT * FROM task_events") suspend fun taskEvents(): List<TaskEventEntity>
     @Query("SELECT * FROM action_log") suspend fun actionLog(): List<ActionLogEntity>
+    @Query("SELECT * FROM subtasks") suspend fun subtasks(): List<SubtaskEntity>
     @Query("SELECT * FROM focus_sessions") suspend fun focusSessions(): List<FocusSessionEntity>
     @Query("SELECT * FROM achievements_unlocked") suspend fun unlockedAchievements(): List<UnlockedAchievementEntity>
 
@@ -24,6 +25,7 @@ interface BackupDao {
     @Query("DELETE FROM habits") suspend fun clearHabits()
     @Query("DELETE FROM milestones") suspend fun clearMilestones()
     @Query("DELETE FROM goals") suspend fun clearGoals()
+    @Query("DELETE FROM subtasks") suspend fun clearSubtasks()
     @Query("DELETE FROM tasks") suspend fun clearTasks()
     @Query("DELETE FROM journal_entries") suspend fun clearJournal()
     @Query("DELETE FROM events") suspend fun clearEvents()
@@ -34,6 +36,7 @@ interface BackupDao {
     @Query("DELETE FROM achievements_unlocked") suspend fun clearUnlockedAchievements()
 
     @Insert suspend fun insertTasks(items: List<TaskEntity>)
+    @Insert suspend fun insertSubtasks(items: List<SubtaskEntity>)
     @Insert suspend fun insertHabits(items: List<HabitEntity>)
     @Insert suspend fun insertHabitLogs(items: List<HabitLogEntity>)
     @Insert suspend fun insertGoals(items: List<GoalEntity>)

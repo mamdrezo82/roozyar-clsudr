@@ -591,4 +591,8 @@
     <string name="privacy_ai_title">AI and internet</string>
     <string name="privacy_ai_switch">Allow sending AI planning requests over the internet</string>
     <string name="privacy_ai_desc">Only the text you write for each request is sent (with the language and today\'s date). Nothing is sent while this is off. Downloading languages only fetches the translation file and sends nothing about you.</string>
+    <string name="checklist_title">Checklist</string>
+    <string name="checklist_add">Add item</string>
+    <string name="checklist_item_hint">Item</string>
+    <string name="checklist_remove">Remove item</string>
 </resources>

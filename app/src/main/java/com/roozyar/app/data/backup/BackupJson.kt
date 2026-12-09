@@ -1,5 +1,7 @@
 package com.roozyar.app.data.backup
 
+import com.roozyar.app.core.database.SubtaskEntity
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
 
@@ -74,6 +76,9 @@ object BackupJson {
         put("taskEvents", array(s.taskEvents) { e ->
             JSONObject().put("id", e.id).put("taskId", e.taskId).put("type", e.type).put("at", e.atEpochMillis)
                 .putN("fromDue", e.fromDueEpochMillis).putN("toDue", e.toDueEpochMillis)
+        })
+        put("subtasks", array(s.subtasks) { t ->
+            JSONObject().put("id", t.id).put("taskId", t.taskId).put("title", t.title).put("done", t.done).put("position", t.position)
         })
         put("actionLog", array(s.actionLog) { a ->
             JSONObject().put("id", a.id).put("at", a.atEpochMillis).put("source", a.source).put("toolId", a.toolId)
@@ -158,6 +163,9 @@ object BackupJson {
                 taskEvents = list(root, "taskEvents") { o ->
                     TaskEventEntity(o.getLong("id"), o.getLong("taskId"), o.getString("type"), o.getLong("at"), o.nLong("fromDue"), o.nLong("toDue"))
                 },
+                subtasks = list(root, "subtasks") { o ->
+                    SubtaskEntity(o.getLong("id"), o.getLong("taskId"), o.getString("title"), o.getBoolean("done"), o.getInt("position"))
+                },
                 actionLog = list(root, "actionLog") { o ->
                     ActionLogEntity(
                         id = o.getLong("id"), atEpochMillis = o.getLong("at"), source = o.getString("source"), toolId = o.getString("toolId"),
@@ -178,6 +186,7 @@ object BackupJson {
         val goalIds = s.goals.map { it.id }.toSet()
         if (s.habitLogs.any { it.habitId !in habitIds }) throw BackupFormatException(AppStrings.get(R.string.msg_020))
         val taskIds = s.tasks.map { it.id }.toSet()
+        if (s.subtasks.any { it.taskId !in taskIds }) throw BackupFormatException(AppStrings.get(R.string.msg_021))
         if (s.taskEvents.any { it.taskId !in taskIds }) throw BackupFormatException(AppStrings.get(R.string.msg_021))
         if (s.milestones.any { it.goalId !in goalIds }) throw BackupFormatException(AppStrings.get(R.string.msg_022))
     }

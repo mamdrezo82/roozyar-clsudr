@@ -1,5 +1,7 @@
 package com.roozyar.app.di
 
+import com.roozyar.app.core.database.SubtaskDao
+
 import android.content.Context
 import androidx.room.Room
 import com.roozyar.app.core.database.ActionLogDao
@@ -35,6 +37,7 @@ object DatabaseModule {
     @Provides fun provideFocusDao(db: RoozYarDatabase): FocusDao = db.focusDao()
     @Provides fun provideTaskHistoryDao(db: RoozYarDatabase): TaskHistoryDao = db.taskHistoryDao()
     @Provides fun provideActionLogDao(db: RoozYarDatabase): ActionLogDao = db.actionLogDao()
+    @Provides fun provideSubtaskDao(db: RoozYarDatabase): SubtaskDao = db.subtaskDao()
     @Provides fun provideBackupDao(db: RoozYarDatabase): BackupDao = db.backupDao()
     @Provides fun provideEventDao(db: RoozYarDatabase): EventDao = db.eventDao()
     @Provides fun provideJournalDao(db: RoozYarDatabase): JournalDao = db.journalDao()

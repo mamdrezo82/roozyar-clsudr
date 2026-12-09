@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material.icons.outlined.Close
+
 import com.roozyar.app.core.date.DateText
 
 import com.roozyar.app.core.locale.AppStrings
@@ -177,6 +180,25 @@ fun TaskEditScreen(
                     labelOf = { id -> if (id == null) AppStrings.get(R.string.msg_121) else state.goals.firstOrNull { it.id == id }?.title ?: "" },
                 )
             }
+        }
+
+        FormSection(stringResource(R.string.checklist_title), Icons.Outlined.Flag) {
+            state.subtasks.forEachIndexed { index, item ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Checkbox(checked = item.done, onCheckedChange = { viewModel.onSubtaskDone(index, it) })
+                    androidx.compose.material3.OutlinedTextField(
+                        value = item.title,
+                        onValueChange = { viewModel.onSubtaskTitle(index, it) },
+                        modifier = Modifier.weight(1f),
+                        placeholder = { Text(stringResource(R.string.checklist_item_hint)) },
+                        singleLine = true,
+                    )
+                    androidx.compose.material3.IconButton(onClick = { viewModel.onSubtaskRemove(index) }) {
+                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.checklist_remove))
+                    }
+                }
+            }
+            androidx.compose.material3.TextButton(onClick = viewModel::onSubtaskAdd) { Text(stringResource(R.string.checklist_add)) }
         }
 
         state.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }

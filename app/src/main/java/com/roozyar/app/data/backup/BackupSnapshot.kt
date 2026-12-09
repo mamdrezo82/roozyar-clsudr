@@ -8,6 +8,7 @@ import com.roozyar.app.core.database.HabitEntity
 import com.roozyar.app.core.database.HabitLogEntity
 import com.roozyar.app.core.database.JournalEntryEntity
 import com.roozyar.app.core.database.MilestoneEntity
+import com.roozyar.app.core.database.SubtaskEntity
 import com.roozyar.app.core.database.TaskEntity
 import com.roozyar.app.core.database.TaskEventEntity
 import com.roozyar.app.core.database.UnlockedAchievementEntity
@@ -27,4 +28,5 @@ data class BackupSnapshot(
     val achievements: List<UnlockedAchievementEntity> = emptyList(),
     val taskEvents: List<TaskEventEntity> = emptyList(),
     val actionLog: List<ActionLogEntity> = emptyList(),
+    val subtasks: List<SubtaskEntity> = emptyList(),
 )

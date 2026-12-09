@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.domain.model.SubtaskProgress
+import com.roozyar.app.domain.repository.SubtaskRepository
+
 import com.roozyar.app.R
 import com.roozyar.app.core.locale.AppStrings
 
@@ -37,6 +40,7 @@ data class TasksUiState(
     val pendingDelete: Task? = null,
     val now: Instant = Instant.EPOCH,
     val zone: ZoneId = ZoneId.systemDefault(),
+    val subtasks: Map<Long, SubtaskProgress> = emptyMap(),
 )
 
 @HiltViewModel
@@ -44,6 +48,7 @@ class TasksViewModel @Inject constructor(
     observeTasks: ObserveTasksUseCase,
     private val setTaskStatus: SetTaskStatusUseCase,
     private val deleteTask: DeleteTaskUseCase,
+    subtaskRepository: SubtaskRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -52,7 +57,7 @@ class TasksViewModel @Inject constructor(
     private val pendingDelete = MutableStateFlow<Task?>(null)
     private val category = MutableStateFlow<TaskCategory?>(null)
 
-    val uiState: StateFlow<TasksUiState> = combine(observeTasks(), query, filter, pendingDelete, category) { all, q, f, pending, cat ->
+    private val base = combine(observeTasks(), query, filter, pendingDelete, category) { all, q, f, pending, cat ->
         val now = clock.instant()
         val zone = clock.zone
         TasksUiState(
@@ -68,6 +73,8 @@ class TasksViewModel @Inject constructor(
             zone = zone,
         )
     }
+
+    val uiState: StateFlow<TasksUiState> = combine(base, subtaskRepository.observeProgress()) { state, progress -> state.copy(subtasks = progress) }
         .catch { emit(TasksUiState(isLoading = false, error = AppStrings.get(R.string.msg_196))) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TasksUiState())
 

@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.domain.model.SubtaskProgress
+import com.roozyar.app.core.common.toPersianDigits
+
 import com.roozyar.app.core.locale.AppStrings
 
 import androidx.compose.ui.res.stringResource
@@ -76,6 +79,7 @@ fun TaskItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     onDelete: (() -> Unit)? = null,
+    subtaskProgress: SubtaskProgress? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     val done = task.status == TaskStatus.DONE
@@ -126,6 +130,13 @@ fun TaskItem(
                         }
                         if (task.category != TaskCategory.NONE) {
                             Text(task.category.label, style = MaterialTheme.typography.labelSmall, color = scheme.tertiary)
+                        }
+                        if (subtaskProgress != null && subtaskProgress.total > 0) {
+                            Text(
+                                "☑ ${subtaskProgress.done.toPersianDigits()}/${subtaskProgress.total.toPersianDigits()}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (subtaskProgress.isComplete) scheme.primary else scheme.onSurfaceVariant,
+                            )
                         }
                         if (task.repeat != TaskRepeat.NONE) {
                             Icon(Icons.Outlined.Repeat, contentDescription = stringResource(R.string.task_item_02), tint = scheme.onSurfaceVariant, modifier = Modifier.size(14.dp))

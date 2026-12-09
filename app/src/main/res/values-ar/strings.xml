@@ -591,4 +591,8 @@
     <string name="privacy_ai_title">الذكاء الاصطناعي والإنترنت</string>
     <string name="privacy_ai_switch">السماح بإرسال طلبات التخطيط بالذكاء الاصطناعي عبر الإنترنت</string>
     <string name="privacy_ai_desc">يُرسل فقط النص الذي تكتبه لكل طلب (مع اللغة وتاريخ اليوم). لا يُرسل شيء ما دام هذا الخيار متوقفاً. تنزيل اللغات يجلب ملف الترجمة فقط ولا يرسل شيئاً منك.</string>
+    <string name="checklist_title">قائمة التحقق</string>
+    <string name="checklist_add">إضافة عنصر</string>
+    <string name="checklist_item_hint">عنصر</string>
+    <string name="checklist_remove">حذف العنصر</string>
 </resources>

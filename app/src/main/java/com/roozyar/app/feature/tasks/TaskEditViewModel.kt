@@ -1,5 +1,8 @@
 package com.roozyar.app.feature.tasks
 
+import com.roozyar.app.domain.model.Subtask
+import com.roozyar.app.domain.repository.SubtaskRepository
+
 import java.time.LocalDate
 
 import com.roozyar.app.R
@@ -30,6 +33,9 @@ import javax.inject.Inject
 
 data class GoalOption(val id: Long, val title: String)
 
+/** A checklist row being edited. [id] is 0 for a new row. */
+data class SubtaskDraft(val id: Long = 0, val title: String = "", val done: Boolean = false)
+
 data class TaskEditUiState(
     val isLoading: Boolean = true,
     val isNew: Boolean = true,
@@ -44,6 +50,7 @@ data class TaskEditUiState(
     val repeat: TaskRepeat = TaskRepeat.NONE,
     val goalId: Long? = null,
     val goals: List<GoalOption> = emptyList(),
+    val subtasks: List<SubtaskDraft> = emptyList(),
     val titleError: Boolean = false,
     val isSaving: Boolean = false,
     val loadError: String? = null,
@@ -57,6 +64,7 @@ class TaskEditViewModel @Inject constructor(
     private val getTask: GetTaskUseCase,
     private val saveTask: SaveTaskUseCase,
     private val goalRepository: GoalRepository,
+    private val subtaskRepository: SubtaskRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -90,6 +98,7 @@ class TaskEditViewModel @Inject constructor(
                     return@launch
                 }
                 original = task
+                val checklist = subtaskRepository.get(taskId).map { SubtaskDraft(it.id, it.title, it.done) }
                 val due = task.dueAt?.let { LocalDateTime.ofInstant(it, clock.zone) }
                 _uiState.update {
                     it.copy(
@@ -105,6 +114,7 @@ class TaskEditViewModel @Inject constructor(
                         reminder = task.reminderMinutesBefore,
                         estimate = task.estimateMinutes,
                         repeat = task.repeat,
+                        subtasks = checklist,
                     )
                 }
             } catch (e: Exception) {
@@ -113,6 +123,18 @@ class TaskEditViewModel @Inject constructor(
             }
         }
     }
+
+    fun onSubtaskAdd() = _uiState.update { it.copy(subtasks = it.subtasks + SubtaskDraft()) }
+
+    fun onSubtaskTitle(index: Int, value: String) = _uiState.update {
+        it.copy(subtasks = it.subtasks.mapIndexed { i, d -> if (i == index) d.copy(title = value.take(200)) else d })
+    }
+
+    fun onSubtaskDone(index: Int, done: Boolean) = _uiState.update {
+        it.copy(subtasks = it.subtasks.mapIndexed { i, d -> if (i == index) d.copy(done = done) else d })
+    }
+
+    fun onSubtaskRemove(index: Int) = _uiState.update { it.copy(subtasks = it.subtasks.filterIndexed { i, _ -> i != index }) }
 
     fun onTitleChange(value: String) = _uiState.update { it.copy(title = value, titleError = false) }
 
@@ -152,7 +174,7 @@ class TaskEditViewModel @Inject constructor(
                 }
                 val base = original
                 val now = clock.instant()
-                saveTask(
+                val savedId = saveTask(
                     Task(
                         id = base?.id ?: 0L,
                         title = s.title.trim(),
@@ -171,6 +193,7 @@ class TaskEditViewModel @Inject constructor(
                         updatedAt = now,
                     ),
                 )
+                subtaskRepository.replace(savedId, s.subtasks.map { Subtask(it.id, it.title, it.done) })
                 _uiState.update { it.copy(isSaving = false, saved = true) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

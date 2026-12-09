@@ -37,6 +37,10 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindSubtaskRepository(impl: com.roozyar.app.data.repository.SubtaskRepositoryImpl): com.roozyar.app.domain.repository.SubtaskRepository
+
+    @Binds
+    @Singleton
     abstract fun bindHabitRepository(impl: HabitRepositoryImpl): HabitRepository
 
     @Binds
